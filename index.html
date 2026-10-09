@@ -1,753 +1,682 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">    
-    <title>Youngjoon Jang</title>
-    <meta content="width=device-width, initial-scale=1" name="viewport">
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js">
-    </script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="./assets/css/style.css" rel="stylesheet">
-<style>
-a.author:link { color: #000000; }
-a.author:visited { color: #000000; } 
-a.author:hover { color: #666666; } 
-a.author:active { color: #BBBBBB; } 
-a.author {
-    text-decoration: none;
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Youngjoon Jang</title>
+  <meta name="description" content="Youngjoon Jang — Postdoctoral Researcher, Visual Geometry Group (VGG), University of Oxford. Multimodal learning for human communication: sign language translation and alignment, talking-face generation, audio-visual LLMs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <script>
+    // Light by default; dark only if the visitor chose it before
+    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --fg: #15171A;
+      --text: #2A2E33;
+      --muted: #5B6168;
+      --line: #E5E7EA;
+      --rule: #15171A;
+      --accent: #0B2A4A;
+      --btn-border: #D5DAE0;
+      --thumb-bg: #FFFFFF;
+    }
+    :root[data-theme="dark"] {
+      --bg: #111315;
+      --fg: #E8EAEC;
+      --text: #CDD1D5;
+      --muted: #9AA1A8;
+      --line: #2A2E33;
+      --rule: #E8EAEC;
+      --accent: #8FB8E8;
+      --btn-border: #3A3F45;
+      --thumb-bg: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    main > section { scroll-margin-top: 40px; }
+    body {
+      position: relative;
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--fg); }
+
+    .serif { font-family: 'Newsreader', Georgia, serif; }
+    .mono  { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+    .page {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 64px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 56px 64px;
+      align-items: flex-start;
+    }
+
+    /* ---------- Sidebar ---------- */
+    aside {
+      flex: 1 1 280px;
+      max-width: 320px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .photo {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    .name { margin: 0; font-weight: 500; font-size: 36px; line-height: 1.1; letter-spacing: -0.01em; }
+    .name-ko { font-size: 20px; color: var(--muted); margin-top: 2px; }
+    .role { line-height: 1.5; }
+    .role strong { font-weight: 600; display: block; }
+    .role span { color: var(--text); }
+    .links { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+    .links a {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .links a small { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+    #theme-toggle { position: absolute; top: 14px; right: 24px; min-height: 32px; padding: 0 12px; font-size: 13px; }
+
+    /* Section menu (click to jump; current section is highlighted) */
+    .toc { display: flex; flex-direction: column; }
+    .toc a {
+      padding: 5px 0 5px 12px;
+      border-left: 2px solid var(--line);
+      text-decoration: none;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .toc a:hover { color: var(--fg); }
+    .toc a.active { color: var(--fg); font-weight: 600; border-left-color: var(--accent); }
+
+    /* Two-column layout: the sidebar stays put while the right side scrolls */
+    @media (min-width: 960px) {
+      aside {
+        position: sticky;
+        top: 40px;
+        max-height: calc(100vh - 56px);
+        overflow-y: auto;
+        scrollbar-width: none;
+        gap: 16px;
+      }
+      aside::-webkit-scrollbar { display: none; }
+      .photo { width: clamp(130px, 22vh, 280px); }
+      .links a { padding: 6px 0; }
+    }
+
+    /* Phones / narrow screens: compact header + sticky top bar */
+    .topbar { display: none; }
+    @media (max-width: 959px) {
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 46px;
+        padding: 0 16px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-me { flex: 0 0 28px; opacity: 0; transition: opacity .15s; }
+      .topbar.scrolled .topbar-me { opacity: 1; }
+      .topbar-me img { display: block; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+      .topbar-links { flex: 1 1 auto; min-width: 0; display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+      .topbar-links::-webkit-scrollbar { display: none; }
+      .topbar-links a { flex: 0 0 auto; padding: 12px 0; font-size: 13px; text-decoration: none; color: var(--muted); }
+      .topbar-links a.active { color: var(--fg); font-weight: 600; }
+      .topbar-theme {
+        flex: 0 0 32px;
+        height: 32px;
+        padding: 0;
+        border: 1px solid var(--btn-border);
+        border-radius: 6px;
+        background: transparent;
+        color: var(--accent);
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      #theme-toggle, .toc { display: none; }
+      main > section { scroll-margin-top: 66px; }
+
+      .page { padding-top: 28px; gap: 40px; }
+      aside {
+        flex: 1 1 100%;
+        max-width: none;
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1fr);
+        column-gap: 16px;
+        row-gap: 4px;
+        align-items: center;
+      }
+      .photo { grid-row: 1 / 3; width: 88px; max-width: none; }
+      .name { font-size: 28px; }
+      .name-ko { font-size: 16px; }
+      .role { align-self: start; font-size: 14px; }
+      .links { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: 8px; margin-top: 14px; border-top: 0; }
+      .links a { padding: 6px 12px; border: 1px solid var(--btn-border); border-radius: 6px; font-size: 14px; }
+      .links a small { display: none; }
+    }
+
+    /* Thumbnail shown while hovering a paper title */
+    #pub-preview {
+      position: fixed;
+      z-index: 10;
+      width: 340px;
+      padding: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--btn-border);
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .12s;
+    }
+    #pub-preview.show { opacity: 1; }
+    #pub-preview img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+    .pub-title[data-thumb] { cursor: default; }
+
+    /* ---------- Main ---------- */
+    main {
+      flex: 999 1 560px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+    .label {
+      margin: 0;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .lead { margin: 14px 0; font-size: 23px; line-height: 1.5; }
+    .about p:last-child { margin: 0; font-size: 16px; line-height: 1.7; color: var(--text); }
+
+    h2.section {
+      margin: 0;
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 1.3;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 12px;
+    }
+    .section-head p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--btn-border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* ---------- Publications (year accordion) ---------- */
+    details.year { border-bottom: 1px solid var(--line); }
+    details.year > summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 56px;
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    details.year > summary::-webkit-details-marker { display: none; }
+    .year-num { flex: 0 0 64px; font-family: 'Newsreader', Georgia, serif; font-size: 24px; font-weight: 500; line-height: 1; }
+    .year-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }
+    .year-count { font-weight: 600; font-size: 14px; }
+    .year-venues { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); }
+    .chev { flex: 0 0 20px; transition: transform .15s; }
+    details[open] .chev { transform: rotate(180deg); }
+
+    ol.pubs { list-style: none; margin: 0; padding: 0 0 24px 80px; display: flex; flex-direction: column; gap: 18px; }
+    .pub { display: flex; gap: 18px; align-items: flex-start; }
+    .pub-thumb {
+      flex: 0 0 168px;
+      width: 168px;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: var(--thumb-bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      display: block;
+    }
+    .pub-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .pub-title { font-weight: 600; line-height: 1.45; }
+    .pub-authors { font-size: 14px; color: var(--muted); }
+    .pub-authors strong { color: var(--fg); font-weight: 600; }
+    .pub-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 14px; padding-top: 2px; }
+    .pub-meta a { font-weight: 500; }
+    .pub-venue { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; color: var(--accent); }
+
+    /* ---------- CV blocks ---------- */
+    .two-col { display: flex; flex-wrap: wrap; gap: 40px 48px; }
+    .two-col > div { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+    .two-col h2.section, .awards h2.section { border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+    .entry-title { font-weight: 600; }
+    .entry-sub { font-size: 14px; color: var(--muted); }
+
+    .awards { display: flex; flex-direction: column; gap: 16px; }
+    .awards-grid { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px 16px; }
+    .awards-grid .yr { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); padding-top: 2px; }
+    .awards-grid strong { font-weight: 600; }
+
+    footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+
+    @media (max-width: 640px) {
+      .page { padding: 40px 16px; }
+      ol.pubs { padding-left: 0; }
+      .pub { flex-direction: column; }
+      .pub-thumb { width: 100%; max-width: 320px; flex-basis: auto; }
+      .year-num { flex-basis: 56px; }
+      .awards-grid { grid-template-columns: 64px minmax(0, 1fr); }
+    }
+  </style>
 </head>
 <body>
-    <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand">Youngjoon Jang</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" 
-        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarNavDropdown">
-        <ul class="navbar-nav">
-            <!-- 네비 메뉴들 -->
-            <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="#aboutme">About me</a></li>
-            <li class="nav-item"><a class="nav-link" href="#pubs">Publications</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-        </ul>
-        <!-- 오른쪽 끝에 다크모드 토글 버튼 -->
-        <button id="darkModeToggle" class="btn btn-outline-light btn-sm ms-auto">Dark Mode</button>
-        </div>
-    </div>
+  <!-- Phones / narrow screens: slim bar that stays at the top while scrolling -->
+  <div class="topbar">
+    <a class="topbar-me" href="#top" aria-label="Back to top"><img src="./assets/profile/profile.png" alt=""></a>
+    <nav class="topbar-links" aria-label="On this page">
+      <a href="#about">About</a>
+      <a href="#publications">Papers</a>
+      <a href="#background">Background</a>
+      <a href="#awards">Awards</a>
     </nav>
+    <button type="button" class="theme-toggle topbar-theme" aria-label="Toggle dark mode">◐</button>
+  </div>
+  <button type="button" class="btn theme-toggle" id="theme-toggle">Dark mode</button>
+  <div class="page" id="top">
 
-    <!-- Page Content -->
-    <br>
-    <!-- Page Content -->
-     <!-- ======= Intro Section ======= -->
-    <section id="home">
-        <div class="container" style="padding-top: 4em;">
-            <div class="row">
-                <div class="col-sm-2"><img alt="Member image" class="img-responsive center-block d-block mx-auto" src="./assets/profile/profile.png" style="width:100%; max-width:200pt; margin-bottom:5pt; border-radius: 50%;"></div>
-                <div class="col-lg-10" style=";">
-                    <div style="margin-top:10pt; text-align:justify;">
-                        <div style="font-size: 20px">
-                            <b>Youngjoon Jang</b>
-                        </div>
-                        <div style="font-size: 20px; margin-bottom:5pt">
-                            장영준
-                        </div>
-                        <div style="font-size: 14px; margin-bottom:5pt">
-                            Postdoctoral Researcher <br>
-                            VGG, University of Oxford
-                        </div>
-                        <div style="font-size: 14px; margin-bottom:5pt">
-                            <a class="btn btn-outline-dark btn-sm" href="assets/cv/[CV]Youngjoon.pdf" target="_blank" download>CV</a>
-                            <a class="btn btn-outline-dark btn-sm" href="https://scholar.google.com/citations?user=oB5AOQQAAAAJ&hl=en">Google Scholar</a> 
-                            <a class="btn btn-outline-dark btn-sm" href="https://github.com/art-jang">GitHub</a>
-                            <a class="btn btn-outline-dark btn-sm" href="https://www.linkedin.com/in/youngjoon-jang-6142241b7/">LinkedIn</a>
-                            <a class="btn btn-outline-dark btn-sm" href="mailto:jyj@mmai.io">Mail</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <aside>
+      <img class="photo" src="./assets/profile/profile.png" alt="Youngjoon Jang">
+      <div>
+        <h1 class="name serif">Youngjoon Jang</h1>
+        <div class="name-ko serif">장영준</div>
+      </div>
+      <div class="role">
+        <strong>Postdoctoral Researcher</strong>
+        <span>Visual Geometry Group (VGG)<br>University of Oxford</span>
+      </div>
+      <nav class="links" aria-label="Profiles">
+        <a href="mailto:jyj@mmai.io"><span>Email</span><small>jyj (at) mmai.io</small></a>
+        <a href="./assets/cv/[CV]Youngjoon.pdf" target="_blank"><span>CV</span><small>PDF ↓</small></a>
+        <a href="https://scholar.google.com/citations?user=oB5AOQQAAAAJ&hl=en" target="_blank"><span>Google Scholar</span><small>↗</small></a>
+        <a href="https://github.com/art-jang" target="_blank"><span>GitHub</span><small>art-jang</small></a>
+        <a href="https://www.linkedin.com/in/youngjoon-jang-6142241b7/" target="_blank"><span>LinkedIn</span><small>↗</small></a>
+      </nav>
+      <nav class="toc" aria-label="On this page">
+        <a href="#about">About</a>
+        <a href="#publications">Publications</a>
+        <a href="#background">Education &amp; Experience</a>
+        <a href="#awards">Honours &amp; Awards</a>
+      </nav>
+    </aside>
+
+    <main>
+
+      <section class="about" id="about">
+        <h2 class="label">About</h2>
+        <p class="lead serif">I build multimodal models for human communication — sign language translation and alignment, talking-face generation, and audio-visual large language models.</p>
+        <p>I am a postdoctoral researcher at VGG, University of Oxford, working with <a href="https://www.robots.ox.ac.uk/~az/" target="_blank">Andrew Zisserman</a>. I received my Ph.D. and M.S. from KAIST, advised by <a href="https://mm.kaist.ac.kr/joon/" target="_blank">Joon Son Chung</a> and <a href="https://scholar.google.com/citations?user=XA8EOlEAAAAJ&hl=en" target="_blank">In So Kweon</a>.</p>
+      </section>
+
+      <section id="publications">
+        <div class="section-head">
+          <div>
+            <h2 class="section">Publications</h2>
+            <p><span id="pub-total"></span> papers · * equal contribution</p>
+          </div>
+          <button type="button" class="btn" id="toggle-all">Expand all</button>
         </div>
-    </section>
+        <div id="pub-list"></div>
+        <noscript><p>See <a href="https://scholar.google.com/citations?user=oB5AOQQAAAAJ&hl=en">Google Scholar</a> for the full list.</p></noscript>
+      </section>
 
-    <!-- ======= Resume Section ======= -->
-    <section class="resume" id="aboutme">
-        <div class="container" data-aos="fade-up">
-            <div class="row">
-                <div class="col-lg-12">
-                    <hr>
-
-                    <h2>About me</h2>
-
-                    <!-- <p>I am a last-year Ph.D. student at KAIST, advised by Professor <a href="http://mm.kaist.ac.kr/joon/" target="_blank">Joon Son Chung</a>. I earned my M.S. supervised by Professor <a href="https://scholar.google.com/citations?user=XA8EOlEAAAAJ&hl=en" target="_blank">In So Kweon</a> at KAIST. I was a visiting student at <a href="https://www.robots.ox.ac.uk/~vgg/" target="_blank">VGG Group</a>, University of Oxford, under the supervision of Professor <a href="https://scholar.google.com/citations?user=UZ5wscMAAAAJ&hl=en" target="_blank">Andrew Zisserman</a>. My research aims to effectively train deep neural networks with multi-modality (vision, audio and text). Also, I have an interest in techniques related to sign language for helping deaf people.</p> -->
-                    <p>I am a postdoctoral researcher at <a href="https://www.robots.ox.ac.uk/~vgg/" target="_blank">VGG</a>, University of Oxford, working with Professor <a href="https://scholar.google.com/citations?user=UZ5wscMAAAAJ&hl=en" target="_blank">Andrew Zisserman</a>. I completed my Ph.D. at KAIST under the supervision of Professor <a href="http://mm.kaist.ac.kr/joon/" target="_blank">Joon Son Chung</a>. I also earned my M.S. at KAIST, supervised by Professor <a href="https://scholar.google.com/citations?user=XA8EOlEAAAAJ&hl=en" target="_blank">In So Kweon</a>. My research focuses on effectively training deep neural networks across multiple modalities (vision, audio, and text), and I am further interested in techniques related to sign language to support deaf communities.</p>
-
-                    <h3 class="resume-title">Experience</h3>
-                    <div class="resume-item">
-                        <h4>Postdoctoral Researcher, VGG, Oxford</h4>
-                        <h5>Nov. 2025 - Current </h5>
-                        <p>Advisor: Andrew Zisserman</p>
-                    </div>
-                    <div class="resume-item">
-                        <h4>Postdoctoral Researcher, Multimodal AI Lab, KAIST</h4>
-                        <h5>Sep. 2025 - Nov. 2025 </h5>
-                        <p>Advisor: Joon Son Chung</p>
-                    </div>
-                    <div class="resume-item">
-                        <h4>Visiting Student, VGG, Oxford</h4>
-                        <h5>May. 2024 - Nov. 2024</h5>
-                        <p>Advisor: Andrew Zisserman</p>
-                    </div>
-                    <div class="resume-item">
-                        <h4>Researcher, Multimodal AI Lab, KAIST</h4>
-                        <h5>Mar. 2022 - Aug. 2022</h5>
-                        <p>Advisor: Joon Son Chung</p>
-                    </div>
-                    <div class="resume-item">
-                        <h4>Research Assistant, RO:BIT, Kwangwoon Univ.</h4>
-                        <h5>Sep. 2016 - Feb. 2020</h5>
-                        <p>Advisor: Jin-Oh Kim</p>
-                    </div>
-
-                    <h3 class="resume-title">Education</h3>
-                    <div class="resume-item">
-                        <h4>Ph.D. in Electrical Engineering, KAIST</h4>
-                        <h5>Sep. 2022 - Aug. 2025</h5>
-                        <p>Advisor: Joon Son Chung</p>
-                    </div>
-                    <div class="resume-item">
-                        <h4>M.S. in Electrical Engineering, KAIST</h4>
-                        <h5>Mar. 2020 - Feb. 2022</h5>
-                        <p>Advisor: In So Kweon</p>
-                    </div>
-                    <div class="resume-item">
-                        <h4>B.S. in Robotics, Kwangwoon Univ.</h4>
-                        <h5>Mar. 2014 - Feb. 2020</h5>
-                    </div>
-
-                    <h3 class="resume-title">Selected Awards</h3>
-
-                    <div class="resume-item">
-                        <h5>2023</h5>
-                        <ul>
-                            <li>Top 3% Paper Recognition (ICASSP)</li>
-                        </ul>
-                    </div>
-
-                    <div class="resume-item">
-                        <h5>2021</h5>
-                        <ul>
-                            <li>2nd Place, Science and Technology Specialized University Startup Competition (GIST)</li>
-                            <li>2nd Place, App Startup Support Program Contest (KAIST)</li>
-                        </ul>
-                    </div>
-
-                    <div class="resume-item">
-                        <h5>2018</h5>
-                        <ul>
-                            <li>1st Place, R-BIZ Challenge TURTLEBOT3 AUTORACE</li>
-                            <li>5th Place, Sumo Robot, International Robot Contest (IRC)</li>
-                        </ul>
-                    </div>
-
-                    <div class="resume-item">
-                        <h5>2017</h5>
-                        <ul>
-                            <li>3rd Place, R-BIZ Challenge TURTLEBOT3 AUTORACE</li>
-                            <li>1st Place, RoboCup Korea Open Rescue</li>
-                            <li>5th Place, RoboCup Iran Open Rescue</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+      <section class="two-col" id="background">
+        <div>
+          <h2 class="section">Education</h2>
+          <div><div class="entry-title">Ph.D., Electrical Engineering, KAIST</div><div class="entry-sub">2022 – 2025 · Advisor: Joon Son Chung</div></div>
+          <div><div class="entry-title">M.S., Electrical Engineering, KAIST</div><div class="entry-sub">2020 – 2022 · Advisor: In So Kweon</div></div>
+          <div><div class="entry-title">B.S., Robotics, Kwangwoon University</div><div class="entry-sub">2014 – 2020</div></div>
         </div>
-    </section>
-
-    <!-- ======= Pubs Section ======= -->
-    <section class="resume" id="pubs">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12" style=";">
-                    <hr>
-                    <h2>Publications</h2>
-
-                    <div class="card mb-4">
-                        <div class="card-header">
-                            <h4 class="card-title mb-0">2026</h4>
-                        </div>
-                        <!-- Publication Item -->
-                        <div class="card-body border-bottom">
-                            <div class="row align-items-center">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/21_signmatch.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>SignMatch: Matching Dictionary Signs to Continuous Sign Language Video</b><br>
-                                    R. Wong, Y. Jang, L. Momeni, G. Varol, and A. Zisserman<br>
-                                    BMVC<br>
-                                    <a href="https://arxiv.org/pdf/2609.01886" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body border-bottom">
-                            <div class="row align-items-center">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/22_fmd.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>Fork-Merge Decoding: Enhancing Multimodal Understanding in Audio-Visual Large Language Models</b><br>
-                                    C. Jung<sup>*</sup>, Y. Jang<sup>*</sup>, J. Choi, and J. S. Chung<br>
-                                    EMNLP (Findings)<br>
-                                    <a href="https://arxiv.org/pdf/2505.20873" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Publication Item -->
-                        <div class="card-body border-bottom">
-                            <div class="row align-items-center">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/20_ednet.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>EDNet: A Distortion-Agnostic Speech Enhancement Framework with Gating Mamba Mechanism and Phase Shift-Invariant Training</b><br>
-                                    D. Kwak, Y. Jang, S. Kim, and J. S. Chung<br>
-                                    TASLP<br>
-                                    <a href="https://arxiv.org/pdf/2506.16231" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body border-bottom">
-                            <div class="row align-items-center">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/19_lpcfm.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>LP-CFM: Perceptual Invariance-Aware Conditional Flow Matching for Speech Modeling</b><br>
-                                    D. Kwak, Y. Jang, and J. S. Chung<br>
-                                    ICASSP<br>
-                                    <a href="https://arxiv.org/pdf/2512.20314" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body">
-                            <div class="row align-items-center">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/18_fastav.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>FastAV: Efficient Token Pruning for Audio-Visual Large Language Model Inference</b><br>
-                                    C. Jung, Y. Jang, S. Lee, and J. S. Chung<br>
-                                    ICASSP<br>
-                                    <a href="https://arxiv.org/pdf/2601.13143" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="card mb-4">
-                        <div class="card-header">
-                            <h4 class="card-title mb-0">2025</h4>
-                        </div>
-                        <!-- Publication Item -->
-                        <div class="card-body border-bottom">
-                            <div class="row align-items-center">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/17_avcd.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>AVCD: Mitigating Hallucinations in Audio-Visual Large Language Models through Contrastive Decoding</b><br>
-                                    C. Jung<sup>*</sup>, Y. Jang<sup>*</sup>, and J. S. Chung<br>
-                                    NeurIPS<br>
-                                    <a href="https://arxiv.org/pdf/2505.20862" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body border-bottom">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/16_alignment.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>Deep Understanding of Sign Language for Sign to Subtitle Alignment</b><br>
-                                    Y. Jang<sup>*</sup>, J. Choi<sup>*</sup>, J. Ahn, and J. S. Chung<br>
-                                    TMM<br>
-                                    <a href="https://arxiv.org/pdf/2503.03287" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                    <a href="https://github.com/art-jang/sign-to-subtitle" class="btn btn-outline-primary btn-sm mt-2">Code</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body border-bottom">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/15_litfic.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>Lost in Translation, Found in Context: Sign Language Translation with Contextual Cues</b><br>
-                                    Y. Jang<sup>*</sup>, H. Raajesh<sup>*</sup>, L. Momeni, G. Varol, and A. Zisserman<br>
-                                    CVPR<br>
-                                    <a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Jang_Lost_in_Translation_Found_in_Context_Sign_Language_Translation_with_CVPR_2025_paper.pdf" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                    <a href="https://www.robots.ox.ac.uk/~vgg/research/litfic/" class="btn btn-outline-primary btn-sm mt-2">Project Page</a>
-                                    <a href="https://github.com/art-jang/LiTFiC" class="btn btn-outline-primary btn-sm mt-2">Code</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body border-bottom">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/14_test.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>Test-Time Augmentation for Pose-invariant Face Recognition</b><br>
-                                    J. Jung<sup>*</sup>, Y. Jang<sup>*</sup>, and J. S. Chung<br>
-                                    FG<br>
-                                    <a href="https://arxiv.org/abs/2505.09256" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/13_voicedit.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- last box should not have border-bottom. -->
-                                <div class="col-md-9">
-                                    <b>VoiceDit: Text-Driven Voice Conversion with Self-Supervised Learning</b><br>
-                                    J. Jung<sup>*</sup>, J. Ahn<sup>*</sup>, C. Jung, T. D. Nguyen, Y. Jang, and J. S. Chung<br>
-                                    ICASSP<br>
-                                    <a href="https://arxiv.org/abs/2412.19259" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                    <a href="https://mm.kaist.ac.kr/projects/voicedit/" class="btn btn-outline-primary btn-sm mt-2">Project Page</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card mb-4">
-                        <div class="card-header">
-                            <h4 class="card-title mb-0">2024</h4>
-                        </div>
-
-                        <!-- Publication Item -->
-                        <div class="card-body border-bottom">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/12_faces.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>Faces that Speak: Jointly Synthesising Talking Face and Speech from Text</b><br>
-                                    Y. Jang<sup>*</sup>, J. Kim<sup>*</sup>, J. Ahn, D. Kwak, H. Yang, Y. Ju, I. Kim, B. Kim, and J. S. Chung<br>
-                                    CVPR<br>
-                                    <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Jang_Faces_that_Speak_Jointly_Synthesising_Talking_Face_and_Speech_from_CVPR_2024_paper.pdf" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                    <a href="https://mm.kaist.ac.kr/projects/faces-that-speak/" class="btn btn-outline-primary btn-sm mt-2">Project Page</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body border-bottom">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/11_letme.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>Let Me Finish My Sentence: Video Temporal Grounding with Holistic Text Understanding</b><br>
-                                    J. Woo, H. Ryu, Y. Jang, J. W. Cho, and J. S. Chung<br>
-                                    MM<br>
-                                    <a href="https://arxiv.org/abs/2410.13598" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body border-bottom">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/10_slowfastsign.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>SlowFast Network for Continuous Sign Language Recognition</b><br>
-                                    J. Ahn<sup>*</sup>, Y. Jang<sup>*</sup>, and J. S. Chung<br>
-                                    ICASSP<br>
-                                    <a href="https://arxiv.org/abs/2309.12304" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                    <a href="https://github.com/kaistmm/SlowFastSign" class="btn btn-outline-primary btn-sm mt-2">Code</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body border-bottom">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/9_voxmm.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>VoxMM: Rich Transcription of Conversations in the Wild</b><br>
-                                    D. Kwak<sup>*</sup>, J. Jung<sup>*</sup>, K. Nam, Y. Jang, J. W. Jung, S. Watanabe, and J. S. Chung<br>
-                                    ICASSP<br>
-                                    <a href="https://ieeexplore.ieee.org/document/10446300" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                    <a href="https://mm.kaist.ac.kr/projects/voxmm/" class="btn btn-outline-primary btn-sm mt-2">Dataset</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body border-bottom">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/8_fregrad.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>FreGrad: Lightweight and Fast Frequency-aware Diffusion Vocoder</b><br>
-                                    T. D. Nguyen<sup>*</sup>, J. Kim<sup>*</sup>, Y. Jang, J. Kim, and J. S. Chung<br>
-                                    ICASSP<br>
-                                    <a href="https://arxiv.org/abs/2401.10032" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                    <a href="https://mm.kaist.ac.kr/projects/FreGrad/" class="btn btn-outline-primary btn-sm mt-2">Project Page</a>
-                                    <a href="https://github.com/kaistmm/fregrad" class="btn btn-outline-primary btn-sm mt-2">Code</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body border-bottom">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/7_diff.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>Seeing Through the Conversation: Audio-Visual Speech Separation based on Diffusion Model</b><br>
-                                    S. Lee<sup>*</sup>, C. Jung<sup>*</sup>, Y. Jang, J. Kim, and J. S. Chung<br>
-                                    ICASSP<br>
-                                    <a href="https://arxiv.org/abs/2310.19581" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                    <a href="https://mm.kaist.ac.kr/projects/avdiffuss/" class="btn btn-outline-primary btn-sm mt-2">Project Page</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/6_talknce.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>TalkNCE: Improving Active Speaker Detection with Talk-Aware Contrastive Learning</b><br>
-                                    C. Jung<sup>*</sup>, S. Lee<sup>*</sup>, K. Nam, K. Rho, Y. Jang, and J. S. Chung<br>
-                                    ICASSP<br>
-                                    <a href="https://arxiv.org/abs/2309.12306" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                    <a href="" class="btn btn-outline-primary btn-sm mt-2">Project Page</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card mb-4">
-                        <div class="card-header">
-                            <h4 class="card-title mb-0">2023</h4>
-                        </div>
-
-                        <div class="card-body border-bottom">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/5_ssslr.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>Self-sufficient framework for continuous sign language recognition</b><br>
-                                    Y. Jang, Y. Oh, J. W. Cho, M. Kim, D. Kim, I. S. Kweon, and J. S. Chung<br>
-                                    ICASSP<br>
-                                    <a href="https://arxiv.org/abs/2303.11771" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body border-bottom">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/4_that.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>That's What I Said: Fully-Controllable Talking Face Generation</b><br>
-                                    Y. Jang<sup>*</sup>, K. Rho<sup>*</sup>, J. Woo, H. Lee, J. Park, Y. Lim, B. Kim, and J. S. Chung<br>
-                                    MM<br>
-                                    <a href="https://arxiv.org/abs/2304.03275" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                    <a href="https://mm.kaist.ac.kr/projects/FC-TFG/" class="btn btn-outline-primary btn-sm mt-2">Project Page</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/3_kws.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>Metric Learning for User-Defined Keyword Spotting</b><br>
-                                    J. Jung<sup>*</sup>, Y. Kim<sup>*</sup>, J. Park, Y. Lim, B. Y. Kim, Y. Jang, and J. S. Chung<br>
-                                    ICASSP<br>
-                                    <a href="https://arxiv.org/abs/2211.00439" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                    <a href="https://mm.kaist.ac.kr/projects/kws/" class="btn btn-outline-primary btn-sm mt-2">Project Page</a>
-                                    <a href="https://github.com/kaistmm/Metric-UD-KWS" class="btn btn-outline-primary btn-sm mt-2">Code</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card mb-4">
-                        <div class="card-header">
-                            <h4 class="card-title mb-0">2022</h4>
-                        </div>
-
-                        <div class="card-body">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/2_sos.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>Signing outside the studio: Benchmarking background robustness for continuous sign language recognition</b><br>
-                                    Y. Jang, Y. Oh, J. W. Cho, D. Kim, J. S. Chung, and I. S. Kweon<br>
-                                    BMVC<br>
-                                    <a href="https://arxiv.org/abs/2211.00448" class="btn btn-outline-primary btn-sm mt-2">Paper</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card mb-4">
-                        <div class="card-header">
-                            <h4 class="card-title mb-0">2021</h4>
-                        </div>
-
-                        <div class="card-body">
-                            <div class="row">
-                                <!-- Placeholder for thumbnail -->
-                                <div class="col-md-3 mb-2">
-                                    <div class="pub-thumbnail-image">
-                                        <img src="./assets/thumbs/1_ksl.png" alt="Thumbnail">
-                                    </div>
-                                </div>
-
-                                <!-- Paper info -->
-                                <div class="col-md-9">
-                                    <b>Ksl-guide: A large-scale korean sign language dataset including interrogative sentences for guiding the deaf and hard-of-hearing</b><br>
-                                    S. Ham, K. Park, Y. Jang, Y. Oh, S. Yun, S. Yoon, C. Kim, H. Park, and I. S. Kweon<br>
-                                    FG<br>
-                                    <a href="https://ieeexplore.ieee.org/document/9667011" class="btn btn-outline-primary btn-sm mt-2">PDF</a>
-                                    <a href="https://aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&aihubDataSe=realm&dataSetSn=103" class="btn btn-outline-primary btn-sm mt-2">Dataset</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div>
+          <h2 class="section">Experience</h2>
+          <div><div class="entry-title">Postdoctoral Researcher, VGG, University of Oxford</div><div class="entry-sub">Nov 2025 – present · with Andrew Zisserman</div></div>
+          <div><div class="entry-title">Postdoctoral Researcher, Multimodal AI Lab, KAIST</div><div class="entry-sub">Sep 2025 – present · with Joon Son Chung</div></div>
+          <div><div class="entry-title">Visiting Student, VGG, University of Oxford</div><div class="entry-sub">May – Nov 2024 · with Andrew Zisserman</div></div>
+          <div><div class="entry-title">Researcher, Multimodal AI Lab, KAIST</div><div class="entry-sub">Mar – Aug 2022 · with Joon Son Chung</div></div>
+          <div><div class="entry-title">Research Assistant, RO:BIT, Kwangwoon University</div><div class="entry-sub">Sep 2016 – Feb 2020 · with Jin-Oh Kim</div></div>
         </div>
-    </section>
+      </section>
 
-    <!-- ======= Contact Section ======= -->
-    <section class="resume" id="contact">
-        <div class="container" data-aos="fade-up">
-            <div class="row">
-                <div class="col-lg-12">
-                    <hr>
-                    <h2>Contact</h2>
-                    <div class="text-left" style="font-size: 14px; margin-bottom:2pt">
-                        <i class="bi bi-envelope"></i> &ensp; jyj (at) mmai.io
-                    </div>
-                    <div class="text-left" style="font-size: 14px; margin-bottom:2pt">
-                        <i class="bi bi-geo-alt"></i> &ensp; IEB 25 Banbury Rd, Oxford OX2 6NN
-                    </div>
-                    <!-- <div class="text-left" style="font-size: 14px; margin-bottom:2pt">
-                        <i class="bi bi-telephone"></i> &ensp; optional, otherwise comment out
-                    </div> -->
-                </div>
-            </div>
+      <section class="awards" id="awards">
+        <h2 class="section">Honours &amp; Awards</h2>
+        <div class="awards-grid">
+          <span class="yr">2026</span>
+          <span><strong>Sejong Science Fellowship</strong> (Overseas Track)</span>
+          <span class="yr">2023</span>
+          <span><strong>Top 3% Paper Recognition</strong>, ICASSP 2023</span>
+          <span class="yr">2021</span>
+          <span>2nd Place, Science and Technology Specialized University Startup Competition (GIST)</span>
+          <span class="yr">2021</span>
+          <span>2nd Place, App Startup Support Program Contest (KAIST)</span>
+          <span class="yr">2018</span>
+          <span>1st Place, R-BIZ Challenge TurtleBot3 AutoRace</span>
+          <span class="yr">2018</span>
+          <span>5th Place, Sumo Robot, International Robot Contest (IRC)</span>
+          <span class="yr">2017</span>
+          <span>3rd Place, R-BIZ Challenge TurtleBot3 AutoRace</span>
+          <span class="yr">2017</span>
+          <span>1st Place, RoboCup Korea Open Rescue</span>
+          <span class="yr">2017</span>
+          <span>5th Place, RoboCup Iran Open Rescue</span>
         </div>
-    </section>
-    
-    <!-- ======= Footer Section ======= -->
-    <!-- <section id="bottom">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12" style=";">
-                    <hr>
-                    <img alt="KAIST logo" class="img-responsive" src="https://mm.kaist.ac.kr/web_images/kaist_logo_trans.png" style="width:100%; max-width:100pt; margin-bottom:5pt"><br>
-                    <br>
-                </div>
-            </div>
-        </div>
-    </section> -->
+      </section>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    // 1) Authors 링크 자동화
-    const authors = {
-        "J. Kim": "https://sites.google.com/view/jhoonkim/",
-        "J. S. Chung": "https://mm.kaist.ac.kr/joon/",
-        "H. Ryu": "https://sites.google.com/view/hyeonggonryu",
-        "A. Senocak": "https://ardasnck.github.io/",
-        "J. Jung": "https://sites.google.com/view/jaeminjung/",
-        "J. W. Cho": "https://chojw.github.io/",
-        "D. Kim": "https://sites.google.com/site/djkimcv",
-        "Y. Jang": "https://art-jang.github.io",
-        "H. Raajesh": "https://haran71.github.io/",
-        "L. Momeni": "https://www.robots.ox.ac.uk/~liliane/",
-        "G. Varol": "https://gulvarol.github.io/",
-        "C. Jung": "https://cyongong.github.io/",
-        "T. D. Nguyen": "https://signofthefour.github.io/",
-        "K. Nam": "https://devkihyun.github.io/about/",
-        "J. W. Jung": "https://www.jungjee.com/",
-        "S. Watanabe": "https://sites.google.com/view/shinjiwatanabe/",
-        "Y. Oh": "https://ytaek-oh.github.io/",
-    };
+      <footer>IEB, 25 Banbury Road, Oxford OX2 6NN, UK<br>Last updated October 2026</footer>
+    </main>
+  </div>
 
-    const pubDivs = document.querySelectorAll("#pubs .card-body");
+  <div id="pub-preview" aria-hidden="true"><img alt=""></div>
 
-    pubDivs.forEach(div => {
-        for (const [name, link] of Object.entries(authors)) {
-            const safeName = name.replace(/\./g, "\\.");
-            const regex = new RegExp(`\\b${safeName}\\b`, "g");
+  <script>
+    /* =========================================================
+       SETTINGS
+       ========================================================= */
+    // true  → show a teaser thumbnail next to each paper
+    // false → text-only list
+    const SHOW_THUMBS = false;
 
-            let displayHTML;
-            if (name === "Y. Jang") {
-                displayHTML = `<a class="author" href="${link}" target="_blank"><strong>${name}</strong></a>`;
-            } else {
-                displayHTML = `<a class="author" href="${link}" target="_blank">${name}</a>`;
-            }
+    // Years expanded on page load (others are collapsed to a summary line)
+    const OPEN_YEARS = [2026];
 
-            div.innerHTML = div.innerHTML.replace(regex, displayHTML);
-        }
+    // Your name as it appears in author lists (it gets bolded)
+    const ME = 'Y. Jang';
+
+    /* =========================================================
+       PUBLICATIONS — newest first. To add a paper, copy a block.
+       thumb: path under ./assets/thumbs/ (or '' for none)
+       ========================================================= */
+    const PUBS = [
+      { year: 2026, venue: 'NeurIPS 2026', thumb: '',
+        title: 'Lost in Translation, Found in Embeddings: Sign Language Translation and Alignment',
+        authors: 'Y. Jang, L. Momeni, Z. Jiang, J. S. Chung, G. Varol, A. Zisserman',
+        links: { Paper: 'https://arxiv.org/abs/2512.08040' } },
+      { year: 2026, venue: 'NeurIPS 2026', thumb: '',
+        title: 'On the Nature of Attention Sink that Shapes Decoding Strategy in MLLMs',
+        authors: 'S. Yoo*, Y. Jang*, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/abs/2603.14337' } },
+      { year: 2026, venue: 'NeurIPS 2026', thumb: '',
+        title: 'Who Says What: Symbolic Trimodal Binding Mechanisms in Audio-Visual LLMs',
+        authors: 'J. Jung, Y. Jang, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/abs/2609.31193' } },
+      { year: 2026, venue: 'EMNLP Findings 2026', thumb: '22_fmd.png',
+        title: 'Fork-Merge Decoding: Enhancing Multimodal Understanding in Audio-Visual Large Language Models',
+        authors: 'C. Jung*, Y. Jang*, J. Choi, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/pdf/2505.20873' } },
+      { year: 2026, venue: 'BMVC 2026', thumb: '21_signmatch.png',
+        title: 'SignMatch: Matching Dictionary Signs to Continuous Sign Language Video',
+        authors: 'R. Wong, Y. Jang, L. Momeni, G. Varol, A. Zisserman',
+        links: { Paper: 'https://arxiv.org/pdf/2609.01886' } },
+      { year: 2026, venue: 'ACL 2026', thumb: '',
+        title: 'Segment, Embed, and Align: A Universal Recipe for Aligning Subtitles to Signing',
+        authors: 'Z. Jiang, Y. Jang, L. Momeni, G. Varol, S. Ebling, A. Zisserman',
+        links: { Paper: 'https://arxiv.org/abs/2512.08094' } },
+      { year: 2026, venue: 'IEEE TASLP', thumb: '20_ednet.png',
+        title: 'EDNet: A Distortion-Agnostic Speech Enhancement Framework with Gating Mamba Mechanism and Phase Shift-Invariant Training',
+        authors: 'D. Kwak, Y. Jang, S. Kim, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/pdf/2506.16231' } },
+      { year: 2026, venue: 'ICASSP 2026', thumb: '19_lpcfm.png',
+        title: 'LP-CFM: Perceptual Invariance-Aware Conditional Flow Matching for Speech Modeling',
+        authors: 'D. Kwak, Y. Jang, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/pdf/2512.20314' } },
+      { year: 2026, venue: 'ICASSP 2026', thumb: '18_fastav.png',
+        title: 'FastAV: Efficient Token Pruning for Audio-Visual Large Language Model Inference',
+        authors: 'C. Jung, Y. Jang, S. Lee, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/pdf/2601.13143' } },
+      { year: 2026, venue: 'IEEE TMM', thumb: '16_alignment.png',
+        title: 'Deep Understanding of Sign Language for Sign to Subtitle Alignment',
+        authors: 'Y. Jang*, J. Choi*, J. Ahn, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/pdf/2503.03287', Code: 'https://github.com/art-jang/sign-to-subtitle' } },
+
+      { year: 2025, venue: 'NeurIPS 2025', thumb: '17_avcd.png',
+        title: 'AVCD: Mitigating Hallucinations in Audio-Visual Large Language Models through Contrastive Decoding',
+        authors: 'C. Jung*, Y. Jang*, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/pdf/2505.20862' } },
+      { year: 2025, venue: 'CVPR 2025', thumb: '15_litfic.png',
+        title: 'Lost in Translation, Found in Context: Sign Language Translation with Contextual Cues',
+        authors: 'Y. Jang*, H. Raajesh*, L. Momeni, G. Varol, A. Zisserman',
+        links: { Paper: 'https://openaccess.thecvf.com/content/CVPR2025/papers/Jang_Lost_in_Translation_Found_in_Context_Sign_Language_Translation_with_CVPR_2025_paper.pdf', Project: 'https://www.robots.ox.ac.uk/~vgg/research/litfic/', Code: 'https://github.com/art-jang/LiTFiC' } },
+      { year: 2025, venue: 'FG 2025', thumb: '14_test.png',
+        title: 'Test-Time Augmentation for Pose-invariant Face Recognition',
+        authors: 'J. Jung*, Y. Jang*, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/abs/2505.09256' } },
+      { year: 2025, venue: 'ICASSP 2025', thumb: '13_voicedit.png',
+        title: 'VoiceDiT: Dual-Condition Diffusion Transformer for Environment-Aware Speech Synthesis',
+        authors: 'J. Jung*, J. Ahn*, C. Jung, T. D. Nguyen, Y. Jang, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/abs/2412.19259', Project: 'https://mm.kaist.ac.kr/projects/voicedit/' } },
+
+      { year: 2024, venue: 'CVPR 2024', thumb: '12_faces.png',
+        title: 'Faces that Speak: Jointly Synthesising Talking Face and Speech from Text',
+        authors: 'Y. Jang*, J. Kim*, J. Ahn, D. Kwak, H. Yang, Y. Ju, I. Kim, B. Kim, J. S. Chung',
+        links: { Paper: 'https://openaccess.thecvf.com/content/CVPR2024/papers/Jang_Faces_that_Speak_Jointly_Synthesising_Talking_Face_and_Speech_from_CVPR_2024_paper.pdf', Project: 'https://mm.kaist.ac.kr/projects/faces-that-speak/' } },
+      { year: 2024, venue: 'ACM MM 2024', thumb: '11_letme.png',
+        title: 'Let Me Finish My Sentence: Video Temporal Grounding with Holistic Text Understanding',
+        authors: 'J. Woo, H. Ryu, Y. Jang, J. W. Cho, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/abs/2410.13598' } },
+      { year: 2024, venue: 'ICASSP 2024', thumb: '10_slowfastsign.png',
+        title: 'SlowFast Network for Continuous Sign Language Recognition',
+        authors: 'J. Ahn*, Y. Jang*, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/abs/2309.12304', Code: 'https://github.com/kaistmm/SlowFastSign' } },
+      { year: 2024, venue: 'ICASSP 2024', thumb: '9_voxmm.png',
+        title: 'VoxMM: Rich Transcription of Conversations in the Wild',
+        authors: 'D. Kwak*, J. Jung*, K. Nam, Y. Jang, J. W. Jung, S. Watanabe, J. S. Chung',
+        links: { Paper: 'https://ieeexplore.ieee.org/document/10446300', Dataset: 'https://mm.kaist.ac.kr/projects/voxmm/' } },
+      { year: 2024, venue: 'ICASSP 2024', thumb: '8_fregrad.png',
+        title: 'FreGrad: Lightweight and Fast Frequency-aware Diffusion Vocoder',
+        authors: 'T. D. Nguyen*, J. Kim*, Y. Jang, J. Kim, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/abs/2401.10032', Project: 'https://mm.kaist.ac.kr/projects/FreGrad/', Code: 'https://github.com/kaistmm/fregrad' } },
+      { year: 2024, venue: 'ICASSP 2024', thumb: '7_diff.png',
+        title: 'Seeing Through the Conversation: Audio-Visual Speech Separation based on Diffusion Model',
+        authors: 'S. Lee*, C. Jung*, Y. Jang, J. Kim, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/abs/2310.19581', Project: 'https://mm.kaist.ac.kr/projects/avdiffuss/' } },
+      { year: 2024, venue: 'ICASSP 2024', thumb: '6_talknce.png',
+        title: 'TalkNCE: Improving Active Speaker Detection with Talk-Aware Contrastive Learning',
+        authors: 'C. Jung*, S. Lee*, K. Nam, K. Rho, Y. J. Kim, Y. Jang, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/abs/2309.12306' } },
+
+      { year: 2023, venue: 'ICASSP 2023', thumb: '5_ssslr.png',
+        title: 'Self-Sufficient Framework for Continuous Sign Language Recognition',
+        authors: 'Y. Jang, Y. Oh, J. W. Cho, M. Kim, D. Kim, I. S. Kweon, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/abs/2303.11771' } },
+      { year: 2023, venue: 'ACM MM 2023', thumb: '4_that.png',
+        title: 'That’s What I Said: Fully-Controllable Talking Face Generation',
+        authors: 'Y. Jang*, K. Rho*, J. Woo, H. Lee, J. Park, Y. Lim, B. Kim, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/abs/2304.03275', Project: 'https://mm.kaist.ac.kr/projects/FC-TFG/' } },
+      { year: 2023, venue: 'ICASSP 2023', thumb: '3_kws.png',
+        title: 'Metric Learning for User-Defined Keyword Spotting',
+        authors: 'J. Jung*, Y. Kim*, J. Park, Y. Lim, B. Y. Kim, Y. Jang, J. S. Chung',
+        links: { Paper: 'https://arxiv.org/abs/2211.00439', Project: 'https://mm.kaist.ac.kr/projects/kws/', Code: 'https://github.com/kaistmm/Metric-UD-KWS' } },
+
+      { year: 2022, venue: 'BMVC 2022', thumb: '2_sos.png',
+        title: 'Signing Outside the Studio: Benchmarking Background Robustness for Continuous Sign Language Recognition',
+        authors: 'Y. Jang, Y. Oh, J. W. Cho, D. Kim, J. S. Chung, I. S. Kweon',
+        links: { Paper: 'https://arxiv.org/abs/2211.00448' } },
+
+      { year: 2021, venue: 'FG 2021', thumb: '1_ksl.png',
+        title: 'KSL-Guide: A Large-Scale Korean Sign Language Dataset Including Interrogative Sentences for Guiding the Deaf and Hard-of-Hearing',
+        authors: 'S. Ham, K. Park, Y. Jang, Y. Oh, S. Yun, S. Yoon, C. Kim, H. Park, I. S. Kweon',
+        links: { Paper: 'https://ieeexplore.ieee.org/document/9667011', Dataset: 'https://aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&aihubDataSe=realm&dataSetSn=103' } },
+    ];
+
+    /* =========================================================
+       RENDERING — no need to edit below
+       ========================================================= */
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function authorsHTML(str) {
+      // Bold "Y. Jang" (with or without the * equal-contribution mark)
+      const re = new RegExp('(' + ME.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\*?)', 'g');
+      return esc(str).replace(re, '<strong>$1</strong>');
+    }
+
+    function venueSummary(items) {
+      const counts = new Map();
+      items.forEach(p => {
+        const base = p.venue.replace(/\s+\d{4}$/, '');
+        counts.set(base, (counts.get(base) || 0) + 1);
+      });
+      return [...counts].map(([v, n]) => n > 1 ? `${v} ×${n}` : v).join(' · ');
+    }
+
+    const chevron = '<svg class="chev" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>';
+
+    function render() {
+      const years = [...new Set(PUBS.map(p => p.year))].sort((a, b) => b - a);
+      const html = years.map(y => {
+        const items = PUBS.filter(p => p.year === y);
+        const rows = items.map(p => {
+          const thumb = SHOW_THUMBS && p.thumb
+            ? `<img class="pub-thumb" src="./assets/thumbs/${esc(p.thumb)}" alt="" loading="lazy">`
+            : '';
+          const links = Object.entries(p.links || {})
+            .map(([label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`)
+            .join('');
+          return `<li class="pub">${thumb}
+            <div class="pub-body">
+              <span class="pub-title"${!SHOW_THUMBS && p.thumb ? ` data-thumb="${esc(p.thumb)}"` : ''}>${esc(p.title)}</span>
+              <span class="pub-authors">${authorsHTML(p.authors)}</span>
+              <span class="pub-meta"><span class="pub-venue">${esc(p.venue)}</span>${links}</span>
+            </div></li>`;
+        }).join('');
+        const open = OPEN_YEARS.includes(y) ? ' open' : '';
+        return `<details class="year"${open}>
+          <summary>
+            <span class="year-num">${y}</span>
+            <span class="year-meta">
+              <span class="year-count">${items.length} ${items.length === 1 ? 'paper' : 'papers'}</span>
+              <span class="year-venues">${esc(venueSummary(items))}</span>
+            </span>
+            <span style="color: var(--muted); display: flex">${chevron}</span>
+          </summary>
+          <ol class="pubs">${rows}</ol>
+        </details>`;
+      }).join('');
+
+      document.getElementById('pub-list').innerHTML = html;
+      document.getElementById('pub-total').textContent = PUBS.length;
+    }
+
+    function syncToggleLabel() {
+      const all = [...document.querySelectorAll('details.year')];
+      document.getElementById('toggle-all').textContent = all.every(d => d.open) ? 'Collapse all' : 'Expand all';
+    }
+
+    render();
+    syncToggleLabel();
+
+    // Section menu: highlight the section currently in view
+    const tocLinks = [...document.querySelectorAll('.toc a, .topbar-links a')];
+    const tocTargets = [...document.querySelectorAll('.toc a')].map(a => document.querySelector(a.getAttribute('href')));
+    const topbar = document.querySelector('.topbar');
+    const sidebar = document.querySelector('aside');
+    function syncToc() {
+      let current = tocTargets[0];
+      tocTargets.forEach(el => { if (el.getBoundingClientRect().top <= 140) current = el; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = tocTargets[tocTargets.length - 1];
+      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+      // phone bar shows the small photo once the big one has scrolled away
+      topbar.classList.toggle('scrolled', sidebar.getBoundingClientRect().bottom < 60);
+    }
+    syncToc();
+    window.addEventListener('scroll', syncToc, { passive: true });
+    window.addEventListener('resize', syncToc);
+
+    // Thumbnail preview while hovering a paper title (mouse devices only)
+    const preview = document.getElementById('pub-preview');
+    const previewImg = preview.querySelector('img');
+    const pubList = document.getElementById('pub-list');
+    if (window.matchMedia('(hover: hover)').matches) {
+      const place = e => {
+        const w = preview.offsetWidth, h = preview.offsetHeight;
+        let x = e.clientX + 20, y = e.clientY + 18;
+        if (x + w > window.innerWidth - 8) x = e.clientX - w - 20;
+        if (y + h > window.innerHeight - 8) y = e.clientY - h - 18;
+        preview.style.left = Math.max(8, x) + 'px';
+        preview.style.top = Math.max(8, y) + 'px';
+      };
+      pubList.addEventListener('mouseover', e => {
+        const t = e.target.closest('.pub-title[data-thumb]');
+        if (!t) return;
+        previewImg.src = './assets/thumbs/' + t.dataset.thumb;
+        place(e);
+        preview.classList.add('show');
+      });
+      pubList.addEventListener('mousemove', e => { if (preview.classList.contains('show')) place(e); });
+      pubList.addEventListener('mouseout', e => {
+        if (e.target.closest('.pub-title[data-thumb]')) preview.classList.remove('show');
+      });
+    }
+
+    const themeBtn = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    const syncThemeLabel = () => { themeBtn.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; };
+    syncThemeLabel();
+    document.querySelectorAll('.theme-toggle').forEach(btn => btn.addEventListener('click', () => {
+      const dark = root.dataset.theme !== 'dark';
+      if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeLabel();
+    }));
+    document.querySelectorAll('details.year').forEach(d => d.addEventListener('toggle', syncToggleLabel));
+    document.getElementById('toggle-all').addEventListener('click', () => {
+      const all = [...document.querySelectorAll('details.year')];
+      const openAll = !all.every(d => d.open);
+      all.forEach(d => { d.open = openAll; });
+      syncToggleLabel();
     });
-
-    // 2) 시스템 다크모드 설정에 따라 자동 적용
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (prefersDark) {
-        document.body.classList.add('dark-mode');
-    }
-
-    // 3) 다크모드 토글 버튼 이벤트 연결
-    const toggleBtn = document.getElementById('darkModeToggle');
-    if (toggleBtn) {
-        toggleBtn.textContent = document.body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
-        toggleBtn.addEventListener('click', function() {
-            document.body.classList.toggle('dark-mode');
-            this.textContent = document.body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
-        });
-    }
-});
-</script>
-
-
+  </script>
 </body>
 </html>
-
