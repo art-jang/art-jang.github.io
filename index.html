@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Youngjoon Jang</title>
   <meta name="description" content="Youngjoon Jang — Postdoctoral Researcher, Visual Geometry Group (VGG), University of Oxford. Multimodal learning for human communication: sign language translation and alignment, talking-face generation, audio-visual LLMs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://art-jang.github.io/">
+  <meta property="og:title" content="Youngjoon Jang">
+  <meta property="og:description" content="Postdoctoral Researcher, VGG, University of Oxford. Multimodal learning for human communication: sign language, talking faces, audio-visual LLMs.">
+  <meta property="og:image" content="https://art-jang.github.io/assets/profile/profile-560.jpg">
+  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -38,6 +44,7 @@
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     main > section { scroll-margin-top: 40px; }
     body {
       position: relative;
@@ -142,8 +149,8 @@
         background: var(--bg);
         border-bottom: 1px solid var(--line);
       }
-      .topbar-me { flex: 0 0 28px; opacity: 0; transition: opacity .15s; }
-      .topbar.scrolled .topbar-me { opacity: 1; }
+      .topbar-me { flex: 0 0 28px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+      .topbar.scrolled .topbar-me { opacity: 1; pointer-events: auto; }
       .topbar-me img { display: block; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
       .topbar-links { flex: 1 1 auto; min-width: 0; display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
       .topbar-links::-webkit-scrollbar { display: none; }
@@ -169,18 +176,27 @@
         flex: 1 1 100%;
         max-width: none;
         display: grid;
-        grid-template-columns: 88px minmax(0, 1fr);
-        column-gap: 16px;
+        grid-template-columns: 120px minmax(0, 1fr);
+        column-gap: 18px;
         row-gap: 4px;
         align-items: center;
       }
-      .photo { grid-row: 1 / 3; width: 88px; max-width: none; }
+      .photo { grid-row: 1 / 3; width: 120px; max-width: none; }
       .name { font-size: 28px; }
       .name-ko { font-size: 16px; }
       .role { align-self: start; font-size: 14px; }
-      .links { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: 8px; margin-top: 14px; border-top: 0; }
-      .links a { padding: 6px 12px; border: 1px solid var(--btn-border); border-radius: 6px; font-size: 14px; }
-      .links a small { display: none; }
+      /* profile links: one justified line between two hairlines */
+      .links {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 12px;
+        max-width: 440px;
+        margin-top: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .links a { padding: 11px 0; border-bottom: 0; font-size: 14px; }
+      .links a small, .wide-only { display: none; }
     }
 
     /* Thumbnail shown while hovering a paper title */
@@ -286,8 +302,17 @@
     .pub-title { font-weight: 600; line-height: 1.45; }
     .pub-authors { font-size: 14px; color: var(--muted); }
     .pub-authors strong { color: var(--fg); font-weight: 600; }
-    .pub-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 14px; padding-top: 2px; }
-    .pub-meta a { font-weight: 500; }
+    .pub-meta { display: flex; flex-wrap: wrap; gap: 2px 7px; align-items: baseline; font-size: 13px; padding-top: 2px; }
+    .pub-meta a {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: lowercase;
+      text-decoration: none;
+    }
+    .pub-meta a::before { content: '['; }
+    .pub-meta a::after { content: ']'; }
+    .pub-meta a:hover { text-decoration: underline; }
     .pub-venue { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; color: var(--accent); }
 
     /* ---------- CV blocks ---------- */
@@ -317,7 +342,7 @@
 <body>
   <!-- Phones / narrow screens: slim bar that stays at the top while scrolling -->
   <div class="topbar">
-    <a class="topbar-me" href="#top" aria-label="Back to top"><img src="./assets/profile/profile.png" alt=""></a>
+    <a class="topbar-me" href="#top" aria-label="Back to top"><img src="./assets/profile/profile-560.jpg" alt=""></a>
     <nav class="topbar-links" aria-label="On this page">
       <a href="#about">About</a>
       <a href="#publications">Papers</a>
@@ -330,7 +355,7 @@
   <div class="page" id="top">
 
     <aside>
-      <img class="photo" src="./assets/profile/profile.png" alt="Youngjoon Jang">
+      <img class="photo" src="./assets/profile/profile-560.jpg" alt="Youngjoon Jang">
       <div>
         <h1 class="name serif">Youngjoon Jang</h1>
         <div class="name-ko serif">장영준</div>
@@ -342,7 +367,7 @@
       <nav class="links" aria-label="Profiles">
         <a href="mailto:jyj@mmai.io"><span>Email</span><small>jyj (at) mmai.io</small></a>
         <a href="./assets/cv/[CV]Youngjoon.pdf" target="_blank"><span>CV</span><small>PDF ↓</small></a>
-        <a href="https://scholar.google.com/citations?user=oB5AOQQAAAAJ&hl=en" target="_blank"><span>Google Scholar</span><small>↗</small></a>
+        <a href="https://scholar.google.com/citations?user=oB5AOQQAAAAJ&hl=en" target="_blank"><span><span class="wide-only">Google </span>Scholar</span><small>↗</small></a>
         <a href="https://github.com/art-jang" target="_blank"><span>GitHub</span><small>art-jang</small></a>
         <a href="https://www.linkedin.com/in/youngjoon-jang-6142241b7/" target="_blank"><span>LinkedIn</span><small>↗</small></a>
       </nav>
@@ -464,7 +489,7 @@
         title: 'Segment, Embed, and Align: A Universal Recipe for Aligning Subtitles to Signing',
         authors: 'Z. Jiang, Y. Jang, L. Momeni, G. Varol, S. Ebling, A. Zisserman',
         links: { Paper: 'https://arxiv.org/abs/2512.08094' } },
-      { year: 2026, venue: 'IEEE TASLP', thumb: '20_ednet.png',
+      { year: 2026, venue: 'IEEE TASLP 2026', thumb: '20_ednet.png',
         title: 'EDNet: A Distortion-Agnostic Speech Enhancement Framework with Gating Mamba Mechanism and Phase Shift-Invariant Training',
         authors: 'D. Kwak, Y. Jang, S. Kim, J. S. Chung',
         links: { Paper: 'https://arxiv.org/pdf/2506.16231' } },
@@ -476,7 +501,7 @@
         title: 'FastAV: Efficient Token Pruning for Audio-Visual Large Language Model Inference',
         authors: 'C. Jung, Y. Jang, S. Lee, J. S. Chung',
         links: { Paper: 'https://arxiv.org/pdf/2601.13143' } },
-      { year: 2026, venue: 'IEEE TMM', thumb: '16_alignment.png',
+      { year: 2026, venue: 'IEEE TMM 2026', thumb: '16_alignment.png',
         title: 'Deep Understanding of Sign Language for Sign to Subtitle Alignment',
         authors: 'Y. Jang*, J. Choi*, J. Ahn, J. S. Chung',
         links: { Paper: 'https://arxiv.org/pdf/2503.03287', Code: 'https://github.com/art-jang/sign-to-subtitle' } },
