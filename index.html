@@ -11,28 +11,35 @@
 <meta property="og:description" content="Postdoctoral researcher, VGG, University of Oxford. Multimodal AI for human communication: sign language, faces and video, speech, and audio-visual LLMs.">
 <meta property="og:image" content="https://art-jang.github.io/assets/profile/profile-560.jpg">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme:dark)">
+<script>document.documentElement.dataset.theme = (() => { try { return localStorage.theme; } catch (e) {} })() || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');   // before anything is painted</script>
+<link rel="icon" href="favicon.ico?bat" sizes="32x32">
+<link rel="icon" href="assets/bat.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?bat">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap"><style>.map,.seek{display:none!important}</style></noscript>
 <style>
-:root{--w:20px;--h:52px;--r:36px;--c:28px;--d:24px;--pad:max(20px,calc((100vw - 1160px)/2));--gut:calc(var(--w)*4);
-  --ink:#161616;--mut:#595959;
-  --sign:#00663b;--face:#ffd11a;--speech:#f7a8c4;--llm:#8c0d4c;            /* the four bands */
-  --sign-2:#cde1d7;--face-2:#fff1b8;--speech-2:#fde4ed;--llm-2:#e8d0db;    /* the same, when another band is chosen */
-  --sign-l:#00663b;--face-l:#f3b200;--speech-l:#ee6f9f;--llm-l:#8c0d4c;    /* and as thin lines, where pale colours fade */
-  --work:#161616;--study:#a9a9a9}
+:root{color-scheme:light;--w:15px;--g:3px;--h:47px;--r:28px;--c:22px;--d:17px;--p:calc(var(--w) + var(--g));--pad:max(20px,calc((100vw - 1160px)/2));--gut:calc(var(--w)*4 + var(--g)*3);
+  --work:var(--sign);--study:var(--llm);
+  --bg:#ffffff;--ink:#181a20;--mut:#4d5057;--rule:#d9dbdf;--off:#edeef1;--pick:#3c54a3;--on-pick:#ffffff;--ring:#1b5cff;
+  --sign:#f4bfc5;--face:#e3bbd6;--speech:#c5bfe6;--llm:#a7c0e8;--on:#181a20;      /* the four bands, and the words on them */
+  --sign-l:#bb5d6d;--face-l:#a65d92;--speech-l:#796ab2;--llm-l:#4472bc;       /* the same as thin lines, where pastel would vanish */
+  --sign-d:#902c43;--face-d:#80346d;--speech-d:#584691;--llm-d:#2152a1;--on-d:#ffffff     /* and strong, for the one that is chosen */}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121417;--ink:#f2f3f6;--mut:#b8bac0;--rule:#3c3d40;--off:#282a2e;--pick:#acc3fe;--on-pick:#14161c;--ring:#8ab4ff;
+  --sign:#e3adb3;--face:#d2a9c5;--speech:#b4add5;--llm:#95afd7;--on:#14161c;
+  --sign-l:#da969f;--face-l:#c693b6;--speech-l:#a299cc;--llm-l:#7b9cd0;
+  --sign-d:#ffccd1;--face-d:#fec7ed;--speech-d:#dbd5fe;--llm-d:#c7dcff;--on-d:#14161c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:17px/1.5 'Red Hat Text',Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);transition:background-color .3s,color .3s;font:17px/1.5 'Red Hat Text',Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;overflow-x:clip}
 h1,h2,h3,.y,.lead,.io,.sum,button{font-family:'Red Hat Display',Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
 h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}
 a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.2em}a:hover{text-decoration-thickness:3px}
 button{font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:3px solid #1b5cff;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
 .sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:.35em}
 .ic.f{fill:currentColor;stroke:none}
@@ -40,102 +47,104 @@ button{font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor
 
 /* first screen */
 header{padding:clamp(28px,5vw,64px) var(--pad) clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,67fr) minmax(0,63fr);gap:24px 56px;align-items:end}
-h1{font-size:clamp(54px,8.6vw,118px);font-weight:900;letter-spacing:-.045em;line-height:.9}
-h1 span{display:block;font-size:.27em;font-weight:700;letter-spacing:0;line-height:1;margin-top:.7em}
-.lead{font-weight:800;font-size:clamp(21px,1.85vw,25px);line-height:1.26;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(54px,8.6vw,118px);font-weight:800;letter-spacing:-.045em;line-height:.9}
+h1 span{display:block;width:max-content;margin-top:.7em;padding:.36em .5em .4em;border-radius:.2em;background:var(--pick);color:var(--on-pick);font-size:max(.2em,14px);font-weight:700;letter-spacing:0;line-height:1}
+.lead{font-weight:700;font-size:clamp(21px,1.85vw,25px);line-height:1.26;letter-spacing:-.015em;text-wrap:balance}
 .who{margin-top:14px;max-width:34em;text-wrap:pretty}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px;font-weight:700;font-size:15.5px}
-.go a{white-space:nowrap}.cv{background:var(--ink);color:#fff;text-decoration:none;padding:9px 17px;border-radius:99px}.cv:hover{background:var(--sign)}
+.go a{white-space:nowrap}.cv{background:var(--ink);color:var(--bg);text-decoration:none;padding:9px 17px;border-radius:99px}.cv:hover{background:var(--pick);color:var(--on-pick)}
+#mode{width:44px;height:44px;margin:-10px -8px;display:grid;place-items:center}#mode .ic{margin:0;width:21px;height:21px}
 
 /* the bands sweeping in from the right */
-#sweep{position:relative;height:calc(var(--h)*4 + var(--r))}
+#sweep{position:relative;height:calc(var(--h)*4 + var(--g)*3 + var(--r))}
 #sweep>svg{display:block;width:100%;height:100%}#sweep path{transition:fill .2s}
 #sweep button{position:absolute;left:calc(var(--pad) + var(--gut) + var(--r));right:0;height:var(--h);padding:0 14px;display:flex;align-items:center;white-space:nowrap;font-weight:700;font-size:clamp(16px,1.6vw,21px)}
 #sweep .n{min-width:12.4em;text-align:left}#sweep .n b{font-weight:900;margin-left:.5em}
 #sweep button:hover .t,#sweep button[aria-pressed=true] .t{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}
-#sweep img{position:absolute;right:calc(var(--pad) + 8px);top:calc(var(--h)*2);translate:0 -50%;width:min(calc(var(--h)*4.6),calc(100vw - 590px));aspect-ratio:1;border-radius:50%;border:9px solid #fff;box-shadow:0 0 0 6px var(--ink)}
+#sweep img{position:absolute;right:calc(var(--pad) + 8px);top:calc(var(--h)*2 + var(--g)*1.5);translate:0 -50%;width:min(calc(var(--h)*4.6),calc(100vw - 590px));aspect-ratio:1;border-radius:50%;border:7px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
 
 /* the bands running down through the lists */
 .line{margin:-1px var(--pad) 0}
 .line>*{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:10px 44px;padding:17px 0 25px calc(var(--gut) + 48px)}
 .line .find{display:block;padding-block:26px 6px}
-.line .y{display:block;font-weight:900;font-size:clamp(46px,5.6vw,76px);letter-spacing:-.04em;line-height:1;padding-top:40px;padding-bottom:14px}
-.bar{position:absolute;top:0;bottom:0;left:calc(var(--w)*var(--n));width:var(--w)}
+.line .y{display:block;font-weight:800;font-size:clamp(46px,5.6vw,76px);letter-spacing:-.04em;line-height:1;padding-top:40px;padding-bottom:14px}
+.bar{position:absolute;top:0;bottom:0;left:calc(var(--p)*var(--n));width:var(--w);transition:background-color .3s}
 .bar.end{bottom:auto;height:calc(17px + var(--d));border-radius:0 0 99px 99px}
 .stop,.tick{position:absolute;--mid:29px}
-.stop{top:calc(var(--mid) - var(--d)/2);left:calc(var(--w)*(var(--n) + .5) - var(--d)/2);width:var(--d);height:var(--d);border:5px solid var(--ink);border-radius:50%;background:#fff}
-.tick{top:calc(var(--mid) - 2px);left:calc(var(--w)*(var(--n) + .5));width:calc(var(--gut) + 34px - var(--w)*(var(--n) + .5));height:4px;background:var(--ink)}
-.line>li:hover .stop,.line>li.found .stop{background:var(--ink)}
+.stop{top:calc(var(--mid) - var(--d)/2);left:calc(var(--p)*var(--n) + var(--w)/2 - var(--d)/2);width:var(--d);height:var(--d);border:3px solid var(--ink);border-radius:50%;background:var(--bg)}
+.tick{top:calc(var(--mid) - 1px);left:calc(var(--p)*var(--n) + var(--w)/2);width:calc(var(--gut) + 34px - var(--p)*var(--n) - var(--w)/2);height:2px;background:var(--ink)}
+.line>li:hover .stop,.line>li.found .stop{background:var(--pick)}
 .line>li.found h3{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.2em}
 
-.sum{font-weight:900;font-size:clamp(26px,2.9vw,38px);line-height:1.1;letter-spacing:-.03em;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;min-height:44px}
+.sum{font-weight:800;font-size:clamp(26px,2.9vw,38px);line-height:1.1;letter-spacing:-.03em;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;min-height:44px}
 .sum:focus{outline:0;box-shadow:none}.bars{display:contents}
 .star{display:inline-block;margin-left:18px;font:500 15px/1 'Red Hat Text',sans-serif;letter-spacing:0;color:var(--mut)}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}.head .sum{flex:1 1 320px;overflow-wrap:anywhere}
 .seek{position:relative;flex:0 1 300px;order:1}.seek .ic{position:absolute;left:16px;top:13px;width:18px;height:18px;margin:0;stroke-width:2.6;pointer-events:none}
-.seek input{display:block;width:100%;height:44px;padding:0 14px 0 44px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:inherit;font:500 16px/1.2 'Red Hat Text',Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
+.seek input{display:block;width:100%;height:44px;padding:0 14px 0 44px;border:2px solid var(--ink);border-radius:99px;background:var(--bg);color:inherit;font:500 16px/1.2 'Red Hat Text',Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
 .seek input::placeholder{color:var(--mut);opacity:1}
-.all{background:var(--ink);color:#fff;font-size:16px;font-weight:700;letter-spacing:0;padding:0 20px;height:44px;border-radius:99px}.all:hover{background:var(--sign)}
+.all{background:var(--ink);color:var(--bg);font-size:16px;font-weight:700;letter-spacing:0;padding:0 20px;height:44px;border-radius:99px}.all:hover{background:var(--pick);color:var(--on-pick)}
 
 /* what goes in, what comes out: one thread per paper, with the paper beside it */
 .map{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:14px 44px;margin-top:12px}.map[hidden],.plain .map,.plain .seek{display:none}
 .how{grid-column:1/-1;font-size:16px;color:var(--mut)}@media(hover:none){.how .mouse{display:none}}@media(hover:hover){.how .touch{display:none}}
 #weave{position:relative;height:316px}
 #weave svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom}
-#weave path{fill:none;stroke-width:2.8;transition:opacity .2s,stroke .2s}#weave rect{fill:var(--ink)}
+#weave path{fill:none;stroke-width:3.2;transition:opacity .2s,stroke .2s}#weave rect{fill:var(--ink)}
 #weave i{position:absolute;top:0;font-style:normal;font-size:14px;line-height:1;color:var(--mut)}
 #weave button{position:absolute;translate:0 -50%;padding:7px 0;font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap}
 #weave button:hover,#weave button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.22em}
-#card{position:relative;min-height:316px;border-radius:16px;box-shadow:0 0 0 4px var(--ink);overflow:hidden;background:#fff}
+#card{position:relative;min-height:316px;border-radius:16px;box-shadow:0 0 0 2px var(--ink);overflow:hidden;background:var(--bg)}
 #card .see{display:block;width:100%;text-align:left}#card img{display:block;width:100%;aspect-ratio:16/9}
 #card .io{font-size:15px;line-height:20px;margin:9px 16px 2px}
 #card h3{font-size:15.5px;line-height:1.24;margin:0 16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#card .see:hover h3{text-decoration:underline}
 #card .m{font-size:14.5px;margin:5px 16px 10px;white-space:nowrap}#card .m a{padding-block:10px}
-#card .free{display:none;position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font:500 25px/34px 'Red Hat Text',sans-serif}#card.kept .free{display:block}#card .free:hover{background:var(--llm)}#card .m a,#card .m b{margin-right:11px}
+#card .free{display:none;position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 25px/34px 'Red Hat Text',sans-serif}#card.kept .free{display:block}#card .free:hover{background:var(--pick);color:var(--on-pick)}#card .m a,#card .m b{margin-right:11px}
 
 /* one paper */
 .io{font-weight:800;font-size:17px;line-height:24px;margin-bottom:5px}.io span{white-space:nowrap}
 h3{font-weight:700;font-size:21px;line-height:1.25;text-wrap:pretty}
 h3+p{margin-top:5px;max-width:40em;text-wrap:pretty}
 small{display:block;margin-top:6px;font-size:14.5px;color:var(--mut)}small b{color:var(--ink)}
-.m{margin-top:8px}.m b,.m a,.m em{margin-right:14px}.m em{font-style:normal;color:var(--sign);font-weight:700}#career .m{margin:0}
+.m{margin-top:8px}.m b,.m a,.m em{margin-right:14px}.m em{font-style:normal;color:var(--pick);font-weight:700}#career .m{margin:0}
 .pic{display:block;width:100%;aspect-ratio:16/9;cursor:zoom-in;align-self:start}.pic img{display:block;width:100%;height:100%;object-fit:contain}
+[data-theme=dark] .lit,[data-theme=dark] #big img+p+img{background:#fff;border-radius:10px;padding:10px}   /* pictures that only exist on white */
 
 /* work, study, awards */
 section{padding-top:88px}
-h2{font-weight:900;font-size:clamp(46px,5.6vw,76px);letter-spacing:-.04em;line-height:1;padding:0 var(--pad) 0 calc(var(--pad) + var(--gut) + 48px)}
+h2{font-weight:800;font-size:clamp(46px,5.6vw,76px);letter-spacing:-.04em;line-height:1;padding:0 var(--pad) 0 calc(var(--pad) + var(--gut) + 48px)}
 h2 a{font:700 17px/1 'Red Hat Text',sans-serif;letter-spacing:0;margin-left:14px;vertical-align:middle}
 #career{padding-top:28px}#career>*{grid-template-columns:68px minmax(0,1fr) 190px;gap:0 22px;padding-block:14px;align-items:center;min-height:82px}#career .stop,#career .tick{--mid:50%}
-#career .logo{display:grid;place-items:center;height:54px}#career .logo img{display:block;max-width:68px;max-height:54px}
+#career .logo{display:grid;place-items:center;height:54px}#career .logo img{display:block;max-width:68px;max-height:54px}[data-theme=dark] #career .logo img{background:#fff;border-radius:7px;padding:5px}
 #career .bar.end{height:50%}
 .more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;padding:56px var(--pad) 0 calc(var(--pad) + var(--gut) + 48px)}
-.more h3{font-size:26px;font-weight:900;margin-bottom:14px}
+.more h3{font-size:26px;font-weight:800;margin-bottom:14px}
 .more li{display:grid;grid-template-columns:62px minmax(0,1fr);padding:7px 0}.more .plain li{display:block}.more ul+h3{margin-top:36px}
-footer{margin-top:96px;background:var(--sign);color:#fff;padding:clamp(36px,6vw,80px) var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 56px}
-footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;letter-spacing:-.04em;text-decoration:none}footer a:hover{text-decoration:underline}
+footer{margin-top:96px;background:var(--sign);color:var(--on);padding:clamp(36px,6vw,80px) var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 56px}
+footer a{font:800 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;letter-spacing:-.04em;text-decoration:none}footer a:hover{text-decoration:underline}
 
 /* the bands again, as a bar that follows you down */
-#tabs{position:fixed;inset:0 0 auto;z-index:2;display:flex;height:50px;translate:0 -110%;visibility:hidden;transition:translate .2s,visibility .2s;overflow-x:auto;scrollbar-width:none}
+#tabs{position:fixed;inset:0 0 auto;z-index:2;display:flex;gap:var(--g);background:var(--bg);height:50px;translate:0 -110%;visibility:hidden;transition:translate .2s,visibility .2s;overflow-x:auto;scrollbar-width:none}
 #tabs.show{translate:0 0;visibility:visible}
 #tabs>*{flex:1 0 auto;padding:0 16px;font:700 15.5px/50px 'Red Hat Display',sans-serif;text-align:center;text-decoration:none;white-space:nowrap}
-#tabs .slim{display:none}#tabs :focus-visible,#card .see:focus-visible{outline-offset:-5px;box-shadow:inset 0 0 0 8px #fff}
-#tabs [data-k=""],#tabs a{background:#fff;color:var(--ink);box-shadow:inset 0 -3px 0 #e2e2e2}#tabs [data-k=""][aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+#tabs .slim{display:none}#tabs :focus-visible,#card .see:focus-visible{outline-offset:-5px;box-shadow:inset 0 0 0 8px var(--bg)}
+#tabs [data-k=""],#tabs a{background:var(--bg);color:var(--ink);box-shadow:inset 0 -2px 0 var(--rule)}#tabs [data-k=""][aria-pressed=true]{background:var(--pick);color:var(--on-pick);box-shadow:none}
 
-#big{border:0;padding:0 26px 26px;width:min(1080px,94vw);max-height:92vh;background:#fff;color:var(--ink);overflow:auto}#big::backdrop{background:#000b}
+#big{border:0;padding:0 26px 26px;width:min(1080px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);overflow:auto}#big::backdrop{background:#000b}
 #big img{display:block;width:100%;height:auto}#big p{margin:20px 0 10px;font-weight:700}
-#big button{position:sticky;top:12px;float:right;margin:12px 0;background:var(--ink);color:#fff;font-weight:700;font-size:16px;height:42px;padding:0 20px;border-radius:99px;z-index:1}
+#big button{position:sticky;top:12px;float:right;margin:12px 0;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;height:42px;padding:0 20px;border-radius:99px;z-index:1}
 
 @media(pointer:coarse){.m a{padding-block:10px}}
 @media(max-width:1000px){.map{grid-template-columns:minmax(0,1fr) 264px;column-gap:28px}#weave{height:290px}#card{min-height:290px}.head .sum{flex-basis:250px}.seek{flex-basis:220px}#card .m a:nth-of-type(n+3){display:none}}
 @media(max-width:760px){
-  :root{--w:11px;--h:42px;--r:24px;--c:18px;--d:17px}
+  :root{--w:8px;--h:41px;--r:22px;--c:16px;--d:14px}
   header{grid-template-columns:minmax(0,1fr)}
   .line>*{grid-template-columns:minmax(0,1fr) clamp(150px,29vw,220px);gap:10px 24px;padding-left:calc(var(--gut) + 28px)}
-  .tick{width:calc(var(--gut) + 18px - var(--w)*(var(--n) + .5));height:3px}.stop{border-width:4px}
+  .tick{width:calc(var(--gut) + 18px - var(--p)*var(--n) - var(--w)/2)}
   h3{font-size:19px}h2{padding-left:calc(var(--pad) + var(--gut) + 28px)}h2 a{display:block;margin:14px 0 0}
   .more{grid-template-columns:minmax(0,1fr);padding-inline:var(--pad)}
   #career>*{grid-template-columns:54px minmax(0,1fr) auto;gap:0 16px}#career .logo{height:44px}#career .logo img{max-width:54px;max-height:44px}
-  #sweep img{width:calc(var(--h)*2.3);right:var(--pad);border-width:5px;box-shadow:0 0 0 4px var(--ink)}#sweep button{padding-left:4px}
+  #sweep img{width:calc(var(--h)*2.3);right:var(--pad);border-width:4px;box-shadow:0 0 0 1.5px var(--ink)}#sweep button{padding-left:4px}
   .map{grid-template-columns:minmax(0,1fr) 220px;column-gap:20px}#weave button{font-size:15.5px}#card .m{white-space:normal}
 }
 @media(max-width:620px){
@@ -143,7 +152,7 @@ footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
   .go{gap:2px 16px}.go a{padding-block:11px}.m a{padding-block:10px}.go .cv{margin-right:4px}
   .head .sum{flex-basis:100%}.seek{order:-1;flex:1 1 100%}
   .map{grid-template-columns:minmax(0,1fr);row-gap:16px}.map.aside{display:none}#weave{height:280px}#weave button{font-size:15px}
-  #card{min-height:0;box-shadow:0 0 0 3px var(--ink)}#card h3{font-size:16px;height:2.48em}#card .m{margin-bottom:14px}
+  #card{min-height:0}#card h3{font-size:16px;height:2.48em}#card .m{margin-bottom:14px}
   .line>*{grid-template-columns:minmax(0,1fr)}
   #career>*{grid-template-columns:50px minmax(0,1fr);gap:2px 14px}#career .logo{grid-row:span 2}#career .logo img{max-width:50px}#career .m{font-size:15px}
   .line>li:has(>.pic){grid-template-columns:clamp(112px,38vw,160px) minmax(0,1fr);gap:7px 14px}
@@ -165,6 +174,7 @@ footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
   <symbol id="i-text" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h10"/></symbol>
   <symbol id="i-who" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4.200"/><path d="M4 21c0-4.200 3.500-6.500 8-6.500s8 2.300 8 6.500"/></symbol>
   <symbol id="i-when" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.800 2.300"/></symbol>
+  <symbol id="i-mode" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M12 2.500a9.500 9.500 0 0 1 0 19z" fill="currentColor"/></symbol>
   <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="7.500"/><path d="M16 16l6 6"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.500" width="20" height="15" rx="2.500"/><path d="M3 7l9 6.500L21 7"/></symbol>
   <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.500 12 0l12 9.500-5.242 4.269C17.548 11.249 14.978 9.500 12 9.500c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
@@ -181,7 +191,8 @@ footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
       <a href="mailto:youngjoon@robots.ox.ac.uk" title="youngjoon@robots.ox.ac.uk"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
       <a href="https://scholar.google.com/citations?user=oB5AOQQAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#i-scholar"/></svg>Scholar</a>
       <a href="https://github.com/art-jang" target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-      <a href="https://www.linkedin.com/in/youngjoon-jang-6142241b7/" target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></p>
+      <a href="https://www.linkedin.com/in/youngjoon-jang-6142241b7/" target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <button type="button" id="mode" aria-label="Dark mode" title="Light or dark"><svg class="ic" aria-hidden="true"><use href="#i-mode"/></svg></button></p>
   </div>
 </header>
 <div id="sweep"><svg aria-hidden="true"></svg><img src="assets/profile/portrait.jpg" alt="Youngjoon Jang"></div>
@@ -270,7 +281,6 @@ const NAME = { sign: 'Sign language', face: 'Faces and video', speech: 'Speech',
 const SHORT = { sign: 'Sign', face: 'Faces', speech: 'Speech', llm: 'LLMs' };   // on the bar, on phones
 const ABOUT = { sign: 'on sign language', face: 'on faces and video', speech: 'on speech', llm: 'on audio-visual LLMs' };
 const MAIN = { sign: 'sign>text', face: 'text>video sound>video', speech: 'text>sound sound>sound', llm: 'video>text sound>text' };
-const ON = { sign: '#fff', face: 'var(--ink)', speech: 'var(--ink)', llm: '#fff' };
 const WORD = { sign: 'Signing', video: 'Video', photo: 'Photo', sound: 'Sound', text: 'Text', who: 'Who', when: 'When' };
 const NODE = { photo: 'video', when: 'who' }, node = k => NODE[k] || k;      // photos share a place with video, "when" with "who"
 const IN = ['sign', 'video', 'sound', 'text'], OUT = ['text', 'sound', 'video', 'who'];
@@ -294,10 +304,11 @@ const none = () => !PAPERS.some(hit);
 
 const last = {};   // last visible paper on each band, or nothing if the band has none
 let shown = 0, near = null, pinned = false, over = null, wait = 0;   // the paper in the card, the one under the pointer, whether a click keeps it, the word under the pointer
-const live = k => last[k] !== undefined, colour = k => `var(--${k}${live(k) ? '' : '-2'})`;
+const live = k => last[k] !== undefined, colour = k => now.k === k ? `var(--${k}-d)` : live(k) ? `var(--${k})` : 'var(--off)', letter = k => `var(--${now.k === k ? 'on-d' : live(k) ? 'on' : 'mut'})`;
 
 /* ---- pieces ---- */
 const ARROW = '<svg class="ar" viewBox="0 0 34 18" role="img" aria-label="to"><path d="M2 9h29M24 2l7 7-7 7"/></svg>';
+const root = document.documentElement, pic = t => `assets/teasers/${root.dataset.theme === 'dark' ? 'dark/' : ''}${t}.webp`;
 const flow = (io, words) => { const side = n => [...new Set(steps(io).map(x => x[n]))].map(k => `<span>${words ? `<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>` : ''}${esc(words?.[k] || WORD[k])}</span>`).join(' + '); return side(0) + ARROW + side(1); };
 const links = p => Object.entries(p.links).map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(' ');
 const short = a => { const w = a.trim().split(/\s+/), last = w.pop(); return w.join('-').split('-').map(x => x[0].toUpperCase() + '.').join(' ') + ' ' + last; };   // Joon Son Chung, J. S. Chung
@@ -305,15 +316,15 @@ const names = p => p.authors.split(', ').map(a => { const s = esc(short(a)); ret
 const bars = (i, stop) => BANDS.map((k, n) => live(k) && i > last[k] ? '' : `<i class="bar${stop && i === last[k] ? ' end' : ''}" style="--n:${n};background:${colour(k)}"></i>`).join('');
 const row = p => { const n = BANDS.indexOf(p.band); return `<span class="bars"></span><i class="tick" style="--n:${n}"></i><i class="stop" style="--n:${n}"></i>
   <div><p class="io">${flow(p.io, p.words || {})}</p><h3>${esc(p.title)}</h3><p>${esc(p.say)}</p><small>${names(p)}</small><p class="m"><b>${esc(p.venue)}</b> ${p.note ? `<em>${esc(p.note)}</em> ` : ''}${links(p)}</p></div>
-  <button type="button" class="pic" data-i="${p.i}" aria-label="Enlarge: ${esc(p.idea)}"><img loading="lazy" src="assets/teasers/${p.teaser}.webp" alt="${esc(p.idea)}"></button>`; };
+  <button type="button" class="pic" data-i="${p.i}" aria-label="Enlarge: ${esc(p.idea)}"><img loading="lazy" data-t="${p.teaser}" src="${pic(p.teaser)}" alt="${esc(p.idea)}"></button>`; };
 const rows = PAPERS.map(p => { const li = document.createElement('li'); li.id = 'paper-' + p.i; li.innerHTML = row(p); return li; });   // made once, so pictures never reload
 
-/* ---- the sweep: every edge turns the same round corner. Each band is painted down to the inner edge, so the next one covers it without a seam ---- */
-const px = n => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n));
+/* ---- the sweep: each band comes in from the right and turns down with the same round corner, a fine gap apart from the next ---- */
+const px = n => parseFloat(getComputedStyle(root).getPropertyValue(n));
 function sweep() {
-  const box = $('#sweep'), W = box.clientWidth, w = px('--w'), h = px('--h'), r = px('--r'), c = px('--c'), dpr = window.devicePixelRatio || 1, x = Math.round($('#list').getBoundingClientRect().left * dpr) / dpr, z = x + 4 * w, cy = 4 * h + r, svg = $('#sweep>svg');
-  svg.setAttribute('viewBox', `0 0 ${W} ${cy}`);
-  svg.innerHTML = BANDS.map((k, i) => { const a = x + i * w, t = i * h; return `<path style="fill:${colour(k)}" d="M${W} ${t}H${a + c}A${c} ${c} 0 0 0 ${a} ${t + c}V${cy}H${z}V${4 * h + c}A${c} ${c} 0 0 1 ${z + c} ${4 * h}H${W}Z"/>`; }).join('');
+  const W = $('#sweep').clientWidth, w = px('--w'), g = px('--g'), h = px('--h'), c = px('--c'), n = c + g, dpr = window.devicePixelRatio || 1, x = Math.round($('#list').getBoundingClientRect().left * dpr) / dpr, end = 4 * h + 3 * g + px('--r'), svg = $('#sweep>svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${end}`);
+  svg.innerHTML = BANDS.map((k, i) => { const a = x + i * (w + g), b = a + w, t = i * (h + g), u = t + h; return `<path style="fill:${colour(k)}" d="M${W} ${t}H${a + c}A${c} ${c} 0 0 0 ${a} ${t + c}V${end}H${b}V${u + n}A${n} ${n} 0 0 1 ${b + n} ${u}H${W}Z"/>`; }).join('');
 }
 
 /* ---- the threads ---- */
@@ -335,17 +346,16 @@ function weave() {
     + IN.map(k => `<rect x="${x0}" y="${at['f' + k][0]}" width="5" height="${at['f' + k][1]}"/>`).join('') + OUT.map(k => `<rect x="${x1 - 5}" y="${at['t' + k][0]}" width="5" height="${at['t' + k][1]}"/>`).join('');
   colourThreads();
 }
-const SOFT = { sign: .7, face: 1, speech: 1, llm: .8 };   // dark lines rest lighter, so that no colour shouts
 function colourThreads() {
   $('#card').classList.toggle('kept', pinned);
   if (!$('#threads')) return;   // not woven yet
   const t = $('#threads').children, thick = [near ?? shown, pinned ? shown : near ?? shown];
-  EDGES.forEach((e, n) => { const on = hit(e.p), lit = over && on && e[over[0]] === over[1]; t[n].style.stroke = on ? `var(--${e.p.band}-l)` : '#e6e6e6'; t[n].style.opacity = over ? (lit ? 1 : .22) : on ? SOFT[e.p.band] : 1; });
-  $('#picked').innerHTML = over ? '' : EDGES.filter(e => thick.includes(e.p.i)).map(e => ['#fff;stroke-width:13', 'var(--ink);stroke-width:9', `var(--${e.p.band});stroke-width:5.5`].map(s => `<path d="${e.d}" style="stroke:${s}"/>`).join('')).join('');
+  EDGES.forEach((e, n) => { const on = hit(e.p), lit = over && on && e[over[0]] === over[1]; t[n].style.stroke = on ? `var(--${e.p.band}-${lit || now.k ? 'd' : 'l'})` : 'var(--off)'; t[n].style.opacity = over && !lit ? .3 : 1; });
+  $('#picked').innerHTML = over ? '' : EDGES.filter(e => thick.includes(e.p.i)).map(e => ['var(--bg);stroke-width:12', `var(--${e.p.band}-d);stroke-width:7`].map(s => `<path d="${e.d}" style="stroke:${s}"/>`).join('')).join('');
 }
 function show(i) {
   if (i !== shown || !$('#card').innerHTML) { shown = i; const p = PAPERS[i];
-    $('#card').innerHTML = `<button type="button" class="see" data-go="${i}"><img src="assets/teasers/${p.teaser}.webp" alt=""><p class="io">${flow(p.io, p.words || {})}</p><h3>${esc(p.title)}</h3></button><p class="m"><b>${esc(p.venue)} ${p.year}</b> ${links(p)}</p><button type="button" class="free" aria-label="Stop keeping this paper">×</button>`; }
+    $('#card').innerHTML = `<button type="button" class="see" data-go="${i}"><img data-t="${p.teaser}" src="${pic(p.teaser)}" alt=""><p class="io">${flow(p.io, p.words || {})}</p><h3>${esc(p.title)}</h3></button><p class="m"><b>${esc(p.venue)} ${p.year}</b> ${links(p)}</p><button type="button" class="free" aria-label="Stop keeping this paper">×</button>`; }
   colourThreads();
 }
 const nearest = e => { const r = $('#weave svg').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, d = 26;
@@ -365,8 +375,8 @@ function render() {
     if (p.year !== y) { const li = document.createElement('li'); li.className = 'y'; li.innerHTML = `${bars(p.i)}${p.year}${y ? '' : '<span class="star">* equal contribution</span>'}`; list.push(li); y = p.year; }
     rows[p.i].firstChild.innerHTML = bars(p.i, true); list.push(rows[p.i]); });
   $('#list').replaceChildren(...list);
-  each('#sweep button', b => { const k = b.dataset.k; b.setAttribute('aria-pressed', now.k === k); b.style.color = live(k) ? ON[k] : 'var(--ink)'; });
-  each('#tabs button', b => { const k = b.dataset.k; b.setAttribute('aria-pressed', k ? now.k === k : !any); if (k) { b.style.background = colour(k); b.style.color = live(k) ? ON[k] : 'var(--ink)'; } });
+  each('#sweep button', b => { const k = b.dataset.k; b.setAttribute('aria-pressed', now.k === k); b.style.color = letter(k); });
+  each('#tabs button', b => { const k = b.dataset.k; b.setAttribute('aria-pressed', k ? now.k === k : !any); if (k) { b.style.background = colour(k); b.style.color = letter(k); } });
   each('#weave button', b => b.setAttribute('aria-pressed', now[b.dataset.s] === b.dataset.w));
   sweep(); if (!P.length) return;
   if (!hit(PAPERS[shown])) pinned = false;
@@ -374,7 +384,7 @@ function render() {
 }
 
 /* ---- build once ---- */
-$('#sweep').insertAdjacentHTML('beforeend', BANDS.map((k, i) => `<button type="button" data-k="${k}" style="top:calc(var(--h)*${i})"><span class="n"><span class="t">${NAME[k]}</span><b>${PAPERS.filter(p => p.band === k).length}</b></span><span class="map-text">${flow(MAIN[k])}</span></button>`).join(''));
+$('#sweep').insertAdjacentHTML('beforeend', BANDS.map((k, i) => `<button type="button" data-k="${k}" style="top:calc((var(--h) + var(--g))*${i})"><span class="n"><span class="t">${NAME[k]}</span><b>${PAPERS.filter(p => p.band === k).length}</b></span><span class="map-text">${flow(MAIN[k])}</span></button>`).join(''));
 $('#tabs').innerHTML = `<button type="button" data-k="" aria-label="All ${PAPERS.length} papers"><span class="wide">All ${PAPERS.length}</span><span class="slim">All</span></button>` + BANDS.map(k => `<button type="button" data-k="${k}" aria-label="${NAME[k]}"><span class="wide">${NAME[k]}</span><span class="slim">${SHORT[k]}</span></button>`).join('') + '<a href="#cv">CV</a>';
 $('#weave').insertAdjacentHTML('beforeend', IN.map(k => `<button type="button" data-s="f" data-w="${k}" aria-label="Goes in: ${PLACE[k]}">${PLACE[k]}</button>`).join('') + OUT.map(k => `<button type="button" class="r" data-s="t" data-w="${k}" aria-label="Comes out: ${PLACE[k]}">${PLACE[k]}</button>`).join(''));
 const KINDS = ['work', 'study'];
@@ -393,7 +403,7 @@ function find(i) {   // go from the threads to the paper in the list
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-k],[data-w],[data-go],.pic,.free'); if (!b) return;
   if (b.matches('.pic')) { const p = PAPERS[b.dataset.i];
-    $('#big').innerHTML = `<button type="button">Close</button><img src="assets/teasers/${p.teaser}.webp" alt="${esc(p.idea)}">${p.figure ? `<p>Figure from the paper</p><img src="assets/thumbs/${p.figure}" alt="Figure from ${esc(p.title)}">` : ''}`; return $('#big').showModal(); }
+    $('#big').innerHTML = `<button type="button">Close</button><img data-t="${p.teaser}" src="${pic(p.teaser)}" alt="${esc(p.idea)}">${p.figure ? `<p>Figure from the paper</p><img src="assets/thumbs/${p.figure}" alt="Figure from ${esc(p.title)}">` : ''}`; return $('#big').showModal(); }
   if (b.matches('.free')) { pinned = false; colourThreads(); return $('#card .see').focus({ preventScroll: true }); }
   if ('go' in b.dataset) return find(+b.dataset.go);
   const y = b.getBoundingClientRect().top, { k, s, w } = b.dataset; over = null;
@@ -421,10 +431,20 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && pinned && !$('#big'
 each('#weave button', b => { b.addEventListener('pointerenter', () => { over = [b.dataset.s, b.dataset.w]; colourThreads(); }); b.addEventListener('pointerleave', () => { over = null; colourThreads(); }); });
 $('#big').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('button')) e.currentTarget.close(); });
 
+/* ---- light or dark: the device decides, until the button is used ---- */
+const night = matchMedia('(prefers-color-scheme:dark)');
+function dress(theme) {
+  root.dataset.theme = theme; $('#mode').setAttribute('aria-pressed', theme === 'dark');
+  new Set([...rows.map(li => li.querySelector('img')), ...document.querySelectorAll('img[data-t]')]).forEach(i => { i.classList.remove('lit'); if (!i.src.endsWith('/' + pic(i.dataset.t))) i.src = pic(i.dataset.t); });
+}
+$('#mode').addEventListener('click', () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; dress(t); try { if (night.matches === (t === 'dark')) localStorage.removeItem('theme'); else localStorage.theme = t; } catch (e) {} });
+night.addEventListener('change', e => { let own = ''; try { own = localStorage.theme; } catch (x) {} if (!own) dress(e.matches ? 'dark' : 'light'); });
+addEventListener('error', e => { const i = e.target; if (i.dataset?.t && i.src.includes('/dark/')) { i.classList.add('lit'); i.src = `assets/teasers/${i.dataset.t}.webp`; } }, true);   // no dark picture yet: the light one, on white
+
 /* ---- start ---- */
 if (!now.q && none()) { all(); keep('replace'); }   // an address that leads nowhere
 try { history.replaceState({ ...now }, ''); } catch (e) {}
-render();
+render(); dress(root.dataset.theme);
 const sized = new ResizeObserver(() => { sweep(); weave(); }); sized.observe(document.body); sized.observe($('#weave')); document.fonts.addEventListener('loadingdone', weave);
 const passed = new IntersectionObserver(([e]) => $('#tabs').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-80px 0px 0px' }); passed.observe($('#sweep'));
 }

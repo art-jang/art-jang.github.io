@@ -14,7 +14,9 @@
      aka      optional, short names people may search for
      say      one plain sentence, shown under the title
      links    any labels you like, in order
-     teaser   picture in assets/teasers/ without ".webp", 16:9
+     teaser   picture in assets/teasers/ without ".webp", 16:9, best with a see-through background.
+              A version for dark mode goes into assets/teasers/dark/ under the same name; without one,
+              the light picture is shown on a white card
      idea     the line written on the teaser, read out to people who cannot see it
      figure   optional, the paper's own figure in assets/thumbs/, shown when the teaser is enlarged */
 
