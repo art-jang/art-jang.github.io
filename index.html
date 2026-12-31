@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Youngjoon Jang</title>
-<meta name="description" content="Youngjoon Jang, postdoctoral researcher at the Visual Geometry Group (VGG), University of Oxford. AI for human communication: sign language, faces and video, speech, and audio-visual LLMs.">
+<meta name="description" content="Youngjoon Jang, postdoctoral researcher at the Visual Geometry Group (VGG), University of Oxford. Multimodal AI for human communication: sign language, faces and video, speech, and audio-visual LLMs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://art-jang.github.io/">
 <meta property="og:title" content="Youngjoon Jang">
-<meta property="og:description" content="Postdoctoral researcher, VGG, University of Oxford. AI for human communication: sign language, faces and video, speech, and audio-visual LLMs.">
+<meta property="og:description" content="Postdoctoral researcher, VGG, University of Oxford. Multimodal AI for human communication: sign language, faces and video, speech, and audio-visual LLMs.">
 <meta property="og:image" content="https://art-jang.github.io/assets/profile/profile-560.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -149,7 +149,7 @@ footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
 <header>
   <h1>Youngjoon Jang<span lang="ko">장영준</span></h1>
   <div>
-    <p class="lead">People communicate with hands, faces and voices. I build AI that understands them all, and turns one into another.</p>
+    <p class="lead">People communicate with hands, faces and voices. I build multimodal AI that understands them together, across video, sound and text.</p>
     <p class="who">Postdoctoral researcher at the Visual Geometry Group (VGG), University of Oxford, with <a href="https://www.robots.ox.ac.uk/~az/" target="_blank" rel="noopener">Andrew Zisserman</a>. Ph.D. and M.S. from KAIST.</p>
     <p class="go"><a class="cv" href="assets/cv/%5BCV%5DYoungjoon.pdf" target="_blank" rel="noopener">CV (PDF)</a>
       <a href="mailto:youngjoon@robots.ox.ac.uk" title="youngjoon@robots.ox.ac.uk"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
@@ -216,7 +216,7 @@ const row = p => { const n = BANDS.indexOf(p.band); return `<li id="paper-${p.i}
 /* ---- the sweep: each band is painted down to the inner edge, so the next one covers it without a seam ---- */
 const px = n => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n));
 function sweep() {
-  const box = $('#sweep'), W = box.clientWidth, w = px('--w'), h = px('--h'), r = px('--r'), x = $('#list').getBoundingClientRect().left, cx = x + 4 * w + r, cy = 4 * h + r, svg = $('#sweep>svg');
+  const box = $('#sweep'), W = box.clientWidth, w = px('--w'), h = px('--h'), r = px('--r'), dpr = window.devicePixelRatio || 1, x = Math.round($('#list').getBoundingClientRect().left * dpr) / dpr, cx = x + 4 * w + r, cy = 4 * h + r, svg = $('#sweep>svg');
   box.style.height = cy + 'px'; svg.setAttribute('viewBox', `0 0 ${W} ${cy}`);
   svg.innerHTML = BANDS.map((k, i) => { const a = x + i * w, t = i * h; return `<path style="fill:${colour(k)}" d="M${W} ${t}H${cx}A${cx - a} ${cy - t} 0 0 0 ${a} ${cy}H${x + 4 * w}A${r} ${r} 0 0 1 ${cx} ${4 * h}H${W}Z"/>`; }).join('');
 }
