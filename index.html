@@ -1,707 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Youngjoon Jang</title>
-  <meta name="description" content="Youngjoon Jang — Postdoctoral Researcher, Visual Geometry Group (VGG), University of Oxford. Multimodal learning for human communication: sign language translation and alignment, talking-face generation, audio-visual LLMs.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://art-jang.github.io/">
-  <meta property="og:title" content="Youngjoon Jang">
-  <meta property="og:description" content="Postdoctoral Researcher, VGG, University of Oxford. Multimodal learning for human communication: sign language, talking faces, audio-visual LLMs.">
-  <meta property="og:image" content="https://art-jang.github.io/assets/profile/profile-560.jpg">
-  <meta name="twitter:card" content="summary">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <script>
-    // Light by default; dark only if the visitor chose it before
-    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
-  </script>
-  <style>
-    :root {
-      --bg: #FFFFFF;
-      --fg: #15171A;
-      --text: #2A2E33;
-      --muted: #5B6168;
-      --line: #E5E7EA;
-      --rule: #15171A;
-      --accent: #0B2A4A;
-      --btn-border: #D5DAE0;
-      --thumb-bg: #FFFFFF;
-    }
-    :root[data-theme="dark"] {
-      --bg: #111315;
-      --fg: #E8EAEC;
-      --text: #CDD1D5;
-      --muted: #9AA1A8;
-      --line: #2A2E33;
-      --rule: #E8EAEC;
-      --accent: #8FB8E8;
-      --btn-border: #3A3F45;
-      --thumb-bg: #FFFFFF;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youngjoon Jang</title>
+<meta name="description" content="Youngjoon Jang, postdoctoral researcher at the Visual Geometry Group (VGG), University of Oxford. AI for human communication: sign language, faces and video, speech, and audio-visual LLMs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://art-jang.github.io/">
+<meta property="og:title" content="Youngjoon Jang">
+<meta property="og:description" content="Postdoctoral researcher, VGG, University of Oxford. AI for human communication: sign language, faces and video, speech, and audio-visual LLMs.">
+<meta property="og:image" content="https://art-jang.github.io/assets/profile/profile-560.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{--w:20px;--h:52px;--r:36px;--d:24px;--pad:max(20px,calc((100vw - 1160px)/2));--gut:calc(var(--w)*4);
+  --ink:#161616;--mut:#595959;
+  --sign:#00663b;--face:#ffd11a;--speech:#f7a8c4;--llm:#8c0d4c;            /* the four bands */
+  --sign-2:#cde1d7;--face-2:#fff1b8;--speech-2:#fde4ed;--llm-2:#e8d0db;    /* the same, when another band is chosen */
+  --work:#161616;--study:#a9a9a9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:17px/1.5 'Red Hat Text','Apple SD Gothic Neo','Noto Sans KR',sans-serif;overflow-x:clip}
+h1,h2,h3,.y,.lead,.io,.sum,button{font-family:'Red Hat Display','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}
+a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.2em}a:hover{text-decoration-thickness:3px}
+button{font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #1b5cff;outline-offset:3px}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:.35em}
+.ic.f{fill:currentColor;stroke:none}
+.ar{width:1.75em;height:.92em;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.1em;margin:0 .22em}
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    main > section { scroll-margin-top: 40px; }
-    body {
-      position: relative;
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
-      font-size: 15px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    a:hover { color: var(--fg); }
+/* first screen */
+header{padding:clamp(28px,5vw,64px) var(--pad) clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,67fr) minmax(0,63fr);gap:24px 56px;align-items:end}
+h1{font-size:clamp(54px,8.6vw,118px);font-weight:900;letter-spacing:-.045em;line-height:.9}
+h1 span{display:block;font-size:.27em;font-weight:700;letter-spacing:0;line-height:1;margin-top:.7em}
+.lead{font-weight:800;font-size:clamp(22px,2.2vw,30px);line-height:1.22;letter-spacing:-.015em;text-wrap:pretty}
+.who{margin-top:14px;max-width:34em;text-wrap:pretty}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px;font-weight:700;font-size:15.5px}
+.go a{white-space:nowrap}.cv{background:var(--ink);color:#fff;text-decoration:none;padding:9px 17px;border-radius:99px}.cv:hover{background:var(--sign)}
 
-    .serif { font-family: 'Newsreader', Georgia, serif; }
-    .mono  { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+/* the bands sweeping in from the right */
+#sweep{position:relative}
+#sweep>svg{display:block;width:100%;height:100%}#sweep path{transition:fill .2s}
+#sweep button{position:absolute;left:calc(var(--pad) + var(--gut) + var(--r));height:var(--h);padding:0 14px;display:flex;align-items:center;white-space:nowrap;font-weight:700;font-size:clamp(16px,1.6vw,21px)}
+#sweep .n{min-width:12.4em;text-align:left}#sweep .n b{font-weight:900;margin-left:.5em}
+#sweep button:hover .t,#sweep button[aria-pressed=true] .t{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}
+#sweep img{position:absolute;right:calc(var(--pad) + 8px);top:calc(var(--h)*2);translate:0 -50%;width:calc(var(--h)*4.6);aspect-ratio:1;border-radius:50%;border:9px solid #fff;box-shadow:0 0 0 6px var(--ink)}
 
-    .page {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 64px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 56px 64px;
-      align-items: flex-start;
-    }
+/* the bands running down through the lists */
+.line{margin:-1px var(--pad) 0}
+.line>*{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:10px 44px;padding:17px 0 25px calc(var(--gut) + 48px)}
+.line .find{display:block;padding-block:26px 6px}
+.line .y{display:block;font-weight:900;font-size:clamp(46px,5.6vw,76px);letter-spacing:-.04em;line-height:1;padding-top:40px;padding-bottom:14px}
+.bar{position:absolute;top:0;bottom:0;left:calc(var(--w)*var(--n));width:var(--w)}
+.bar.end{bottom:auto;height:calc(17px + var(--d));border-radius:0 0 99px 99px}
+.stop,.tick{position:absolute;--mid:29px}
+.stop{top:calc(var(--mid) - var(--d)/2);left:calc(var(--w)*(var(--n) + .5) - var(--d)/2);width:var(--d);height:var(--d);border:5px solid var(--ink);border-radius:50%;background:#fff}
+.tick{top:calc(var(--mid) - 2px);left:calc(var(--w)*(var(--n) + .5));width:calc(var(--gut) + 34px - var(--w)*(var(--n) + .5));height:4px;background:var(--ink)}
+.line>li:hover .stop,.line>li.found .stop{background:var(--ink)}
+.line>li.found h3{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.2em}
 
-    /* ---------- Sidebar ---------- */
-    aside {
-      flex: 1 1 280px;
-      max-width: 320px;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .photo {
-      width: 100%;
-      max-width: 280px;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 6px;
-      display: block;
-    }
-    .name { margin: 0; font-weight: 500; font-size: 36px; line-height: 1.1; letter-spacing: -0.01em; }
-    .name-ko { font-size: 20px; color: var(--muted); margin-top: 2px; }
-    .role { line-height: 1.5; }
-    .role strong { font-weight: 600; display: block; }
-    .role span { color: var(--text); }
-    .links { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-    .links a {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .links a small { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
-    #theme-toggle { position: absolute; top: 14px; right: 24px; min-height: 32px; padding: 0 12px; font-size: 13px; }
+.sum{font-weight:900;font-size:clamp(26px,2.9vw,38px);line-height:1.1;letter-spacing:-.03em;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;min-height:44px}
+.all{background:var(--ink);color:#fff;font-size:16px;font-weight:700;letter-spacing:0;padding:0 20px;height:44px;border-radius:99px}.all:hover{background:var(--sign)}
 
-    /* Section menu (click to jump; current section is highlighted) */
-    .toc { display: flex; flex-direction: column; }
-    .toc a {
-      padding: 5px 0 5px 12px;
-      border-left: 2px solid var(--line);
-      text-decoration: none;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .toc a:hover { color: var(--fg); }
-    .toc a.active { color: var(--fg); font-weight: 600; border-left-color: var(--accent); }
+/* what goes in, what comes out: one thread per paper, with the paper beside it */
+.map{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:44px;margin-top:20px}
+#weave{position:relative;height:316px}
+#weave svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#weave path{fill:none;stroke-width:2.8;transition:opacity .2s,stroke .2s}#weave rect{fill:var(--ink)}
+#weave i{position:absolute;top:0;font-style:normal;font-size:14px;line-height:1;color:var(--mut)}
+#weave button{position:absolute;translate:0 -50%;font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap}
+#weave button:hover,#weave button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.22em}
+#card{height:316px;border-radius:16px;box-shadow:0 0 0 4px var(--ink);overflow:hidden;background:#fff}
+#card .see{display:block;width:100%;text-align:left}#card img{display:block;width:100%;aspect-ratio:16/9}
+#card .io{font-size:15px;line-height:20px;margin:9px 16px 2px}
+#card h3{font-size:15.5px;line-height:1.24;margin:0 16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#card .see:hover h3{text-decoration:underline}
+#card .m{font-size:14.5px;margin:5px 16px 0;white-space:nowrap}#card .m a,#card .m b{margin-right:11px}
 
-    /* Two-column layout: the sidebar stays put while the right side scrolls */
-    @media (min-width: 960px) {
-      aside {
-        position: sticky;
-        top: 40px;
-        max-height: calc(100vh - 56px);
-        overflow-y: auto;
-        scrollbar-width: none;
-        gap: 16px;
-      }
-      aside::-webkit-scrollbar { display: none; }
-      .photo { width: clamp(130px, 22vh, 280px); }
-      .links a { padding: 6px 0; }
-    }
+/* one paper */
+.io{font-weight:800;font-size:17px;line-height:24px;margin-bottom:5px}.io span{white-space:nowrap}
+h3{font-weight:700;font-size:21px;line-height:1.25;text-wrap:pretty}
+h3+p{margin-top:5px;max-width:40em;text-wrap:pretty}
+small{display:block;margin-top:6px;font-size:14.5px;color:var(--mut)}small b{color:var(--ink)}
+.m{margin-top:8px}.m b,.m a,.m em{margin-right:14px}.m em{font-style:normal;color:var(--sign);font-weight:700}#career .m{margin:0}
+.pic{display:block;width:100%;aspect-ratio:16/9;cursor:zoom-in;align-self:start}.pic img{display:block;width:100%;height:100%;object-fit:contain}
 
-    /* Phones / narrow screens: compact header + sticky top bar */
-    .topbar { display: none; }
-    @media (max-width: 959px) {
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        height: 46px;
-        padding: 0 16px;
-        background: var(--bg);
-        border-bottom: 1px solid var(--line);
-      }
-      .topbar-me { flex: 0 0 28px; opacity: 0; pointer-events: none; transition: opacity .15s; }
-      .topbar.scrolled .topbar-me { opacity: 1; pointer-events: auto; }
-      .topbar-me img { display: block; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
-      .topbar-links { flex: 1 1 auto; min-width: 0; display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
-      .topbar-links::-webkit-scrollbar { display: none; }
-      .topbar-links a { flex: 0 0 auto; padding: 12px 0; font-size: 13px; text-decoration: none; color: var(--muted); }
-      .topbar-links a.active { color: var(--fg); font-weight: 600; }
-      .topbar-theme {
-        flex: 0 0 32px;
-        height: 32px;
-        padding: 0;
-        border: 1px solid var(--btn-border);
-        border-radius: 6px;
-        background: transparent;
-        color: var(--accent);
-        font-size: 16px;
-        line-height: 1;
-        cursor: pointer;
-      }
-      #theme-toggle, .toc { display: none; }
-      main > section { scroll-margin-top: 66px; }
+/* work, study, awards */
+section{padding-top:88px}
+h2{font-weight:900;font-size:clamp(46px,5.6vw,76px);letter-spacing:-.04em;line-height:1;padding:0 var(--pad) 0 calc(var(--pad) + var(--gut) + 48px)}
+h2 a{font:700 17px/1 'Red Hat Text',sans-serif;letter-spacing:0;margin-left:14px;vertical-align:middle}
+#career{padding-top:28px}#career>*{padding-block:17px}#career .stop,#career .tick{--mid:30px}
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;padding:56px var(--pad) 0 calc(var(--pad) + var(--gut) + 48px)}
+.more h3{font-size:26px;font-weight:900;margin-bottom:14px}
+.more li{display:grid;grid-template-columns:62px minmax(0,1fr);padding:7px 0}.more .plain li{display:block}.more ul+h3{margin-top:36px}
+footer{margin-top:96px;background:var(--sign);color:#fff;padding:clamp(36px,6vw,80px) var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 56px}
+footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;letter-spacing:-.04em;text-decoration:none}footer a:hover{text-decoration:underline}
 
-      .page { padding-top: 28px; gap: 40px; }
-      aside {
-        flex: 1 1 100%;
-        max-width: none;
-        display: grid;
-        grid-template-columns: 120px minmax(0, 1fr);
-        column-gap: 18px;
-        row-gap: 4px;
-        align-items: center;
-      }
-      .photo { grid-row: 1 / 3; width: 120px; max-width: none; }
-      .name { font-size: 28px; }
-      .name-ko { font-size: 16px; }
-      .role { align-self: start; font-size: 14px; }
-      /* profile links: one justified line between two hairlines */
-      .links {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        justify-content: space-between;
-        gap: 12px;
-        max-width: 440px;
-        margin-top: 18px;
-        border-bottom: 1px solid var(--line);
-      }
-      .links a { padding: 11px 0; border-bottom: 0; font-size: 14px; }
-      .links a small, .wide-only { display: none; }
-    }
+/* the bands again, as a bar that follows you down */
+#tabs{position:fixed;inset:0 0 auto;z-index:2;display:flex;height:50px;translate:0 -110%;visibility:hidden;transition:translate .2s,visibility .2s;overflow-x:auto;scrollbar-width:none}
+#tabs.show{translate:0 0;visibility:visible}
+#tabs>*{flex:1 0 auto;padding:0 16px;font:700 15.5px/50px 'Red Hat Display',sans-serif;text-align:center;text-decoration:none;white-space:nowrap}
+#tabs [data-k=""],#tabs a{background:#fff;color:var(--ink);box-shadow:inset 0 -3px 0 #e2e2e2}#tabs [data-k=""][aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
 
-    /* Thumbnail shown while hovering a paper title */
-    #pub-preview {
-      position: fixed;
-      z-index: 10;
-      width: 340px;
-      padding: 6px;
-      background: #FFFFFF;
-      border: 1px solid var(--btn-border);
-      border-radius: 6px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity .12s;
-    }
-    #pub-preview.show { opacity: 1; }
-    #pub-preview img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
-    .pub-title[data-thumb] { cursor: default; }
+#big{border:0;padding:0 26px 26px;width:min(1080px,94vw);max-height:92vh;background:#fff;color:var(--ink);overflow:auto}#big::backdrop{background:#000b}
+#big img{display:block;width:100%;height:auto}#big p{margin:20px 0 10px;font-weight:700}
+#big button{position:sticky;top:12px;float:right;margin:12px 0;background:var(--ink);color:#fff;font-weight:700;font-size:16px;height:42px;padding:0 20px;border-radius:99px;z-index:1}
 
-    /* ---------- Main ---------- */
-    main {
-      flex: 999 1 560px;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 56px;
-    }
-    .label {
-      margin: 0;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .lead { margin: 14px 0; font-size: 23px; line-height: 1.5; }
-    .about p:last-child { margin: 0; font-size: 16px; line-height: 1.7; color: var(--text); }
-
-    h2.section {
-      margin: 0;
-      font-family: 'Newsreader', Georgia, serif;
-      font-weight: 500;
-      font-size: 30px;
-      line-height: 1.3;
-    }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 12px;
-    }
-    .section-head p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-    .btn {
-      font: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      min-height: 40px;
-      padding: 0 14px;
-      border: 1px solid var(--btn-border);
-      border-radius: 6px;
-      background: transparent;
-      color: var(--accent);
-      cursor: pointer;
-    }
-
-    /* ---------- Publications (year accordion) ---------- */
-    details.year { border-bottom: 1px solid var(--line); }
-    details.year > summary {
-      list-style: none;
-      cursor: pointer;
-      min-height: 56px;
-      padding: 16px 0;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    details.year > summary::-webkit-details-marker { display: none; }
-    .year-num { flex: 0 0 64px; font-family: 'Newsreader', Georgia, serif; font-size: 24px; font-weight: 500; line-height: 1; }
-    .year-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }
-    .year-count { font-weight: 600; font-size: 14px; }
-    .year-venues { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); }
-    .chev { flex: 0 0 20px; transition: transform .15s; }
-    details[open] .chev { transform: rotate(180deg); }
-
-    ol.pubs { list-style: none; margin: 0; padding: 0 0 24px 80px; display: flex; flex-direction: column; gap: 18px; }
-    .pub { display: flex; gap: 18px; align-items: flex-start; }
-    .pub-thumb {
-      flex: 0 0 168px;
-      width: 168px;
-      aspect-ratio: 16 / 9;
-      object-fit: contain;
-      background: var(--thumb-bg);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      display: block;
-    }
-    .pub-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    .pub-title { font-weight: 600; line-height: 1.45; }
-    .pub-authors { font-size: 14px; color: var(--muted); }
-    .pub-authors strong { color: var(--fg); font-weight: 600; }
-    .pub-meta { display: flex; flex-wrap: wrap; gap: 2px 7px; align-items: baseline; font-size: 13px; padding-top: 2px; }
-    .pub-meta a {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 13px;
-      font-weight: 500;
-      text-transform: lowercase;
-      text-decoration: none;
-    }
-    .pub-meta a::before { content: '['; }
-    .pub-meta a::after { content: ']'; }
-    .pub-meta a:hover { text-decoration: underline; }
-    .pub-venue { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; color: var(--accent); }
-
-    /* ---------- CV blocks ---------- */
-    .two-col { display: flex; flex-wrap: wrap; gap: 40px 48px; }
-    .two-col > div { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-    .two-col h2.section, .awards h2.section { border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
-    .entry-title { font-weight: 600; }
-    .entry-sub { font-size: 14px; color: var(--muted); }
-
-    .awards { display: flex; flex-direction: column; gap: 16px; }
-    .awards-grid { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px 16px; }
-    .awards-grid .yr { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); padding-top: 2px; }
-    .awards-grid strong { font-weight: 600; }
-
-    footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
-
-    @media (max-width: 640px) {
-      .page { padding: 40px 16px; }
-      ol.pubs { padding-left: 0; }
-      .pub { flex-direction: column; }
-      .pub-thumb { width: 100%; max-width: 320px; flex-basis: auto; }
-      .year-num { flex-basis: 56px; }
-      .awards-grid { grid-template-columns: 64px minmax(0, 1fr); }
-    }
-  </style>
+@media(max-width:1000px){.map{grid-template-columns:minmax(0,1fr) 264px;gap:28px}#weave,#card{height:290px}#card .m a:nth-of-type(n+3){display:none}}
+@media(max-width:760px){
+  :root{--w:11px;--h:42px;--r:24px;--d:17px}
+  header{grid-template-columns:minmax(0,1fr)}
+  .line>*{grid-template-columns:minmax(0,1fr) clamp(150px,29vw,220px);gap:10px 24px;padding-left:calc(var(--gut) + 28px)}
+  .tick{width:calc(var(--gut) + 18px - var(--w)*(var(--n) + .5));height:3px}.stop{border-width:4px}
+  h3{font-size:19px}h2{padding-left:calc(var(--pad) + var(--gut) + 28px)}h2 a{display:block;margin:14px 0 0}
+  .more{grid-template-columns:minmax(0,1fr);padding-inline:var(--pad)}
+  #sweep img{width:calc(var(--h)*2.3);right:var(--pad);border-width:5px;box-shadow:0 0 0 4px var(--ink)}#sweep button{padding-left:4px}
+  .map{grid-template-columns:minmax(0,1fr) 220px;gap:20px}#weave button{font-size:15.5px}
+}
+@media(max-width:620px){
+  #sweep .map-text{display:none}
+  .map{grid-template-columns:minmax(0,1fr)}#weave{height:280px}#weave button{font-size:15px}
+  #card{height:auto;box-shadow:0 0 0 3px var(--ink)}#card h3{font-size:16px;height:2.48em}#card .m{padding-bottom:12px}
+  .line>*{grid-template-columns:minmax(0,1fr)}
+  .line>li:has(>.pic){grid-template-columns:clamp(112px,38vw,160px) minmax(0,1fr);gap:7px 14px}
+  .line>li:has(>.pic)>div{display:contents}.line>li:has(>.pic)>div>*{grid-column:1/-1;margin:0}
+  .line>li>.pic{grid-column:1;grid-row:span 2;order:1;margin-top:4px}.line>li:has(>.pic)>div>small,.line>li:has(>.pic)>div>.m{grid-column:2;order:2}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <!-- Phones / narrow screens: slim bar that stays at the top while scrolling -->
-  <div class="topbar">
-    <a class="topbar-me" href="#top" aria-label="Back to top"><img src="./assets/profile/profile-560.jpg" alt=""></a>
-    <nav class="topbar-links" aria-label="On this page">
-      <a href="#about">About</a>
-      <a href="#publications">Papers</a>
-      <a href="#background">Background</a>
-      <a href="#awards">Awards</a>
-    </nav>
-    <button type="button" class="theme-toggle topbar-theme" aria-label="Toggle dark mode">◐</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sign" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.500V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.860-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="4.500" width="20" height="15" rx="3"/><path d="M10 9v6l5-3z"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="2" y="4.500" width="20" height="15" rx="3"/><path d="M4 17l5-5 4 4 3-3 4 4"/><circle cx="16" cy="9" r="1"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 10v4M7.500 6.500v11M12 3v18M16.500 7v10M21 10v4"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h10"/></symbol>
+  <symbol id="i-who" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4.200"/><path d="M4 21c0-4.200 3.500-6.500 8-6.500s8 2.300 8 6.500"/></symbol>
+  <symbol id="i-when" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.800 2.300"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.500" width="20" height="15" rx="2.500"/><path d="M3 7l9 6.500L21 7"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.500 12 0l12 9.500-5.242 4.269C17.548 11.249 14.978 9.500 12 9.500c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.630 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.6.113.82-.258.82-.577 0-.285-.010-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.96-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.24 2.873.12 3.176.765.84 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.42.36.81 1.096.81 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.850 3.370-1.850 3.601 0 4.267 2.370 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.140 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.200 24 24 23.227 24 22.271V1.729C24 .774 23.200 0 22.222 0h.003z"/></symbol>
+</svg>
+<nav id="tabs" aria-label="Lines of research"></nav>
+<header>
+  <h1>Youngjoon Jang<span lang="ko">장영준</span></h1>
+  <div>
+    <p class="lead">People communicate with hands, faces and voices. I build AI that understands them all, and turns one into another.</p>
+    <p class="who">Postdoctoral researcher at the Visual Geometry Group (VGG), University of Oxford, with <a href="https://www.robots.ox.ac.uk/~az/" target="_blank" rel="noopener">Andrew Zisserman</a>. Ph.D. and M.S. from KAIST.</p>
+    <p class="go"><a class="cv" href="assets/cv/%5BCV%5DYoungjoon.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <a href="mailto:youngjoon@robots.ox.ac.uk" title="youngjoon@robots.ox.ac.uk"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+      <a href="https://scholar.google.com/citations?user=oB5AOQQAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#i-scholar"/></svg>Scholar</a>
+      <a href="https://github.com/art-jang" target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/youngjoon-jang-6142241b7/" target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></p>
   </div>
-  <button type="button" class="btn theme-toggle" id="theme-toggle">Dark mode</button>
-  <div class="page" id="top">
+</header>
+<div id="sweep"><svg aria-hidden="true"></svg><img src="assets/profile/portrait.jpg" alt="Youngjoon Jang"></div>
+<main>
+  <div class="line" id="top-of-list"><div class="find"><div id="find-bars"></div>
+    <p class="sum" id="sum" aria-live="polite"></p>
+    <div class="map"><div id="weave" role="group" aria-label="What goes in and what comes out"><svg aria-hidden="true"></svg><i>goes in</i><i class="r">comes out</i></div><div id="card"></div></div>
+  </div></div>
+  <ol class="line" id="list" aria-label="Publications"></ol>
+  <noscript><p style="padding:40px var(--pad)">The paper list needs JavaScript. It is also on <a href="https://scholar.google.com/citations?user=oB5AOQQAAAAJ&amp;hl=en">Google Scholar</a>.</p></noscript>
+  <section id="cv">
+    <h2>Work and study<a href="assets/cv/%5BCV%5DYoungjoon.pdf" target="_blank" rel="noopener">Full CV (PDF)</a></h2>
+    <ol class="line" id="career"></ol>
+    <div class="more">
+      <div><h3>Awards</h3><ul id="awards"></ul></div>
+      <div class="plain"><h3>Service</h3><ul id="service"></ul><h3>Teaching</h3><ul id="teaching"></ul></div>
+    </div>
+  </section>
+</main>
+<footer><a href="mailto:youngjoon@robots.ox.ac.uk">youngjoon@robots.ox.ac.uk</a><p>IEB, 25 Banbury Road<br>Oxford OX2 6NN, UK</p></footer>
+<dialog id="big" aria-label="Figure"></dialog>
+<script src="papers.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), each = (s, f) => document.querySelectorAll(s).forEach(f);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+PAPERS.forEach((p, i) => { p.i = i; });
 
-    <aside>
-      <img class="photo" src="./assets/profile/profile-560.jpg" alt="Youngjoon Jang">
-      <div>
-        <h1 class="name serif">Youngjoon Jang</h1>
-        <div class="name-ko serif">장영준</div>
-      </div>
-      <div class="role">
-        <strong>Postdoctoral Researcher</strong>
-        <span>Visual Geometry Group (VGG)<br>University of Oxford</span>
-      </div>
-      <nav class="links" aria-label="Profiles">
-        <a href="mailto:jyj@mmai.io"><span>Email</span><small>jyj (at) mmai.io</small></a>
-        <a href="./assets/cv/[CV]Youngjoon.pdf" target="_blank"><span>CV</span><small>PDF ↓</small></a>
-        <a href="https://scholar.google.com/citations?user=oB5AOQQAAAAJ&hl=en" target="_blank"><span><span class="wide-only">Google </span>Scholar</span><small>↗</small></a>
-        <a href="https://github.com/art-jang" target="_blank"><span>GitHub</span><small>art-jang</small></a>
-        <a href="https://www.linkedin.com/in/youngjoon-jang-6142241b7/" target="_blank"><span>LinkedIn</span><small>↗</small></a>
-      </nav>
-      <nav class="toc" aria-label="On this page">
-        <a href="#about">About</a>
-        <a href="#publications">Publications</a>
-        <a href="#background">Education &amp; Experience</a>
-        <a href="#awards">Honours &amp; Awards</a>
-      </nav>
-    </aside>
+/* ---- words ---- */
+const BANDS = ['sign', 'face', 'speech', 'llm'];
+const NAME = { sign: 'Sign language', face: 'Faces and video', speech: 'Speech', llm: 'Audio-visual LLMs' };
+const ABOUT = { sign: 'on sign language', face: 'on faces and video', speech: 'on speech', llm: 'on audio-visual LLMs' };
+const MAIN = { sign: 'sign>text', face: 'text>video sound>video', speech: 'text>sound sound>sound', llm: 'video>text sound>text' };
+const ON = { sign: '#fff', face: 'var(--ink)', speech: 'var(--ink)', llm: '#fff' };
+const WORD = { sign: 'Signing', video: 'Video', photo: 'Photo', sound: 'Sound', text: 'Text', who: 'Who', when: 'When' };
+const NODE = { photo: 'video', when: 'who' }, node = k => NODE[k] || k;      // photos share a place with video, "when" with "who"
+const IN = ['sign', 'video', 'sound', 'text'], OUT = ['sign', 'text', 'sound', 'video', 'who'];
+const PLACE = { ...WORD, who: 'Who or when' };
+const steps = io => io.split(' ').map(x => x.split('>'));
 
-    <main>
+/* ---- state: the chosen band, input and output, and the paper shown beside the threads ---- */
+const now = { k: BANDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : '', f: '', t: '' };
+const last = {};   // last visible paper on each band, or nothing if the band has none
+let shown = 0, over = null, timer = 0;
+const hit = (p, q = now) => (!q.k || p.band === q.k) && (!(q.f || q.t) || steps(p.io).some(([a, b]) => (!q.f || node(a) === q.f) && (!q.t || node(b) === q.t)));
+const live = k => last[k] !== undefined, colour = k => `var(--${k}${live(k) ? '' : '-2'})`;
 
-      <section class="about" id="about">
-        <h2 class="label">About</h2>
-        <p class="lead serif">I build multimodal models for human communication — sign language translation and alignment, talking-face generation, and audio-visual large language models.</p>
-        <p>I am a postdoctoral researcher at VGG, University of Oxford, working with <a href="https://www.robots.ox.ac.uk/~az/" target="_blank">Andrew Zisserman</a>. I received my Ph.D. and M.S. from KAIST, advised by <a href="https://mm.kaist.ac.kr/joon/" target="_blank">Joon Son Chung</a> and <a href="https://scholar.google.com/citations?user=XA8EOlEAAAAJ&hl=en" target="_blank">In So Kweon</a>.</p>
-      </section>
+/* ---- pieces ---- */
+const ARROW = '<svg class="ar" viewBox="0 0 34 18" role="img" aria-label="to"><path d="M2 9h29M24 2l7 7-7 7"/></svg>';
+const flow = (io, words) => { const side = n => [...new Set(steps(io).map(x => x[n]))].map(k => `<span>${words ? `<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>` : ''}${esc(words?.[k] || WORD[k])}</span>`).join(' + '); return side(0) + ARROW + side(1); };
+const links = p => Object.entries(p.links).map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(' ');
+const names = p => esc(p.authors).split(', ').map(a => a.replace('*', '') === ME ? `<b>${a}</b>` : a).join(', ');
+const bars = (i, stop) => BANDS.map((k, n) => live(k) && i > last[k] ? '' : `<i class="bar${stop && i === last[k] ? ' end' : ''}" style="--n:${n};background:${colour(k)}"></i>`).join('');
+const row = p => { const n = BANDS.indexOf(p.band); return `<li id="paper-${p.i}">${bars(p.i, true)}<i class="tick" style="--n:${n}"></i><i class="stop" style="--n:${n}"></i>
+  <div><p class="io">${flow(p.io, p.words || {})}</p><h3>${esc(p.title)}</h3><p>${esc(p.say)}</p><small>${names(p)}</small><p class="m"><b>${esc(p.venue)}</b> ${p.note ? `<em>${esc(p.note)}</em> ` : ''}${links(p)}</p></div>
+  <button type="button" class="pic" data-i="${p.i}" aria-label="Enlarge: ${esc(p.idea)}"><img loading="lazy" src="assets/teasers/${p.teaser}.webp" alt="${esc(p.idea)}"></button></li>`; };
 
-      <section id="publications">
-        <div class="section-head">
-          <div>
-            <h2 class="section">Publications</h2>
-            <p><span id="pub-total"></span> papers · * equal contribution</p>
-          </div>
-          <button type="button" class="btn" id="toggle-all">Expand all</button>
-        </div>
-        <div id="pub-list"></div>
-        <noscript><p>See <a href="https://scholar.google.com/citations?user=oB5AOQQAAAAJ&hl=en">Google Scholar</a> for the full list.</p></noscript>
-      </section>
+/* ---- the sweep: each band is painted down to the inner edge, so the next one covers it without a seam ---- */
+const px = n => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n));
+function sweep() {
+  const box = $('#sweep'), W = box.clientWidth, w = px('--w'), h = px('--h'), r = px('--r'), x = $('#list').getBoundingClientRect().left, cx = x + 4 * w + r, cy = 4 * h + r, svg = $('#sweep>svg');
+  box.style.height = cy + 'px'; svg.setAttribute('viewBox', `0 0 ${W} ${cy}`);
+  svg.innerHTML = BANDS.map((k, i) => { const a = x + i * w, t = i * h; return `<path style="fill:${colour(k)}" d="M${W} ${t}H${cx}A${cx - a} ${cy - t} 0 0 0 ${a} ${cy}H${x + 4 * w}A${r} ${r} 0 0 1 ${cx} ${4 * h}H${W}Z"/>`; }).join('');
+}
 
-      <section class="two-col" id="background">
-        <div>
-          <h2 class="section">Education</h2>
-          <div><div class="entry-title">Ph.D., Electrical Engineering, KAIST</div><div class="entry-sub">2022 – 2025 · Advisor: Joon Son Chung</div></div>
-          <div><div class="entry-title">M.S., Electrical Engineering, KAIST</div><div class="entry-sub">2020 – 2022 · Advisor: In So Kweon</div></div>
-          <div><div class="entry-title">B.S., Robotics, Kwangwoon University</div><div class="entry-sub">2014 – 2020</div></div>
-        </div>
-        <div>
-          <h2 class="section">Experience</h2>
-          <div><div class="entry-title">Postdoctoral Researcher, VGG, University of Oxford</div><div class="entry-sub">Nov 2025 – present · with Andrew Zisserman</div></div>
-          <div><div class="entry-title">Postdoctoral Researcher, Multimodal AI Lab, KAIST</div><div class="entry-sub">Sep 2025 – present · with Joon Son Chung</div></div>
-          <div><div class="entry-title">Visiting Student, VGG, University of Oxford</div><div class="entry-sub">May – Nov 2024 · with Andrew Zisserman</div></div>
-          <div><div class="entry-title">Researcher, Multimodal AI Lab, KAIST</div><div class="entry-sub">Mar – Aug 2022 · with Joon Son Chung</div></div>
-          <div><div class="entry-title">Research Assistant, RO:BIT, Kwangwoon University</div><div class="entry-sub">Sep 2016 – Feb 2020 · with Jin-Oh Kim</div></div>
-        </div>
-      </section>
+/* ---- the threads ---- */
+const EDGES = PAPERS.flatMap(p => steps(p.io).map(([a, b]) => ({ p, f: node(a), t: node(b) })));
+function weave() {
+  const box = $('#weave'), svg = $('#weave svg'), w = box.clientWidth, h = box.clientHeight, top = 32, at = {};
+  const lay = (order, key, far, other, y) => { const gap = 14, g = (h - top - gap * (order.length - 1)) / EDGES.length; let c = top;
+    order.forEach(k => { const a = EDGES.filter(e => e[key] === k).sort((a, b) => far.indexOf(a[other]) - far.indexOf(b[other]) || BANDS.indexOf(a.p.band) - BANDS.indexOf(b.p.band) || a.p.i - b.p.i);
+      a.forEach((e, j) => { e[y] = c + (j + .5) * g; }); at[key + k] = [c, a.length * g]; c += a.length * g + gap; }); };
+  lay(IN, 'f', OUT, 't', 'y0'); lay(OUT, 't', IN, 'f', 'y1');
+  each('#weave button', b => { const [y, n] = at[b.dataset.s + b.dataset.w]; b.style.top = y + n / 2 + 'px'; });
+  const wide = s => Math.max(...[...document.querySelectorAll(`#weave [data-s=${s}]`)].map(b => b.offsetWidth)) + 12, x0 = wide('f'), x1 = w - wide('t'), dx = (x1 - x0) * .5;
+  each('#weave .r', e => { e.style.left = x1 + 12 + 'px'; });   // the words sit right beside their bar
+  EDGES.forEach(e => { const a = x0 + 5, b = x1 - 5; e.d = `M${a} ${e.y0}C${x0 + dx} ${e.y0} ${x1 - dx} ${e.y1} ${b} ${e.y1}`;
+    e.at = [...Array(41).keys()].map(n => { const t = n / 40, u = 1 - t, m = (p, q, r, s) => u ** 3 * p + 3 * u * u * t * q + 3 * u * t * t * r + t ** 3 * s; return [m(a, x0 + dx, x1 - dx, b), m(e.y0, e.y0, e.y1, e.y1)]; }); });
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.innerHTML = `<g id="threads">${EDGES.map(e => `<path d="${e.d}"/>`).join('')}</g><g id="picked"></g>`
+    + IN.map(k => `<rect x="${x0}" y="${at['f' + k][0]}" width="5" height="${at['f' + k][1]}"/>`).join('') + OUT.map(k => `<rect x="${x1 - 5}" y="${at['t' + k][0]}" width="5" height="${at['t' + k][1]}"/>`).join('');
+  colourThreads();
+}
+function colourThreads() {
+  if (!$('#threads')) return;   // not woven yet
+  const t = $('#threads').children;
+  EDGES.forEach((e, n) => { const on = hit(e.p), lit = over ? on && e[over[0]] === over[1] : false; t[n].style.stroke = on ? `var(--${e.p.band})` : '#e6e6e6'; t[n].style.opacity = over ? (lit ? 1 : .22) : .5; });
+  $('#picked').innerHTML = over ? '' : EDGES.filter(e => e.p.i === shown).map(e => `<path d="${e.d}" style="stroke:#fff;stroke-width:11"/><path d="${e.d}" style="stroke:var(--${e.p.band});stroke-width:6.5"/>`).join('');
+}
+function show(i) {
+  if (i !== shown || !$('#card').innerHTML) { shown = i; const p = PAPERS[i];
+    $('#card').innerHTML = `<button type="button" class="see" data-go="${i}"><img src="assets/teasers/${p.teaser}.webp" alt=""><p class="io">${flow(p.io, p.words || {})}</p><h3>${esc(p.title)}</h3></button><p class="m"><b>${esc(p.venue)} ${p.year}</b> ${links(p)}</p>`; }
+  colourThreads();
+}
+const nearest = e => { const r = $('#weave svg').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, d = 26;
+  EDGES.forEach(g => { if (!hit(g.p)) return; const n = g.at.findIndex(q => q[0] >= x); if (n < 1) return; const [a, b] = [g.at[n - 1], g.at[n]], v = Math.abs(a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) - y); if (v < d) { d = v; best = g.p.i; } }); return best; };
+const rest = () => { clearInterval(timer); timer = 0; };
 
-      <section class="awards" id="awards">
-        <h2 class="section">Honours &amp; Awards</h2>
-        <div class="awards-grid">
-          <span class="yr">2026</span>
-          <span><strong>Sejong Science Fellowship</strong> (Overseas Track)</span>
-          <span class="yr">2023</span>
-          <span><strong>Top 3% Paper Recognition</strong>, ICASSP 2023</span>
-          <span class="yr">2021</span>
-          <span>2nd Place, Science and Technology Specialized University Startup Competition (GIST)</span>
-          <span class="yr">2021</span>
-          <span>2nd Place, App Startup Support Program Contest (KAIST)</span>
-          <span class="yr">2018</span>
-          <span>1st Place, R-BIZ Challenge TurtleBot3 AutoRace</span>
-          <span class="yr">2018</span>
-          <span>5th Place, Sumo Robot, International Robot Contest (IRC)</span>
-          <span class="yr">2017</span>
-          <span>3rd Place, R-BIZ Challenge TurtleBot3 AutoRace</span>
-          <span class="yr">2017</span>
-          <span>1st Place, RoboCup Korea Open Rescue</span>
-          <span class="yr">2017</span>
-          <span>5th Place, RoboCup Iran Open Rescue</span>
-        </div>
-      </section>
+/* ---- draw everything that depends on the state ---- */
+function render() {
+  const P = PAPERS.filter(p => hit(p)), any = now.k || now.f || now.t, low = k => PLACE[k].toLowerCase(); let y = 0;
+  BANDS.forEach(k => delete last[k]); P.forEach(p => { last[p.band] = p.i; });
+  const io = now.f && now.t ? `from ${low(now.f)} to ${low(now.t)}` : now.f ? `that start from ${low(now.f)}` : now.t === 'who' ? 'that tell who or when' : now.t ? `that end in ${low(now.t)}` : '';
+  $('#sum').innerHTML = any ? `${P.length} ${P.length === 1 ? 'paper' : 'papers'} ${[ABOUT[now.k], io].filter(Boolean).join(', ')}<button type="button" class="all" data-k="">Show all ${PAPERS.length} papers</button>` : `All ${PAPERS.length} papers`;
+  $('#find-bars').innerHTML = bars(-1);
+  $('#list').innerHTML = P.map(p => (p.year !== y ? (y = p.year, `<li class="y">${bars(p.i)}${y}</li>`) : '') + row(p)).join('');
+  each('#sweep button', b => { const k = b.dataset.k; b.setAttribute('aria-pressed', now.k === k); b.style.color = live(k) ? ON[k] : 'var(--ink)'; });
+  each('#tabs button', b => { const k = b.dataset.k; b.setAttribute('aria-pressed', k ? now.k === k : !any); if (k) { b.style.background = colour(k); b.style.color = live(k) ? ON[k] : 'var(--ink)'; } });
+  each('#weave button', b => b.setAttribute('aria-pressed', now[b.dataset.s] === b.dataset.w));
+  sweep(); show(P.some(p => p.i === shown) ? shown : P[0].i);
+}
 
-      <footer>IEB, 25 Banbury Road, Oxford OX2 6NN, UK<br>Last updated October 2026</footer>
-    </main>
-  </div>
+/* ---- build once ---- */
+$('#sweep').insertAdjacentHTML('beforeend', BANDS.map((k, i) => `<button type="button" data-k="${k}" style="top:calc(var(--h)*${i})"><span class="n"><span class="t">${NAME[k]}</span><b>${PAPERS.filter(p => p.band === k).length}</b></span><span class="map-text">${flow(MAIN[k])}</span></button>`).join(''));
+$('#tabs').innerHTML = `<button type="button" data-k="">All ${PAPERS.length}</button>` + BANDS.map(k => `<button type="button" data-k="${k}">${NAME[k]}</button>`).join('') + '<a href="#cv">CV</a>';
+$('#weave').insertAdjacentHTML('beforeend', IN.map(k => `<button type="button" data-s="f" data-w="${k}">${PLACE[k]}</button>`).join('') + OUT.map(k => `<button type="button" class="r" data-s="t" data-w="${k}">${PLACE[k]}</button>`).join(''));
+const KINDS = ['work', 'study'];
+$('#career').innerHTML = CAREER.map(([when, kind, what, sub], i) => `<li>${KINDS.map((k, n) => { const end = CAREER.map(c => c[1]).lastIndexOf(k); return i > end ? '' : `<i class="bar${i === end ? ' end' : ''}" style="--n:${n + 2};background:var(--${k})"></i>`; }).join('')}
+  <i class="tick" style="--n:${KINDS.indexOf(kind) + 2}"></i><i class="stop" style="--n:${KINDS.indexOf(kind) + 2}"></i><div><h3>${esc(what)}</h3><p>${esc(sub)}</p></div><p class="m"><b>${esc(when)}</b></p></li>`).join('');
+$('#awards').innerHTML = AWARDS.map(([y, a, b]) => `<li><span>${y}</span><span><b>${esc(a)}</b>, ${esc(b)}</span></li>`).join('');
+$('#service').innerHTML = SERVICE.map(s => `<li>${esc(s)}</li>`).join('');
+$('#teaching').innerHTML = TEACHING.map(s => `<li>${esc(s)}</li>`).join('');
 
-  <div id="pub-preview" aria-hidden="true"><img alt=""></div>
+/* ---- what people do ---- */
+const note = k => { try { history.pushState(null, '', '#' + (k || 'all')); } catch (e) {} };
+function find(i) {   // go from the threads to the paper in the list
+  if (!hit(PAPERS[i])) { now.k = now.f = now.t = ''; render(); }
+  const li = $('#paper-' + i); li.scrollIntoView({ block: 'center' }); each('.found', e => e.classList.remove('found')); li.classList.add('found'); setTimeout(() => li.classList.remove('found'), 2600);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-k],[data-w],[data-go],.pic'); if (!b) return;
+  if (b.matches('.pic')) { const p = PAPERS[b.dataset.i];
+    $('#big').innerHTML = `<button type="button">Close</button><img src="assets/teasers/${p.teaser}.webp" alt="${esc(p.idea)}">${p.figure ? `<p>Figure from the paper</p><img src="assets/thumbs/${p.figure}" alt="">` : ''}`; return $('#big').showModal(); }
+  rest();
+  if ('go' in b.dataset) return find(+b.dataset.go);
+  if ('k' in b.dataset) { now.k = now.k === b.dataset.k ? '' : b.dataset.k; now.f = now.t = ''; note(now.k); }
+  else { const s = b.dataset.s; now[s] = now[s] === b.dataset.w ? '' : b.dataset.w; if (!PAPERS.some(p => hit(p))) { now[s === 'f' ? 't' : 'f'] = ''; if (!PAPERS.some(p => hit(p))) now.k = ''; } over = null; }
+  const jump = b.closest('#tabs') || b.matches('.all'); render(); if (jump) $('#top-of-list').scrollIntoView();
+});
+addEventListener('popstate', () => { const h = location.hash.slice(1); if (h === 'cv') return; now.k = BANDS.includes(h) ? h : ''; now.f = now.t = ''; render(); });
+$('#weave svg').addEventListener('pointermove', e => { const i = nearest(e); if (i !== null) { rest(); show(i); } });
+$('#weave svg').addEventListener('click', e => { const i = nearest(e); if (i === null) return; rest(); if (matchMedia('(hover:hover)').matches) find(i); else show(i); });
+each('#weave button', b => { b.addEventListener('pointerenter', () => { rest(); over = [b.dataset.s, b.dataset.w]; colourThreads(); }); b.addEventListener('pointerleave', () => { over = null; colourThreads(); }); });
+$('#big').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('button')) e.currentTarget.close(); });
 
-  <script>
-    /* =========================================================
-       SETTINGS
-       ========================================================= */
-    // true  → show a teaser thumbnail next to each paper
-    // false → text-only list
-    const SHOW_THUMBS = false;
-
-    // Years expanded on page load (others are collapsed to a summary line)
-    const OPEN_YEARS = [2026];
-
-    // Your name as it appears in author lists (it gets bolded)
-    const ME = 'Y. Jang';
-
-    /* =========================================================
-       PUBLICATIONS — newest first. To add a paper, copy a block.
-       thumb: path under ./assets/thumbs/ (or '' for none)
-       ========================================================= */
-    const PUBS = [
-      { year: 2026, venue: 'NeurIPS 2026', thumb: '',
-        title: 'Lost in Translation, Found in Embeddings: Sign Language Translation and Alignment',
-        authors: 'Y. Jang, L. Momeni, Z. Jiang, J. S. Chung, G. Varol, A. Zisserman',
-        links: { Paper: 'https://arxiv.org/abs/2512.08040' } },
-      { year: 2026, venue: 'NeurIPS 2026', thumb: '',
-        title: 'On the Nature of Attention Sink that Shapes Decoding Strategy in MLLMs',
-        authors: 'S. Yoo*, Y. Jang*, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/abs/2603.14337' } },
-      { year: 2026, venue: 'NeurIPS 2026', thumb: '',
-        title: 'Who Says What: Symbolic Trimodal Binding Mechanisms in Audio-Visual LLMs',
-        authors: 'J. Jung, Y. Jang, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/abs/2609.31193' } },
-      { year: 2026, venue: 'EMNLP Findings 2026', thumb: '22_fmd.png',
-        title: 'Fork-Merge Decoding: Enhancing Multimodal Understanding in Audio-Visual Large Language Models',
-        authors: 'C. Jung*, Y. Jang*, J. Choi, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/pdf/2505.20873' } },
-      { year: 2026, venue: 'BMVC 2026', thumb: '21_signmatch.png',
-        title: 'SignMatch: Matching Dictionary Signs to Continuous Sign Language Video',
-        authors: 'R. Wong, Y. Jang, L. Momeni, G. Varol, A. Zisserman',
-        links: { Paper: 'https://arxiv.org/pdf/2609.01886' } },
-      { year: 2026, venue: 'ACL 2026', thumb: '',
-        title: 'Segment, Embed, and Align: A Universal Recipe for Aligning Subtitles to Signing',
-        authors: 'Z. Jiang, Y. Jang, L. Momeni, G. Varol, S. Ebling, A. Zisserman',
-        links: { Paper: 'https://arxiv.org/abs/2512.08094' } },
-      { year: 2026, venue: 'IEEE TASLP 2026', thumb: '20_ednet.png',
-        title: 'EDNet: A Distortion-Agnostic Speech Enhancement Framework with Gating Mamba Mechanism and Phase Shift-Invariant Training',
-        authors: 'D. Kwak, Y. Jang, S. Kim, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/pdf/2506.16231' } },
-      { year: 2026, venue: 'ICASSP 2026', thumb: '19_lpcfm.png',
-        title: 'LP-CFM: Perceptual Invariance-Aware Conditional Flow Matching for Speech Modeling',
-        authors: 'D. Kwak, Y. Jang, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/pdf/2512.20314' } },
-      { year: 2026, venue: 'ICASSP 2026', thumb: '18_fastav.png',
-        title: 'FastAV: Efficient Token Pruning for Audio-Visual Large Language Model Inference',
-        authors: 'C. Jung, Y. Jang, S. Lee, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/pdf/2601.13143' } },
-      { year: 2026, venue: 'IEEE TMM 2026', thumb: '16_alignment.png',
-        title: 'Deep Understanding of Sign Language for Sign to Subtitle Alignment',
-        authors: 'Y. Jang*, J. Choi*, J. Ahn, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/pdf/2503.03287', Code: 'https://github.com/art-jang/sign-to-subtitle' } },
-
-      { year: 2025, venue: 'NeurIPS 2025', thumb: '17_avcd.png',
-        title: 'AVCD: Mitigating Hallucinations in Audio-Visual Large Language Models through Contrastive Decoding',
-        authors: 'C. Jung*, Y. Jang*, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/pdf/2505.20862' } },
-      { year: 2025, venue: 'CVPR 2025', thumb: '15_litfic.png',
-        title: 'Lost in Translation, Found in Context: Sign Language Translation with Contextual Cues',
-        authors: 'Y. Jang*, H. Raajesh*, L. Momeni, G. Varol, A. Zisserman',
-        links: { Paper: 'https://openaccess.thecvf.com/content/CVPR2025/papers/Jang_Lost_in_Translation_Found_in_Context_Sign_Language_Translation_with_CVPR_2025_paper.pdf', Project: 'https://www.robots.ox.ac.uk/~vgg/research/litfic/', Code: 'https://github.com/art-jang/LiTFiC' } },
-      { year: 2025, venue: 'FG 2025', thumb: '14_test.png',
-        title: 'Test-Time Augmentation for Pose-invariant Face Recognition',
-        authors: 'J. Jung*, Y. Jang*, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/abs/2505.09256' } },
-      { year: 2025, venue: 'ICASSP 2025', thumb: '13_voicedit.png',
-        title: 'VoiceDiT: Dual-Condition Diffusion Transformer for Environment-Aware Speech Synthesis',
-        authors: 'J. Jung*, J. Ahn*, C. Jung, T. D. Nguyen, Y. Jang, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/abs/2412.19259', Project: 'https://mm.kaist.ac.kr/projects/voicedit/' } },
-
-      { year: 2024, venue: 'CVPR 2024', thumb: '12_faces.png',
-        title: 'Faces that Speak: Jointly Synthesising Talking Face and Speech from Text',
-        authors: 'Y. Jang*, J. Kim*, J. Ahn, D. Kwak, H. Yang, Y. Ju, I. Kim, B. Kim, J. S. Chung',
-        links: { Paper: 'https://openaccess.thecvf.com/content/CVPR2024/papers/Jang_Faces_that_Speak_Jointly_Synthesising_Talking_Face_and_Speech_from_CVPR_2024_paper.pdf', Project: 'https://mm.kaist.ac.kr/projects/faces-that-speak/' } },
-      { year: 2024, venue: 'ACM MM 2024', thumb: '11_letme.png',
-        title: 'Let Me Finish My Sentence: Video Temporal Grounding with Holistic Text Understanding',
-        authors: 'J. Woo, H. Ryu, Y. Jang, J. W. Cho, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/abs/2410.13598' } },
-      { year: 2024, venue: 'ICASSP 2024', thumb: '10_slowfastsign.png',
-        title: 'SlowFast Network for Continuous Sign Language Recognition',
-        authors: 'J. Ahn*, Y. Jang*, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/abs/2309.12304', Code: 'https://github.com/kaistmm/SlowFastSign' } },
-      { year: 2024, venue: 'ICASSP 2024', thumb: '9_voxmm.png',
-        title: 'VoxMM: Rich Transcription of Conversations in the Wild',
-        authors: 'D. Kwak*, J. Jung*, K. Nam, Y. Jang, J. W. Jung, S. Watanabe, J. S. Chung',
-        links: { Paper: 'https://ieeexplore.ieee.org/document/10446300', Dataset: 'https://mm.kaist.ac.kr/projects/voxmm/' } },
-      { year: 2024, venue: 'ICASSP 2024', thumb: '8_fregrad.png',
-        title: 'FreGrad: Lightweight and Fast Frequency-aware Diffusion Vocoder',
-        authors: 'T. D. Nguyen*, J. Kim*, Y. Jang, J. Kim, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/abs/2401.10032', Project: 'https://mm.kaist.ac.kr/projects/FreGrad/', Code: 'https://github.com/kaistmm/fregrad' } },
-      { year: 2024, venue: 'ICASSP 2024', thumb: '7_diff.png',
-        title: 'Seeing Through the Conversation: Audio-Visual Speech Separation based on Diffusion Model',
-        authors: 'S. Lee*, C. Jung*, Y. Jang, J. Kim, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/abs/2310.19581', Project: 'https://mm.kaist.ac.kr/projects/avdiffuss/' } },
-      { year: 2024, venue: 'ICASSP 2024', thumb: '6_talknce.png',
-        title: 'TalkNCE: Improving Active Speaker Detection with Talk-Aware Contrastive Learning',
-        authors: 'C. Jung*, S. Lee*, K. Nam, K. Rho, Y. J. Kim, Y. Jang, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/abs/2309.12306' } },
-
-      { year: 2023, venue: 'ICASSP 2023', thumb: '5_ssslr.png',
-        title: 'Self-Sufficient Framework for Continuous Sign Language Recognition',
-        authors: 'Y. Jang, Y. Oh, J. W. Cho, M. Kim, D. Kim, I. S. Kweon, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/abs/2303.11771' } },
-      { year: 2023, venue: 'ACM MM 2023', thumb: '4_that.png',
-        title: 'That’s What I Said: Fully-Controllable Talking Face Generation',
-        authors: 'Y. Jang*, K. Rho*, J. Woo, H. Lee, J. Park, Y. Lim, B. Kim, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/abs/2304.03275', Project: 'https://mm.kaist.ac.kr/projects/FC-TFG/' } },
-      { year: 2023, venue: 'ICASSP 2023', thumb: '3_kws.png',
-        title: 'Metric Learning for User-Defined Keyword Spotting',
-        authors: 'J. Jung*, Y. Kim*, J. Park, Y. Lim, B. Y. Kim, Y. Jang, J. S. Chung',
-        links: { Paper: 'https://arxiv.org/abs/2211.00439', Project: 'https://mm.kaist.ac.kr/projects/kws/', Code: 'https://github.com/kaistmm/Metric-UD-KWS' } },
-
-      { year: 2022, venue: 'BMVC 2022', thumb: '2_sos.png',
-        title: 'Signing Outside the Studio: Benchmarking Background Robustness for Continuous Sign Language Recognition',
-        authors: 'Y. Jang, Y. Oh, J. W. Cho, D. Kim, J. S. Chung, I. S. Kweon',
-        links: { Paper: 'https://arxiv.org/abs/2211.00448' } },
-
-      { year: 2021, venue: 'FG 2021', thumb: '1_ksl.png',
-        title: 'KSL-Guide: A Large-Scale Korean Sign Language Dataset Including Interrogative Sentences for Guiding the Deaf and Hard-of-Hearing',
-        authors: 'S. Ham, K. Park, Y. Jang, Y. Oh, S. Yun, S. Yoon, C. Kim, H. Park, I. S. Kweon',
-        links: { Paper: 'https://ieeexplore.ieee.org/document/9667011', Dataset: 'https://aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&aihubDataSe=realm&dataSetSn=103' } },
-    ];
-
-    /* =========================================================
-       RENDERING — no need to edit below
-       ========================================================= */
-    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-    function authorsHTML(str) {
-      // Bold "Y. Jang" (with or without the * equal-contribution mark)
-      const re = new RegExp('(' + ME.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\*?)', 'g');
-      return esc(str).replace(re, '<strong>$1</strong>');
-    }
-
-    function venueSummary(items) {
-      const counts = new Map();
-      items.forEach(p => {
-        const base = p.venue.replace(/\s+\d{4}$/, '');
-        counts.set(base, (counts.get(base) || 0) + 1);
-      });
-      return [...counts].map(([v, n]) => n > 1 ? `${v} ×${n}` : v).join(' · ');
-    }
-
-    const chevron = '<svg class="chev" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>';
-
-    function render() {
-      const years = [...new Set(PUBS.map(p => p.year))].sort((a, b) => b - a);
-      const html = years.map(y => {
-        const items = PUBS.filter(p => p.year === y);
-        const rows = items.map(p => {
-          const thumb = SHOW_THUMBS && p.thumb
-            ? `<img class="pub-thumb" src="./assets/thumbs/${esc(p.thumb)}" alt="" loading="lazy">`
-            : '';
-          const links = Object.entries(p.links || {})
-            .map(([label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`)
-            .join('');
-          return `<li class="pub">${thumb}
-            <div class="pub-body">
-              <span class="pub-title"${!SHOW_THUMBS && p.thumb ? ` data-thumb="${esc(p.thumb)}"` : ''}>${esc(p.title)}</span>
-              <span class="pub-authors">${authorsHTML(p.authors)}</span>
-              <span class="pub-meta"><span class="pub-venue">${esc(p.venue)}</span>${links}</span>
-            </div></li>`;
-        }).join('');
-        const open = OPEN_YEARS.includes(y) ? ' open' : '';
-        return `<details class="year"${open}>
-          <summary>
-            <span class="year-num">${y}</span>
-            <span class="year-meta">
-              <span class="year-count">${items.length} ${items.length === 1 ? 'paper' : 'papers'}</span>
-              <span class="year-venues">${esc(venueSummary(items))}</span>
-            </span>
-            <span style="color: var(--muted); display: flex">${chevron}</span>
-          </summary>
-          <ol class="pubs">${rows}</ol>
-        </details>`;
-      }).join('');
-
-      document.getElementById('pub-list').innerHTML = html;
-      document.getElementById('pub-total').textContent = PUBS.length;
-    }
-
-    function syncToggleLabel() {
-      const all = [...document.querySelectorAll('details.year')];
-      document.getElementById('toggle-all').textContent = all.every(d => d.open) ? 'Collapse all' : 'Expand all';
-    }
-
-    render();
-    syncToggleLabel();
-
-    // Section menu: highlight the section currently in view
-    const tocLinks = [...document.querySelectorAll('.toc a, .topbar-links a')];
-    const tocTargets = [...document.querySelectorAll('.toc a')].map(a => document.querySelector(a.getAttribute('href')));
-    const topbar = document.querySelector('.topbar');
-    const sidebar = document.querySelector('aside');
-    function syncToc() {
-      let current = tocTargets[0];
-      tocTargets.forEach(el => { if (el.getBoundingClientRect().top <= 140) current = el; });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = tocTargets[tocTargets.length - 1];
-      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
-      // phone bar shows the small photo once the big one has scrolled away
-      topbar.classList.toggle('scrolled', sidebar.getBoundingClientRect().bottom < 60);
-    }
-    syncToc();
-    window.addEventListener('scroll', syncToc, { passive: true });
-    window.addEventListener('resize', syncToc);
-
-    // Thumbnail preview while hovering a paper title (mouse devices only)
-    const preview = document.getElementById('pub-preview');
-    const previewImg = preview.querySelector('img');
-    const pubList = document.getElementById('pub-list');
-    if (window.matchMedia('(hover: hover)').matches) {
-      const place = e => {
-        const w = preview.offsetWidth, h = preview.offsetHeight;
-        let x = e.clientX + 20, y = e.clientY + 18;
-        if (x + w > window.innerWidth - 8) x = e.clientX - w - 20;
-        if (y + h > window.innerHeight - 8) y = e.clientY - h - 18;
-        preview.style.left = Math.max(8, x) + 'px';
-        preview.style.top = Math.max(8, y) + 'px';
-      };
-      pubList.addEventListener('mouseover', e => {
-        const t = e.target.closest('.pub-title[data-thumb]');
-        if (!t) return;
-        previewImg.src = './assets/thumbs/' + t.dataset.thumb;
-        place(e);
-        preview.classList.add('show');
-      });
-      pubList.addEventListener('mousemove', e => { if (preview.classList.contains('show')) place(e); });
-      pubList.addEventListener('mouseout', e => {
-        if (e.target.closest('.pub-title[data-thumb]')) preview.classList.remove('show');
-      });
-    }
-
-    const themeBtn = document.getElementById('theme-toggle');
-    const root = document.documentElement;
-    const syncThemeLabel = () => { themeBtn.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; };
-    syncThemeLabel();
-    document.querySelectorAll('.theme-toggle').forEach(btn => btn.addEventListener('click', () => {
-      const dark = root.dataset.theme !== 'dark';
-      if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
-      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
-      syncThemeLabel();
-    }));
-    document.querySelectorAll('details.year').forEach(d => d.addEventListener('toggle', syncToggleLabel));
-    document.getElementById('toggle-all').addEventListener('click', () => {
-      const all = [...document.querySelectorAll('details.year')];
-      const openAll = !all.every(d => d.open);
-      all.forEach(d => { d.open = openAll; });
-      syncToggleLabel();
-    });
-  </script>
+/* ---- start ---- */
+render(); weave();
+const sized = new ResizeObserver(() => { sweep(); weave(); }); sized.observe(document.body); document.fonts.ready.then(weave);
+const passed = new IntersectionObserver(([e]) => $('#tabs').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)); passed.observe($('#sweep'));
+// until someone touches the threads, show one paper after another
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setInterval(() => { if (document.hidden) return; let i = shown; do i = (i + 1) % PAPERS.length; while (!hit(PAPERS[i])); show(i); }, 3400);
+}
+</script>
 </body>
 </html>
