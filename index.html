@@ -8,9 +8,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://art-jang.github.io/">
 <meta property="og:title" content="Youngjoon Jang">
-<meta property="og:description" content="Postdoctoral researcher, VGG, University of Oxford. Multimodal AI for human communication: sign language, faces and video, speech, and audio-visual LLMs.">
-<meta property="og:image" content="https://art-jang.github.io/assets/profile/profile-560.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Postdoc at VGG, University of Oxford">
+<meta property="og:image" content="https://art-jang.github.io/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Youngjoon Jang. Multimodal AI for human communication.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#121417" media="(prefers-color-scheme:dark)">
 <script>document.documentElement.dataset.theme = (() => { try { return localStorage.theme; } catch (e) {} })() || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');   // before anything is painted</script>
@@ -293,9 +296,9 @@ const IN = ['sign', 'video', 'sound', 'text'], OUT = ['text', 'sound', 'video', 
 const PLACE = { ...WORD, who: 'Who or when' };
 const steps = io => io.split(' ').map(x => x.split('>'));
 
-/* ---- search: every word typed has to start a word of the title, short name, authors, venue, year or summary ---- */
+/* ---- search: every word typed has to start a word of the title, short name, authors, venue or year ---- */
 const words = s => s.normalize('NFD').replace(/[\u0300-\u036f’'*]/g, '').normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-PAPERS.forEach((p, i) => { p.i = i; const s = [p.title, p.aka, p.authors, p.venue, p.year, p.note, p.say, NAME[p.band]].join(' '); p.index = [...new Set([...words(s), ...words(s.replace(/-/g, ''))])]; });
+PAPERS.forEach((p, i) => { p.i = i; const s = [p.title, p.aka, p.authors, p.venue, p.year].join(' '); p.index = [...new Set([...words(s), ...words(s.replace(/-/g, ''))])]; });
 
 /* ---- state: the chosen band, input, output and search, kept in the address so that Back, reload and links to a view work ---- */
 const read = () => { const s = { k: '', f: '', t: '', q: '' }; location.hash.slice(1).split('&').forEach(x => { const [a, b = ''] = x.split('=');
@@ -361,7 +364,7 @@ function colourThreads() {
 }
 function show(i) {
   if (i !== shown || !$('#card').innerHTML) { shown = i; const p = PAPERS[i];
-    $('#card').innerHTML = `<button type="button" class="see" data-go="${i}"><img data-t="${p.teaser}" src="${pic(p.teaser)}" alt=""><p class="io">${flow(p.io, p.words || {})}</p><h3>${esc(p.title)}</h3></button><p class="m"><b>${esc(p.venue)} ${p.year}</b> ${links(p)}</p><button type="button" class="free" aria-label="Stop keeping this paper">×</button>`; }
+    $('#card').innerHTML = `<button type="button" class="see" data-go="${i}"><img decoding="sync" data-t="${p.teaser}" src="${pic(p.teaser)}" alt=""><p class="io">${flow(p.io, p.words || {})}</p><h3>${esc(p.title)}</h3></button><p class="m"><b>${esc(p.venue)} ${p.year}</b> ${links(p)}</p><button type="button" class="free" aria-label="Stop keeping this paper">×</button>`; }
   colourThreads();
 }
 const nearest = e => { const r = $('#weave svg').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, d = 26;
@@ -428,10 +431,21 @@ addEventListener('popstate', e => {
   if (JSON.stringify(now) !== was) render();
 });
 const threads = $('#weave svg');
+let mark = null, trip = null;   // where the pointer was a moment ago, and where it set off for the card
+const leaving = e => {   // on its way over to the card? then what the card shows should not change under it
+  const dx = e.clientX - mark.x, dy = e.clientY - mark.y, c = $('#card').getBoundingClientRect(), y = e.clientY + dy / dx * (c.left - e.clientX);
+  if (!(dx > 0 && y > c.top - 80 && y < c.bottom + 80)) { trip = null; return false; }
+  trip = trip || { x: e.clientX, y: e.clientY, t: e.timeStamp }; const t = e.timeStamp - trip.t;
+  return t < 250 || Math.hypot(e.clientX - trip.x, e.clientY - trip.y) > .25 * t;
+};
 threads.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return;
-  const i = nearest(e); threads.style.cursor = i === null ? '' : 'pointer'; if (i !== near) { near = i; colourThreads(); }
-  clearTimeout(wait); if (i !== null && !pinned) wait = setTimeout(show, 90, i); });   // the line lights up at once, the card waits until the pointer rests, so it can be reached
-threads.addEventListener('pointerleave', () => { clearTimeout(wait); near = null; colourThreads(); });
+  const i = nearest(e), look = () => { if (i === near && (i === null || i === shown || pinned)) return; near = i; if (i === null || pinned) colourThreads(); else show(i); };
+  clearTimeout(wait); wait = setTimeout(look, 70); threads.style.cursor = i === null ? '' : 'pointer';   // whatever happens on the way, where the pointer rests is what counts
+  if (mark && Math.hypot(e.clientX - mark.x, e.clientY - mark.y) < 3) return;   // a trembling hand
+  if (!mark || pinned || !leaving(e)) look();
+  mark = { x: e.clientX, y: e.clientY };
+});
+threads.addEventListener('pointerleave', () => { clearTimeout(wait); near = mark = trip = null; colourThreads(); });
 threads.addEventListener('click', e => { clearTimeout(wait); const i = near ?? nearest(e); pinned = i !== null && matchMedia('(hover:hover)').matches && !(pinned && i === shown); if (i === null) colourThreads(); else show(i); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && pinned && !$('#big').open) { pinned = false; colourThreads(); } });
 each('#weave button', b => { b.addEventListener('pointerenter', () => { over = [b.dataset.s, b.dataset.w]; colourThreads(); }); b.addEventListener('pointerleave', () => { over = null; colourThreads(); }); });
@@ -442,10 +456,15 @@ const night = matchMedia('(prefers-color-scheme:dark)');
 function dress(theme) {
   root.dataset.theme = theme; $('#mode').setAttribute('aria-checked', theme === 'dark');
   new Set([...rows.map(li => li.querySelector('img')), ...document.querySelectorAll('img[data-t]')]).forEach(i => { i.classList.remove('lit'); if (!i.src.endsWith('/' + pic(i.dataset.t))) i.src = pic(i.dataset.t); });
+  fetchAhead();
 }
 $('#mode').addEventListener('click', () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; dress(t); try { if (night.matches === (t === 'dark')) localStorage.removeItem('theme'); else localStorage.theme = t; } catch (e) {} });
 night.addEventListener('change', e => { let own = ''; try { own = localStorage.theme; } catch (x) {} if (!own) dress(e.matches ? 'dark' : 'light'); });
 addEventListener('error', e => { const i = e.target; if (i.dataset?.t && i.src.includes('/dark/')) { i.classList.add('lit'); i.src = `assets/teasers/${i.dataset.t}.webp`; } }, true);   // no dark picture yet: the light one, on white
+
+/* ---- the card's pictures, fetched ahead where there is a mouse, so that it changes at once ---- */
+const ahead = {}, fetchAhead = () => { if (document.readyState === 'complete' && matchMedia('(hover:hover)').matches && !navigator.connection?.saveData) PAPERS.forEach(p => { const u = pic(p.teaser); if (!ahead[u]) { ahead[u] = new Image(); ahead[u].src = u; } }); };
+addEventListener('load', () => setTimeout(fetchAhead, 200));
 
 /* ---- start ---- */
 if (!now.q && none()) { all(); keep('replace'); }   // an address that leads nowhere
