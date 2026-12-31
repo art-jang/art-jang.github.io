@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap"><style>.map,.seek{display:none!important}</style></noscript>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap"><style>.map,.seek,#mode{display:none!important}</style></noscript>
 <style>
 :root{color-scheme:light;--w:15px;--g:3px;--h:47px;--r:28px;--c:22px;--d:17px;--p:calc(var(--w) + var(--g));--pad:max(20px,calc((100vw - 1160px)/2));--gut:calc(var(--w)*4 + var(--g)*3);
   --work:var(--sign);--study:var(--llm);
@@ -46,14 +46,19 @@ button{font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor
 .ar{width:1.75em;height:.92em;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.1em;margin:0 .22em}
 
 /* first screen */
-header{padding:clamp(28px,5vw,64px) var(--pad) clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,67fr) minmax(0,63fr);gap:24px 56px;align-items:end}
+header{padding:68px var(--pad) clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,67fr) minmax(0,63fr);gap:24px 56px;align-items:end}
 h1{font-size:clamp(54px,8.6vw,118px);font-weight:800;letter-spacing:-.045em;line-height:.9}
 h1 span{display:block;width:max-content;margin-top:.7em;padding:.36em .5em .4em;border-radius:.2em;background:var(--pick);color:var(--on-pick);font-size:max(.2em,14px);font-weight:700;letter-spacing:0;line-height:1}
 .lead{font-weight:700;font-size:clamp(21px,1.85vw,25px);line-height:1.26;letter-spacing:-.015em;text-wrap:balance}
 .who{margin-top:14px;max-width:34em;text-wrap:pretty}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px;font-weight:700;font-size:15.5px}
 .go a{white-space:nowrap}.cv{background:var(--ink);color:var(--bg);text-decoration:none;padding:9px 17px;border-radius:99px}.cv:hover{background:var(--pick);color:var(--on-pick)}
-#mode{width:44px;height:44px;margin:-10px -8px;display:grid;place-items:center}#mode .ic{margin:0;width:21px;height:21px}
+
+/* sun or moon, top right */
+header{position:relative}
+#mode{position:absolute;top:18px;right:var(--pad);display:flex;align-items:center;justify-content:space-between;width:66px;height:34px;padding:0 6.5px;border:2px solid var(--ink);border-radius:99px;background:var(--bg)}#mode::after{content:"";position:absolute;inset:-7px}
+#mode i{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:var(--sign);transition:translate .25s,background-color .3s}[data-theme=dark] #mode i{translate:32px 0;background:var(--llm)}
+#mode .ic{position:relative;width:17px;height:17px;margin:0;stroke-width:2.3}[data-theme=dark] #mode .ic:last-child{color:var(--on)}
 
 /* the bands sweeping in from the right */
 #sweep{position:relative;height:calc(var(--h)*4 + var(--g)*3 + var(--r))}
@@ -138,7 +143,7 @@ footer a{font:800 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
 @media(max-width:1000px){.map{grid-template-columns:minmax(0,1fr) 264px;column-gap:28px}#weave{height:290px}#card{min-height:290px}.head .sum{flex-basis:250px}.seek{flex-basis:220px}#card .m a:nth-of-type(n+3){display:none}}
 @media(max-width:760px){
   :root{--w:8px;--h:41px;--r:22px;--c:16px;--d:14px}
-  header{grid-template-columns:minmax(0,1fr)}
+  header{grid-template-columns:minmax(0,1fr);padding-top:58px}#mode{top:14px}
   .line>*{grid-template-columns:minmax(0,1fr) clamp(150px,29vw,220px);gap:10px 24px;padding-left:calc(var(--gut) + 28px)}
   .tick{width:calc(var(--gut) + 18px - var(--p)*var(--n) - var(--w)/2)}
   h3{font-size:19px}h2{padding-left:calc(var(--pad) + var(--gut) + 28px)}h2 a{display:block;margin:14px 0 0}
@@ -174,7 +179,8 @@ footer a{font:800 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
   <symbol id="i-text" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h10"/></symbol>
   <symbol id="i-who" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4.200"/><path d="M4 21c0-4.200 3.500-6.500 8-6.500s8 2.300 8 6.500"/></symbol>
   <symbol id="i-when" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.800 2.300"/></symbol>
-  <symbol id="i-mode" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M12 2.500a9.500 9.500 0 0 1 0 19z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.7 8.7 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></symbol>
   <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="7.500"/><path d="M16 16l6 6"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.500" width="20" height="15" rx="2.500"/><path d="M3 7l9 6.500L21 7"/></symbol>
   <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.500 12 0l12 9.500-5.242 4.269C17.548 11.249 14.978 9.500 12 9.500c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
@@ -183,6 +189,7 @@ footer a{font:800 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
 </svg>
 <nav id="tabs" aria-label="Lines of research"></nav>
 <header>
+  <button type="button" role="switch" id="mode" aria-label="Dark mode" aria-checked="false"><i></i><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
   <h1>Youngjoon Jang<span lang="ko">장영준</span></h1>
   <div>
     <p class="lead">People communicate with hands, faces and voices. I build multimodal AI that understands and generates human communication, across video, sound and text.</p>
@@ -191,8 +198,7 @@ footer a{font:800 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
       <a href="mailto:youngjoon@robots.ox.ac.uk" title="youngjoon@robots.ox.ac.uk"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
       <a href="https://scholar.google.com/citations?user=oB5AOQQAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#i-scholar"/></svg>Scholar</a>
       <a href="https://github.com/art-jang" target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-      <a href="https://www.linkedin.com/in/youngjoon-jang-6142241b7/" target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-      <button type="button" id="mode" aria-label="Dark mode" title="Light or dark"><svg class="ic" aria-hidden="true"><use href="#i-mode"/></svg></button></p>
+      <a href="https://www.linkedin.com/in/youngjoon-jang-6142241b7/" target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></p>
   </div>
 </header>
 <div id="sweep"><svg aria-hidden="true"></svg><img src="assets/profile/portrait.jpg" alt="Youngjoon Jang"></div>
@@ -431,10 +437,10 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && pinned && !$('#big'
 each('#weave button', b => { b.addEventListener('pointerenter', () => { over = [b.dataset.s, b.dataset.w]; colourThreads(); }); b.addEventListener('pointerleave', () => { over = null; colourThreads(); }); });
 $('#big').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('button')) e.currentTarget.close(); });
 
-/* ---- light or dark: the device decides, until the button is used ---- */
+/* ---- light or dark: the device decides, until the switch is used ---- */
 const night = matchMedia('(prefers-color-scheme:dark)');
 function dress(theme) {
-  root.dataset.theme = theme; $('#mode').setAttribute('aria-pressed', theme === 'dark');
+  root.dataset.theme = theme; $('#mode').setAttribute('aria-checked', theme === 'dark');
   new Set([...rows.map(li => li.querySelector('img')), ...document.querySelectorAll('img[data-t]')]).forEach(i => { i.classList.remove('lit'); if (!i.src.endsWith('/' + pic(i.dataset.t))) i.src = pic(i.dataset.t); });
 }
 $('#mode').addEventListener('click', () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; dress(t); try { if (night.matches === (t === 'dark')) localStorage.removeItem('theme'); else localStorage.theme = t; } catch (e) {} });
