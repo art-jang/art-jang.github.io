@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap"><style>.map,.seek{display:none!important}</style></noscript>
 <style>
-:root{--w:20px;--h:52px;--r:36px;--d:24px;--pad:max(20px,calc((100vw - 1160px)/2));--gut:calc(var(--w)*4);
+:root{--w:20px;--h:52px;--r:36px;--c:28px;--d:24px;--pad:max(20px,calc((100vw - 1160px)/2));--gut:calc(var(--w)*4);
   --ink:#161616;--mut:#595959;
   --sign:#00663b;--face:#ffd11a;--speech:#f7a8c4;--llm:#8c0d4c;            /* the four bands */
   --sign-2:#cde1d7;--face-2:#fff1b8;--speech-2:#fde4ed;--llm-2:#e8d0db;    /* the same, when another band is chosen */
@@ -128,7 +128,7 @@ footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
 @media(pointer:coarse){.m a{padding-block:10px}}
 @media(max-width:1000px){.map{grid-template-columns:minmax(0,1fr) 264px;column-gap:28px}#weave{height:290px}#card{min-height:290px}.head .sum{flex-basis:250px}.seek{flex-basis:220px}#card .m a:nth-of-type(n+3){display:none}}
 @media(max-width:760px){
-  :root{--w:11px;--h:42px;--r:24px;--d:17px}
+  :root{--w:11px;--h:42px;--r:24px;--c:18px;--d:17px}
   header{grid-template-columns:minmax(0,1fr)}
   .line>*{grid-template-columns:minmax(0,1fr) clamp(150px,29vw,220px);gap:10px 24px;padding-left:calc(var(--gut) + 28px)}
   .tick{width:calc(var(--gut) + 18px - var(--w)*(var(--n) + .5));height:3px}.stop{border-width:4px}
@@ -308,12 +308,12 @@ const row = p => { const n = BANDS.indexOf(p.band); return `<span class="bars"><
   <button type="button" class="pic" data-i="${p.i}" aria-label="Enlarge: ${esc(p.idea)}"><img loading="lazy" src="assets/teasers/${p.teaser}.webp" alt="${esc(p.idea)}"></button>`; };
 const rows = PAPERS.map(p => { const li = document.createElement('li'); li.id = 'paper-' + p.i; li.innerHTML = row(p); return li; });   // made once, so pictures never reload
 
-/* ---- the sweep: each band is painted down to the inner edge, so the next one covers it without a seam ---- */
+/* ---- the sweep: every edge turns the same round corner. Each band is painted down to the inner edge, so the next one covers it without a seam ---- */
 const px = n => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n));
 function sweep() {
-  const box = $('#sweep'), W = box.clientWidth, w = px('--w'), h = px('--h'), r = px('--r'), dpr = window.devicePixelRatio || 1, x = Math.round($('#list').getBoundingClientRect().left * dpr) / dpr, cx = x + 4 * w + r, cy = 4 * h + r, svg = $('#sweep>svg');
+  const box = $('#sweep'), W = box.clientWidth, w = px('--w'), h = px('--h'), r = px('--r'), c = px('--c'), dpr = window.devicePixelRatio || 1, x = Math.round($('#list').getBoundingClientRect().left * dpr) / dpr, z = x + 4 * w, cy = 4 * h + r, svg = $('#sweep>svg');
   svg.setAttribute('viewBox', `0 0 ${W} ${cy}`);
-  svg.innerHTML = BANDS.map((k, i) => { const a = x + i * w, t = i * h; return `<path style="fill:${colour(k)}" d="M${W} ${t}H${cx}A${cx - a} ${cy - t} 0 0 0 ${a} ${cy}H${x + 4 * w}A${r} ${r} 0 0 1 ${cx} ${4 * h}H${W}Z"/>`; }).join('');
+  svg.innerHTML = BANDS.map((k, i) => { const a = x + i * w, t = i * h; return `<path style="fill:${colour(k)}" d="M${W} ${t}H${a + c}A${c} ${c} 0 0 0 ${a} ${t + c}V${cy}H${z}V${4 * h + c}A${c} ${c} 0 0 1 ${z + c} ${4 * h}H${W}Z"/>`; }).join('');
 }
 
 /* ---- the threads ---- */
