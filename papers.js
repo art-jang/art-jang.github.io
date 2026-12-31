@@ -13,7 +13,8 @@
      authors  full names as on arXiv, with * for equal contribution; the page shortens them to initials
      aka      optional, short names people may search for
      say      one plain sentence, shown under the title
-     links    any labels you like, in order
+     links    any labels you like, in order. The first one also opens from the title;
+              Paper, Project, Code and Dataset come with a small picture
      teaser   picture in assets/teasers/ without ".webp", 16:9, best with a see-through background.
               A version for dark mode goes into assets/teasers/dark/ under the same name; without one,
               the light picture is shown on a white card
