@@ -172,16 +172,16 @@ const PAPERS = [
     teaser: "1_ksl", idea: "Asking the way in Korean Sign Language", figure: "1_ksl.png" },
 ];
 
-// when, kind (work or study), what, with whom
+// when, kind (work or study), what, with whom, logo in assets/logos/
 const CAREER = [
-  ["Nov 2025 – now", "work", "Postdoctoral researcher, VGG, University of Oxford", "with Andrew Zisserman"],
-  ["Sep 2025 – now", "work", "Postdoctoral researcher, Multimodal AI Lab, KAIST", "with Joon Son Chung"],
-  ["Sep 2022 – Aug 2025", "study", "Ph.D., Electrical Engineering, KAIST", "advised by Joon Son Chung"],
-  ["May – Nov 2024", "work", "Visiting student, VGG, University of Oxford", "with Andrew Zisserman"],
-  ["Mar – Aug 2022", "work", "Researcher, Multimodal AI Lab, KAIST", "with Joon Son Chung"],
-  ["Mar 2020 – Feb 2022", "study", "M.S., Electrical Engineering, KAIST", "advised by In So Kweon"],
-  ["Sep 2016 – Feb 2020", "work", "Research assistant, RO:BIT, Kwangwoon University", "with Jin-Oh Kim"],
-  ["Mar 2014 – Feb 2020", "study", "B.S., Robotics, Kwangwoon University", ""],
+  ["Nov 2025 – now", "work", "Postdoctoral researcher, VGG, University of Oxford", "with Andrew Zisserman", "oxford.png"],
+  ["Sep 2025 – now", "work", "Postdoctoral researcher, Multimodal AI Lab, KAIST", "with Joon Son Chung", "kaist.svg"],
+  ["Sep 2022 – Aug 2025", "study", "Ph.D., Electrical Engineering, KAIST", "advised by Joon Son Chung", "kaist.svg"],
+  ["May – Nov 2024", "work", "Visiting student, VGG, University of Oxford", "with Andrew Zisserman", "oxford.png"],
+  ["Mar – Aug 2022", "work", "Researcher, Multimodal AI Lab, KAIST", "with Joon Son Chung", "kaist.svg"],
+  ["Mar 2020 – Feb 2022", "study", "M.S., Electrical Engineering, KAIST", "advised by In So Kweon", "kaist.svg"],
+  ["Sep 2016 – Feb 2020", "work", "Research assistant, RO:BIT, Kwangwoon University", "with Jin-Oh Kim", "kwangwoon.png"],
+  ["Mar 2014 – Feb 2020", "study", "B.S., Robotics, Kwangwoon University", "", "kwangwoon.png"],
 ];
 
 const AWARDS = [

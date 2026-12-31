@@ -91,7 +91,9 @@ small{display:block;margin-top:6px;font-size:14.5px;color:var(--mut)}small b{col
 section{padding-top:88px}
 h2{font-weight:900;font-size:clamp(46px,5.6vw,76px);letter-spacing:-.04em;line-height:1;padding:0 var(--pad) 0 calc(var(--pad) + var(--gut) + 48px)}
 h2 a{font:700 17px/1 'Red Hat Text',sans-serif;letter-spacing:0;margin-left:14px;vertical-align:middle}
-#career{padding-top:28px}#career>*{padding-block:17px}#career .stop,#career .tick{--mid:30px}
+#career{padding-top:28px}#career>*{grid-template-columns:68px minmax(0,1fr) 190px;gap:0 22px;padding-block:14px;align-items:center;min-height:82px}#career .stop,#career .tick{--mid:50%}
+#career .logo{display:grid;place-items:center;height:54px}#career .logo img{display:block;max-width:68px;max-height:54px}
+#career .bar.end{height:50%}
 .more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;padding:56px var(--pad) 0 calc(var(--pad) + var(--gut) + 48px)}
 .more h3{font-size:26px;font-weight:900;margin-bottom:14px}
 .more li{display:grid;grid-template-columns:62px minmax(0,1fr);padding:7px 0}.more .plain li{display:block}.more ul+h3{margin-top:36px}
@@ -116,6 +118,7 @@ footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
   .tick{width:calc(var(--gut) + 18px - var(--w)*(var(--n) + .5));height:3px}.stop{border-width:4px}
   h3{font-size:19px}h2{padding-left:calc(var(--pad) + var(--gut) + 28px)}h2 a{display:block;margin:14px 0 0}
   .more{grid-template-columns:minmax(0,1fr);padding-inline:var(--pad)}
+  #career>*{grid-template-columns:54px minmax(0,1fr) auto;gap:0 16px}#career .logo{height:44px}#career .logo img{max-width:54px;max-height:44px}
   #sweep img{width:calc(var(--h)*2.3);right:var(--pad);border-width:5px;box-shadow:0 0 0 4px var(--ink)}#sweep button{padding-left:4px}
   .map{grid-template-columns:minmax(0,1fr) 220px;gap:20px}#weave button{font-size:15.5px}
 }
@@ -124,6 +127,7 @@ footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
   .map{grid-template-columns:minmax(0,1fr)}#weave{height:280px}#weave button{font-size:15px}
   #card{height:auto;box-shadow:0 0 0 3px var(--ink)}#card h3{font-size:16px;height:2.48em}#card .m{padding-bottom:12px}
   .line>*{grid-template-columns:minmax(0,1fr)}
+  #career>*{grid-template-columns:50px minmax(0,1fr);gap:2px 14px}#career .logo{grid-row:span 2}#career .logo img{max-width:50px}#career .m{font-size:15px}
   .line>li:has(>.pic){grid-template-columns:clamp(112px,38vw,160px) minmax(0,1fr);gap:7px 14px}
   .line>li:has(>.pic)>div{display:contents}.line>li:has(>.pic)>div>*{grid-column:1/-1;margin:0}
   .line>li>.pic{grid-column:1;grid-row:span 2;order:1;margin-top:4px}.line>li:has(>.pic)>div>small,.line>li:has(>.pic)>div>.m{grid-column:2;order:2}
@@ -273,8 +277,8 @@ $('#sweep').insertAdjacentHTML('beforeend', BANDS.map((k, i) => `<button type="b
 $('#tabs').innerHTML = `<button type="button" data-k="">All ${PAPERS.length}</button>` + BANDS.map(k => `<button type="button" data-k="${k}">${NAME[k]}</button>`).join('') + '<a href="#cv">CV</a>';
 $('#weave').insertAdjacentHTML('beforeend', IN.map(k => `<button type="button" data-s="f" data-w="${k}">${PLACE[k]}</button>`).join('') + OUT.map(k => `<button type="button" class="r" data-s="t" data-w="${k}">${PLACE[k]}</button>`).join(''));
 const KINDS = ['work', 'study'];
-$('#career').innerHTML = CAREER.map(([when, kind, what, sub], i) => `<li>${KINDS.map((k, n) => { const end = CAREER.map(c => c[1]).lastIndexOf(k); return i > end ? '' : `<i class="bar${i === end ? ' end' : ''}" style="--n:${n + 2};background:var(--${k})"></i>`; }).join('')}
-  <i class="tick" style="--n:${KINDS.indexOf(kind) + 2}"></i><i class="stop" style="--n:${KINDS.indexOf(kind) + 2}"></i><div><h3>${esc(what)}</h3><p>${esc(sub)}</p></div><p class="m"><b>${esc(when)}</b></p></li>`).join('');
+$('#career').innerHTML = CAREER.map(([when, kind, what, sub, logo], i) => `<li>${KINDS.map((k, n) => { const end = CAREER.map(c => c[1]).lastIndexOf(k); return i > end ? '' : `<i class="bar${i === end ? ' end' : ''}" style="--n:${n + 2};background:var(--${k})"></i>`; }).join('')}
+  <i class="tick" style="--n:${KINDS.indexOf(kind) + 2}"></i><i class="stop" style="--n:${KINDS.indexOf(kind) + 2}"></i><span class="logo">${logo ? `<img src="assets/logos/${logo}" alt="" loading="lazy">` : ''}</span><div><h3>${esc(what)}</h3><p>${esc(sub)}</p></div><p class="m"><b>${esc(when)}</b></p></li>`).join('');
 $('#awards').innerHTML = AWARDS.map(([y, a, b]) => `<li><span>${y}</span><span><b>${esc(a)}</b>, ${esc(b)}</span></li>`).join('');
 $('#service').innerHTML = SERVICE.map(s => `<li>${esc(s)}</li>`).join('');
 $('#teaching').innerHTML = TEACHING.map(s => `<li>${esc(s)}</li>`).join('');
