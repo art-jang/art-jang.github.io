@@ -11,23 +11,29 @@
 <meta property="og:description" content="Postdoctoral researcher, VGG, University of Oxford. Multimodal AI for human communication: sign language, faces and video, speech, and audio-visual LLMs.">
 <meta property="og:image" content="https://art-jang.github.io/assets/profile/profile-560.jpg">
 <meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap"><style>.map,.seek{display:none!important}</style></noscript>
 <style>
 :root{--w:20px;--h:52px;--r:36px;--d:24px;--pad:max(20px,calc((100vw - 1160px)/2));--gut:calc(var(--w)*4);
   --ink:#161616;--mut:#595959;
   --sign:#00663b;--face:#ffd11a;--speech:#f7a8c4;--llm:#8c0d4c;            /* the four bands */
   --sign-2:#cde1d7;--face-2:#fff1b8;--speech-2:#fde4ed;--llm-2:#e8d0db;    /* the same, when another band is chosen */
+  --sign-l:#00663b;--face-l:#f3b200;--speech-l:#ee6f9f;--llm-l:#8c0d4c;    /* and as thin lines, where pale colours fade */
   --work:#161616;--study:#a9a9a9}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:17px/1.5 'Red Hat Text','Apple SD Gothic Neo','Noto Sans KR',sans-serif;overflow-x:clip}
-h1,h2,h3,.y,.lead,.io,.sum,button{font-family:'Red Hat Display','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:17px/1.5 'Red Hat Text',Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;overflow-x:clip}
+h1,h2,h3,.y,.lead,.io,.sum,button{font-family:'Red Hat Display',Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
 h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}
 a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.2em}a:hover{text-decoration-thickness:3px}
 button{font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:3px solid #1b5cff;outline-offset:3px}
+:focus-visible{outline:3px solid #1b5cff;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:.35em}
 .ic.f{fill:currentColor;stroke:none}
 .ar{width:1.75em;height:.92em;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.1em;margin:0 .22em}
@@ -42,12 +48,12 @@ h1 span{display:block;font-size:.27em;font-weight:700;letter-spacing:0;line-heig
 .go a{white-space:nowrap}.cv{background:var(--ink);color:#fff;text-decoration:none;padding:9px 17px;border-radius:99px}.cv:hover{background:var(--sign)}
 
 /* the bands sweeping in from the right */
-#sweep{position:relative}
+#sweep{position:relative;height:calc(var(--h)*4 + var(--r))}
 #sweep>svg{display:block;width:100%;height:100%}#sweep path{transition:fill .2s}
-#sweep button{position:absolute;left:calc(var(--pad) + var(--gut) + var(--r));height:var(--h);padding:0 14px;display:flex;align-items:center;white-space:nowrap;font-weight:700;font-size:clamp(16px,1.6vw,21px)}
+#sweep button{position:absolute;left:calc(var(--pad) + var(--gut) + var(--r));right:0;height:var(--h);padding:0 14px;display:flex;align-items:center;white-space:nowrap;font-weight:700;font-size:clamp(16px,1.6vw,21px)}
 #sweep .n{min-width:12.4em;text-align:left}#sweep .n b{font-weight:900;margin-left:.5em}
 #sweep button:hover .t,#sweep button[aria-pressed=true] .t{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}
-#sweep img{position:absolute;right:calc(var(--pad) + 8px);top:calc(var(--h)*2);translate:0 -50%;width:calc(var(--h)*4.6);aspect-ratio:1;border-radius:50%;border:9px solid #fff;box-shadow:0 0 0 6px var(--ink)}
+#sweep img{position:absolute;right:calc(var(--pad) + 8px);top:calc(var(--h)*2);translate:0 -50%;width:min(calc(var(--h)*4.6),calc(100vw - 590px));aspect-ratio:1;border-radius:50%;border:9px solid #fff;box-shadow:0 0 0 6px var(--ink)}
 
 /* the bands running down through the lists */
 .line{margin:-1px var(--pad) 0}
@@ -63,22 +69,29 @@ h1 span{display:block;font-size:.27em;font-weight:700;letter-spacing:0;line-heig
 .line>li.found h3{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.2em}
 
 .sum{font-weight:900;font-size:clamp(26px,2.9vw,38px);line-height:1.1;letter-spacing:-.03em;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;min-height:44px}
-.star{font:500 15px/1 'Red Hat Text',sans-serif;letter-spacing:0;color:var(--mut)}
+.sum:focus{outline:0;box-shadow:none}.bars{display:contents}
+.star{display:inline-block;margin-left:18px;font:500 15px/1 'Red Hat Text',sans-serif;letter-spacing:0;color:var(--mut)}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}.head .sum{flex:1 1 320px;overflow-wrap:anywhere}
+.seek{position:relative;flex:0 1 300px;order:1}.seek .ic{position:absolute;left:16px;top:13px;width:18px;height:18px;margin:0;stroke-width:2.6;pointer-events:none}
+.seek input{display:block;width:100%;height:44px;padding:0 14px 0 44px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:inherit;font:500 16px/1.2 'Red Hat Text',Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
+.seek input::placeholder{color:var(--mut);opacity:1}
 .all{background:var(--ink);color:#fff;font-size:16px;font-weight:700;letter-spacing:0;padding:0 20px;height:44px;border-radius:99px}.all:hover{background:var(--sign)}
 
 /* what goes in, what comes out: one thread per paper, with the paper beside it */
-.map{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:44px;margin-top:20px}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:14px 44px;margin-top:12px}.map[hidden],.plain .map,.plain .seek{display:none}
+.how{grid-column:1/-1;font-size:16px;color:var(--mut)}@media(hover:none){.how .mouse{display:none}}@media(hover:hover){.how .touch{display:none}}
 #weave{position:relative;height:316px}
-#weave svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#weave svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom}
 #weave path{fill:none;stroke-width:2.8;transition:opacity .2s,stroke .2s}#weave rect{fill:var(--ink)}
 #weave i{position:absolute;top:0;font-style:normal;font-size:14px;line-height:1;color:var(--mut)}
-#weave button{position:absolute;translate:0 -50%;font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap}
+#weave button{position:absolute;translate:0 -50%;padding:7px 0;font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap}
 #weave button:hover,#weave button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.22em}
-#card{height:316px;border-radius:16px;box-shadow:0 0 0 4px var(--ink);overflow:hidden;background:#fff}
+#card{position:relative;min-height:316px;border-radius:16px;box-shadow:0 0 0 4px var(--ink);overflow:hidden;background:#fff}
 #card .see{display:block;width:100%;text-align:left}#card img{display:block;width:100%;aspect-ratio:16/9}
 #card .io{font-size:15px;line-height:20px;margin:9px 16px 2px}
 #card h3{font-size:15.5px;line-height:1.24;margin:0 16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#card .see:hover h3{text-decoration:underline}
-#card .m{font-size:14.5px;margin:5px 16px 0;white-space:nowrap}#card .m a,#card .m b{margin-right:11px}
+#card .m{font-size:14.5px;margin:5px 16px 10px;white-space:nowrap}#card .m a{padding-block:10px}
+#card .free{display:none;position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font:500 25px/34px 'Red Hat Text',sans-serif}#card.kept .free{display:block}#card .free:hover{background:var(--llm)}#card .m a,#card .m b{margin-right:11px}
 
 /* one paper */
 .io{font-weight:800;font-size:17px;line-height:24px;margin-bottom:5px}.io span{white-space:nowrap}
@@ -105,13 +118,15 @@ footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
 #tabs{position:fixed;inset:0 0 auto;z-index:2;display:flex;height:50px;translate:0 -110%;visibility:hidden;transition:translate .2s,visibility .2s;overflow-x:auto;scrollbar-width:none}
 #tabs.show{translate:0 0;visibility:visible}
 #tabs>*{flex:1 0 auto;padding:0 16px;font:700 15.5px/50px 'Red Hat Display',sans-serif;text-align:center;text-decoration:none;white-space:nowrap}
+#tabs .slim{display:none}#tabs :focus-visible,#card .see:focus-visible{outline-offset:-5px;box-shadow:inset 0 0 0 8px #fff}
 #tabs [data-k=""],#tabs a{background:#fff;color:var(--ink);box-shadow:inset 0 -3px 0 #e2e2e2}#tabs [data-k=""][aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
 
 #big{border:0;padding:0 26px 26px;width:min(1080px,94vw);max-height:92vh;background:#fff;color:var(--ink);overflow:auto}#big::backdrop{background:#000b}
 #big img{display:block;width:100%;height:auto}#big p{margin:20px 0 10px;font-weight:700}
 #big button{position:sticky;top:12px;float:right;margin:12px 0;background:var(--ink);color:#fff;font-weight:700;font-size:16px;height:42px;padding:0 20px;border-radius:99px;z-index:1}
 
-@media(max-width:1000px){.map{grid-template-columns:minmax(0,1fr) 264px;gap:28px}#weave,#card{height:290px}#card .m a:nth-of-type(n+3){display:none}}
+@media(pointer:coarse){.m a{padding-block:10px}}
+@media(max-width:1000px){.map{grid-template-columns:minmax(0,1fr) 264px;column-gap:28px}#weave{height:290px}#card{min-height:290px}.head .sum{flex-basis:250px}.seek{flex-basis:220px}#card .m a:nth-of-type(n+3){display:none}}
 @media(max-width:760px){
   :root{--w:11px;--h:42px;--r:24px;--d:17px}
   header{grid-template-columns:minmax(0,1fr)}
@@ -121,18 +136,23 @@ footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
   .more{grid-template-columns:minmax(0,1fr);padding-inline:var(--pad)}
   #career>*{grid-template-columns:54px minmax(0,1fr) auto;gap:0 16px}#career .logo{height:44px}#career .logo img{max-width:54px;max-height:44px}
   #sweep img{width:calc(var(--h)*2.3);right:var(--pad);border-width:5px;box-shadow:0 0 0 4px var(--ink)}#sweep button{padding-left:4px}
-  .map{grid-template-columns:minmax(0,1fr) 220px;gap:20px}#weave button{font-size:15.5px}
+  .map{grid-template-columns:minmax(0,1fr) 220px;column-gap:20px}#weave button{font-size:15.5px}#card .m{white-space:normal}
 }
 @media(max-width:620px){
   #sweep .map-text{display:none}
-  .map{grid-template-columns:minmax(0,1fr)}#weave{height:280px}#weave button{font-size:15px}
-  #card{height:auto;box-shadow:0 0 0 3px var(--ink)}#card h3{font-size:16px;height:2.48em}#card .m{padding-bottom:12px}
+  .go{gap:2px 16px}.go a{padding-block:11px}.m a{padding-block:10px}.go .cv{margin-right:4px}
+  .head .sum{flex-basis:100%}.seek{order:-1;flex:1 1 100%}
+  .map{grid-template-columns:minmax(0,1fr);row-gap:16px}.map.aside{display:none}#weave{height:280px}#weave button{font-size:15px}
+  #card{min-height:0;box-shadow:0 0 0 3px var(--ink)}#card h3{font-size:16px;height:2.48em}#card .m{margin-bottom:14px}
   .line>*{grid-template-columns:minmax(0,1fr)}
   #career>*{grid-template-columns:50px minmax(0,1fr);gap:2px 14px}#career .logo{grid-row:span 2}#career .logo img{max-width:50px}#career .m{font-size:15px}
   .line>li:has(>.pic){grid-template-columns:clamp(112px,38vw,160px) minmax(0,1fr);gap:7px 14px}
   .line>li:has(>.pic)>div{display:contents}.line>li:has(>.pic)>div>*{grid-column:1/-1;margin:0}
-  .line>li>.pic{grid-column:1;grid-row:span 2;order:1;margin-top:4px}.line>li:has(>.pic)>div>small,.line>li:has(>.pic)>div>.m{grid-column:2;order:2}
+  .line>li>.pic{grid-column:1;order:1;margin-top:4px}.line>li:has(>.pic)>div>small{grid-column:2;order:2}
+  .line>li:has(>.pic)>div>.m{order:3;display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}.line>li:has(>.pic)>div>.m>*{margin:0}
 }
+@media(max-width:680px){#tabs .wide{display:none}#tabs .slim{display:inline}#tabs>*{padding:0 8px;font-size:15px}}
+@media(max-width:370px){#sweep img{width:calc(var(--h)*1.5)}#tabs>*{padding:0 5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -145,6 +165,7 @@ footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
   <symbol id="i-text" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h10"/></symbol>
   <symbol id="i-who" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4.200"/><path d="M4 21c0-4.200 3.500-6.500 8-6.500s8 2.300 8 6.500"/></symbol>
   <symbol id="i-when" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.800 2.300"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="7.500"/><path d="M16 16l6 6"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.500" width="20" height="15" rx="2.500"/><path d="M3 7l9 6.500L21 7"/></symbol>
   <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.500 12 0l12 9.500-5.242 4.269C17.548 11.249 14.978 9.500 12 9.500c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.630 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.6.113.82-.258.82-.577 0-.285-.010-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.96-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.24 2.873.12 3.176.765.84 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.42.36.81 1.096.81 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
@@ -166,32 +187,87 @@ footer a{font:900 clamp(23px,4.9vw,62px)/1.05 'Red Hat Display',sans-serif;lette
 <div id="sweep"><svg aria-hidden="true"></svg><img src="assets/profile/portrait.jpg" alt="Youngjoon Jang"></div>
 <main>
   <div class="line" id="top-of-list"><div class="find"><div id="find-bars"></div>
-    <p class="sum" id="sum" aria-live="polite"></p>
-    <div class="map"><div id="weave" role="group" aria-label="What goes in and what comes out"><svg aria-hidden="true"></svg><i>goes in</i><i class="r">comes out</i></div><div id="card"></div></div>
+    <h2 class="sr">Publications</h2>
+    <div class="head">
+      <label class="seek"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><input type="search" id="q" aria-label="Find a paper by title, author or venue" placeholder="Title, author or venue" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+      <p class="sum" id="sum" tabindex="-1" aria-live="polite">All 26 papers</p>
+    </div>
+    <div class="map"><p class="how">Each line follows one paper, from what goes in to what comes out. <span class="mouse">Point at a line to see its paper, and click to keep it.</span><span class="touch">Tap a line to see its paper.</span></p>
+      <div id="weave" role="group" aria-label="What goes in and what comes out"><svg aria-hidden="true"></svg><i>goes in</i><i class="r">comes out</i></div><div id="card"></div></div>
   </div></div>
-  <ol class="line" id="list" aria-label="Publications"></ol>
-  <noscript><p style="padding:40px var(--pad)">The paper list needs JavaScript. It is also on <a href="https://scholar.google.com/citations?user=oB5AOQQAAAAJ&amp;hl=en">Google Scholar</a>.</p></noscript>
+  <ol class="line" id="list" aria-label="Publications">
+    <li><div><h3>Lost in Translation, Found in Embeddings: Sign Language Translation and Alignment</h3><p>One model that translates signing into text and lines the signing up with subtitles.</p><small>Youngjoon Jang, Liliane Momeni, Zifan Jiang, Joon Son Chung, Gül Varol, Andrew Zisserman</small><p class="m"><b>NeurIPS 2026</b> <a href="https://arxiv.org/abs/2512.08040">Paper</a> <a href="https://www.robots.ox.ac.uk/~vgg/research/litfie/">Project</a></p></div></li>
+    <li><div><h3>On the Nature of Attention Sink that Shapes Decoding Strategy in Omni-LLMs</h3><p>What attention sinks do inside models that see, hear and read, and how to use them to decode better.</p><small>Suho Yoo*, Youngjoon Jang*, Joon Son Chung</small><p class="m"><b>NeurIPS 2026</b> <a href="https://arxiv.org/abs/2603.14337">Paper</a> <a href="https://github.com/kaistmm/Outro">Code</a></p></div></li>
+    <li><div><h3>Who Says What: Symbolic Trimodal Binding Mechanisms in Audio-Visual LLMs</h3><p>How audio-visual LLMs work out which person said what.</p><small>Jihoo Jung, Youngjoon Jang, Joon Son Chung</small><p class="m"><b>NeurIPS 2026</b> <a href="https://arxiv.org/abs/2609.31193">Paper</a> <a href="https://github.com/kaistmm/Who-Says-What">Code</a></p></div></li>
+    <li><div><h3>Fork-Merge Decoding: Enhancing Multimodal Understanding in Audio-Visual Large Language Models</h3><p>Lets a model think about sound and picture separately first, then together, so neither takes over.</p><small>Chaeyoung Jung*, Youngjoon Jang*, Jongmin Choi, Joon Son Chung</small><p class="m"><b>EMNLP Findings 2026</b> <a href="https://arxiv.org/pdf/2505.20873">Paper</a></p></div></li>
+    <li><div><h3>SignMatch: Matching Dictionary Signs to Continuous Sign Language Video</h3><p>Finds a dictionary sign inside continuous signing, including signs it never saw in training.</p><small>Ryan Wong, Youngjoon Jang, Liliane Momeni, Gül Varol, Andrew Zisserman</small><p class="m"><b>BMVC 2026</b> <a href="https://arxiv.org/pdf/2609.01886">Paper</a> <a href="https://www.robots.ox.ac.uk/~vgg/research/signmatch/">Project</a></p></div></li>
+    <li><div><h3>Segment, Embed, and Align: A Universal Recipe for Aligning Subtitles to Signing</h3><p>Aligns subtitles to signing in different sign languages; the final matching step takes under a minute on a CPU.</p><small>Zifan Jiang, Youngjoon Jang, Liliane Momeni, Gül Varol, Sarah Ebling, Andrew Zisserman</small><p class="m"><b>ACL 2026</b> <a href="https://arxiv.org/abs/2512.08094">Paper</a> <a href="https://j22melody.github.io/SEA/">Project</a> <a href="https://github.com/J22Melody/SEA">Code</a></p></div></li>
+    <li><div><h3>EDNet: A Versatile Speech Enhancement Framework with Gating Mamba Mechanism and Phase Shift-Invariant Training</h3><p>One model that repairs noise, echo and lost bandwidth in speech.</p><small>Doyeop Kwak, Youngjoon Jang, Seongyu Kim, Joon Son Chung</small><p class="m"><b>IEEE TASLP 2026</b> <a href="https://arxiv.org/pdf/2506.16231">Paper</a> <a href="https://mm.kaist.ac.kr/projects/EDNet/">Project</a></p></div></li>
+    <li><div><h3>LP-CFM: Perceptual Invariance-Aware Conditional Flow Matching for Speech Modeling</h3><p>Teaches speech models that a louder or slightly shifted copy is still the same sound.</p><small>Doyeop Kwak, Youngjoon Jang, Joon Son Chung</small><p class="m"><b>ICASSP 2026</b> <a href="https://arxiv.org/pdf/2512.20314">Paper</a></p></div></li>
+    <li><div><h3>FastAV: Efficient Token Pruning for Audio-Visual Large Language Model Inference</h3><p>Drops the audio and video tokens a model no longer needs, so answers cost less to compute.</p><small>Chaeyoung Jung, Youngjoon Jang, Seungwoo Lee, Joon Son Chung</small><p class="m"><b>ICASSP 2026</b> <a href="https://arxiv.org/pdf/2601.13143">Paper</a></p></div></li>
+    <li><div><h3>Deep Understanding of Sign Language for Sign to Subtitle Alignment</h3><p>Uses the grammar of British Sign Language to put subtitles at the right moment.</p><small>Youngjoon Jang*, Jeongsoo Choi*, Junseok Ahn, Joon Son Chung</small><p class="m"><b>IEEE TMM 2026</b> <a href="https://arxiv.org/pdf/2503.03287">Paper</a> <a href="https://github.com/art-jang/sign-to-subtitle">Code</a></p></div></li>
+    <li><div><h3>AVCD: Mitigating Hallucinations in Audio-Visual Large Language Models through Contrastive Decoding</h3><p>Reduces made-up answers at decoding time, with no extra training.</p><small>Chaeyoung Jung*, Youngjoon Jang*, Joon Son Chung</small><p class="m"><b>NeurIPS 2025</b> <a href="https://arxiv.org/pdf/2505.20862">Paper</a> <a href="https://github.com/kaistmm/AVCD">Code</a></p></div></li>
+    <li><div><h3>Lost in Translation, Found in Context: Sign Language Translation with Contextual Cues</h3><p>Translates signing better by using context, the way human interpreters do.</p><small>Youngjoon Jang*, Haran Raajesh*, Liliane Momeni, Gül Varol, Andrew Zisserman</small><p class="m"><b>CVPR 2025</b> <a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Jang_Lost_in_Translation_Found_in_Context_Sign_Language_Translation_with_CVPR_2025_paper.pdf">Paper</a> <a href="https://www.robots.ox.ac.uk/~vgg/research/litfic/">Project</a> <a href="https://github.com/art-jang/LiTFiC">Code</a></p></div></li>
+    <li><div><h3>Test-Time Augmentation for Pose-invariant Face Recognition</h3><p>Recognises a turned face by matching its pose instead of forcing it to the front.</p><small>Jaemin Jung*, Youngjoon Jang*, Joon Son Chung</small><p class="m"><b>FG 2025</b> <a href="https://arxiv.org/abs/2505.09256">Paper</a></p></div></li>
+    <li><div><h3>VoiceDiT: Dual-Condition Diffusion Transformer for Environment-Aware Speech Synthesis</h3><p>Speaks a sentence the way it would sound in a given place.</p><small>Jaemin Jung*, Junseok Ahn*, Chaeyoung Jung, Tan Dat Nguyen, Youngjoon Jang, Joon Son Chung</small><p class="m"><b>ICASSP 2025</b> <a href="https://arxiv.org/abs/2412.19259">Paper</a> <a href="https://mm.kaist.ac.kr/projects/voicedit/">Project</a></p></div></li>
+    <li><div><h3>Faces that Speak: Jointly Synthesising Talking Face and Speech from Text</h3><p>Generates a talking face and its voice together, from text.</p><small>Youngjoon Jang*, Ji-Hoon Kim*, Junseok Ahn, Doyeop Kwak, Hong-Sun Yang, Yoon-Cheol Ju, Il-Hwan Kim, Byeong-Yeol Kim, Joon Son Chung</small><p class="m"><b>CVPR 2024</b> <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Jang_Faces_that_Speak_Jointly_Synthesising_Talking_Face_and_Speech_from_CVPR_2024_paper.pdf">Paper</a> <a href="https://mm.kaist.ac.kr/projects/faces-that-speak/">Project</a></p></div></li>
+    <li><div><h3>Let Me Finish My Sentence: Video Temporal Grounding with Holistic Text Understanding</h3><p>Finds the moment in a video that a whole sentence describes.</p><small>Jongbhin Woo, Hyeonggon Ryu, Youngjoon Jang, Jae Won Cho, Joon Son Chung</small><p class="m"><b>ACM MM 2024</b> <a href="https://arxiv.org/abs/2410.13598">Paper</a></p></div></li>
+    <li><div><h3>SlowFast Network for Continuous Sign Language Recognition</h3><p>Recognises continuous signing by watching handshape and movement at two different speeds.</p><small>Junseok Ahn*, Youngjoon Jang*, Joon Son Chung</small><p class="m"><b>ICASSP 2024</b> <a href="https://arxiv.org/abs/2309.12304">Paper</a> <a href="https://github.com/kaistmm/SlowFastSign">Code</a></p></div></li>
+    <li><div><h3>VoxMM: Rich Transcription of Conversations in the Wild</h3><p>A dataset of real conversations with rich transcripts.</p><small>Doyeop Kwak*, Jaemin Jung*, Kihyun Nam, Youngjoon Jang, Jee-weon Jung, Shinji Watanabe, Joon Son Chung</small><p class="m"><b>ICASSP 2024</b> <a href="https://ieeexplore.ieee.org/document/10446300">Paper</a> <a href="https://mm.kaist.ac.kr/projects/voxmm/">Dataset</a></p></div></li>
+    <li><div><h3>FreGrad: Lightweight and Fast Frequency-aware Diffusion Vocoder</h3><p>A small, fast vocoder that keeps fine frequency detail.</p><small>Tan Dat Nguyen*, Ji-Hoon Kim*, Youngjoon Jang, Jaehun Kim, Joon Son Chung</small><p class="m"><b>ICASSP 2024</b> <a href="https://arxiv.org/abs/2401.10032">Paper</a> <a href="https://mm.kaist.ac.kr/projects/FreGrad/">Project</a> <a href="https://github.com/kaistmm/fregrad">Code</a></p></div></li>
+    <li><div><h3>Seeing Through the Conversation: Audio-Visual Speech Separation based on Diffusion Model</h3><p>Pulls one voice out of a mixture by watching the speaker.</p><small>Suyeon Lee*, Chaeyoung Jung*, Youngjoon Jang, Jaehun Kim, Joon Son Chung</small><p class="m"><b>ICASSP 2024</b> <a href="https://arxiv.org/abs/2310.19581">Paper</a> <a href="https://mm.kaist.ac.kr/projects/avdiffuss/">Project</a></p></div></li>
+    <li><div><h3>TalkNCE: Improving Active Speaker Detection with Talk-Aware Contrastive Learning</h3><p>A training loss that helps existing models work out who on screen is speaking.</p><small>Chaeyoung Jung*, Suyeon Lee*, Kihyun Nam, Kyeongha Rho, You Jin Kim, Youngjoon Jang, Joon Son Chung</small><p class="m"><b>ICASSP 2024</b> <a href="https://arxiv.org/abs/2309.12306">Paper</a></p></div></li>
+    <li><div><h3>Self-Sufficient Framework for Continuous Sign Language Recognition</h3><p>Learns from hands, face and mouth without extra annotation.</p><small>Youngjoon Jang, Youngtaek Oh, Jae Won Cho, Myungchul Kim, Dong-Jin Kim, In So Kweon, Joon Son Chung</small><p class="m"><b>ICASSP 2023</b> <a href="https://arxiv.org/abs/2303.11771">Paper</a></p></div></li>
+    <li><div><h3>That’s What I Said: Fully-Controllable Talking Face Generation</h3><p>Talking faces whose pose, expression and lips can all be controlled.</p><small>Youngjoon Jang*, Kyeongha Rho*, Jongbhin Woo, Hyeongkeun Lee, Jihwan Park, Youshin Lim, Byeong-Yeol Kim, Joon Son Chung</small><p class="m"><b>ACM MM 2023</b> <a href="https://arxiv.org/abs/2304.03275">Paper</a> <a href="https://mm.kaist.ac.kr/projects/FC-TFG/">Project</a></p></div></li>
+    <li><div><h3>Metric Learning for User-Defined Keyword Spotting</h3><p>Lets people choose their own spoken keywords.</p><small>Jaemin Jung*, Youkyum Kim*, Jihwan Park, Youshin Lim, Byeong-Yeol Kim, Youngjoon Jang, Joon Son Chung</small><p class="m"><b>ICASSP 2023</b> <a href="https://arxiv.org/abs/2211.00439">Paper</a> <a href="https://mm.kaist.ac.kr/projects/kws/">Project</a> <a href="https://github.com/kaistmm/Metric-UD-KWS">Code</a></p></div></li>
+    <li><div><h3>Signing Outside the Studio: Benchmarking Background Robustness for Continuous Sign Language Recognition</h3><p>Swaps studio walls for real scenes to test sign recognition, and trains models to cope.</p><small>Youngjoon Jang, Youngtaek Oh, Jae Won Cho, Dong-Jin Kim, Joon Son Chung, In So Kweon</small><p class="m"><b>BMVC 2022</b> <a href="https://arxiv.org/abs/2211.00448">Paper</a> <a href="https://github.com/art-jang/Signing-Outside-the-Studio">Dataset</a></p></div></li>
+    <li><div><h3>KSL-Guide: A Large-Scale Korean Sign Language Dataset Including Interrogative Sentences for Guiding the Deaf and Hard-of-Hearing</h3><p>A large Korean Sign Language dataset, including questions, for guiding Deaf and hard-of-hearing people.</p><small>Soomin Ham, Kibaek Park, Youngjoon Jang, Youngtaek Oh, Seokmin Yun, Sukwon Yoon, Chang Jo Kim, Han-Mu Park, In So Kweon</small><p class="m"><b>FG 2021</b> <a href="https://ieeexplore.ieee.org/document/9667011">Paper</a> <a href="https://aihub.or.kr/aihubdata/data/view.do?currMenu=115&amp;topMenu=100&amp;aihubDataSe=realm&amp;dataSetSn=103">Dataset</a></p></div></li>
+  </ol>
   <section id="cv">
     <h2>Work and study<a href="assets/cv/%5BCV%5DYoungjoon.pdf" target="_blank" rel="noopener">Full CV (PDF)</a></h2>
-    <ol class="line" id="career"></ol>
+    <ol class="line" id="career">
+    <li><span></span><div><h3>Postdoctoral researcher, VGG, University of Oxford</h3><p>with Andrew Zisserman</p></div><p class="m"><b>Nov 2025 – now</b></p></li>
+    <li><span></span><div><h3>Postdoctoral researcher, Multimodal AI Lab, KAIST</h3><p>with Joon Son Chung</p></div><p class="m"><b>Sep 2025 – now</b></p></li>
+    <li><span></span><div><h3>Ph.D., Electrical Engineering, KAIST</h3><p>advised by Joon Son Chung</p></div><p class="m"><b>Sep 2022 – Aug 2025</b></p></li>
+    <li><span></span><div><h3>Visiting student, VGG, University of Oxford</h3><p>with Andrew Zisserman</p></div><p class="m"><b>May – Nov 2024</b></p></li>
+    <li><span></span><div><h3>Researcher, Multimodal AI Lab, KAIST</h3><p>with Joon Son Chung</p></div><p class="m"><b>Mar – Aug 2022</b></p></li>
+    <li><span></span><div><h3>M.S., Electrical Engineering, KAIST</h3><p>advised by In So Kweon</p></div><p class="m"><b>Mar 2020 – Feb 2022</b></p></li>
+    <li><span></span><div><h3>Research assistant, RO:BIT, Kwangwoon University</h3><p>with Jin-Oh Kim</p></div><p class="m"><b>Sep 2016 – Feb 2020</b></p></li>
+    <li><span></span><div><h3>B.S., Robotics, Kwangwoon University</h3><p></p></div><p class="m"><b>Mar 2014 – Feb 2020</b></p></li>
+  </ol>
     <div class="more">
-      <div><h3>Awards</h3><ul id="awards"></ul></div>
-      <div class="plain"><h3>Service</h3><ul id="service"></ul><h3>Teaching</h3><ul id="teaching"></ul></div>
+      <div><h3>Awards</h3><ul id="awards">
+    <li><span>2026</span><span><b>Sejong Science Fellowship</b>, Overseas Track</span></li>
+    <li><span>2023</span><span><b>Top 3% Paper Recognition</b>, ICASSP 2023</span></li>
+    <li><span>2021</span><span><b>2nd place</b>, Science and Technology Specialized University Startup Competition (GIST)</span></li>
+    <li><span>2021</span><span><b>2nd place</b>, App Startup Support Program Contest (KAIST)</span></li>
+    <li><span>2018</span><span><b>1st place</b>, R-BIZ Challenge TurtleBot3 AutoRace</span></li>
+    <li><span>2018</span><span><b>5th place</b>, Sumo Robot, International Robot Contest (IRC)</span></li>
+    <li><span>2017</span><span><b>3rd place</b>, R-BIZ Challenge TurtleBot3 AutoRace</span></li>
+    <li><span>2017</span><span><b>1st place</b>, RoboCup Korea Open Rescue</span></li>
+    <li><span>2017</span><span><b>5th place</b>, RoboCup Iran Open Rescue</span></li>
+  </ul></div>
+      <div class="plain"><h3>Service</h3><ul id="service">
+    <li>Organiser, BMVA Symposium on AI for Sign Language Translation, Production, and Linguistics</li>
+  </ul><h3>Teaching</h3><ul id="teaching">
+    <li>Teaching assistant, Future Vehicle Capstone Design, KAIST (Fall 2022, Spring 2023)</li>
+    <li>Teaching assistant, Automobile Special Topics in Mechanical Engineering, KAIST (Fall 2021)</li>
+  </ul></div>
     </div>
   </section>
 </main>
 <footer><a href="mailto:youngjoon@robots.ox.ac.uk">youngjoon@robots.ox.ac.uk</a><p>IEB, 25 Banbury Road<br>Oxford OX2 6NN, UK</p></footer>
 <dialog id="big" aria-label="Figure"></dialog>
-<script src="papers.js"></script>
+<script src="papers.js" onerror="document.documentElement.className='plain'"></script>
 <script>
-{
+if (typeof PAPERS !== 'undefined') {   // if it did not arrive, the plain lists written into this page stay
 const $ = s => document.querySelector(s), each = (s, f) => document.querySelectorAll(s).forEach(f);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-PAPERS.forEach((p, i) => { p.i = i; });
 
 /* ---- words ---- */
 const BANDS = ['sign', 'face', 'speech', 'llm'];
 const NAME = { sign: 'Sign language', face: 'Faces and video', speech: 'Speech', llm: 'Audio-visual LLMs' };
+const SHORT = { sign: 'Sign', face: 'Faces', speech: 'Speech', llm: 'LLMs' };   // on the bar, on phones
 const ABOUT = { sign: 'on sign language', face: 'on faces and video', speech: 'on speech', llm: 'on audio-visual LLMs' };
 const MAIN = { sign: 'sign>text', face: 'text>video sound>video', speech: 'text>sound sound>sound', llm: 'video>text sound>text' };
 const ON = { sign: '#fff', face: 'var(--ink)', speech: 'var(--ink)', llm: '#fff' };
@@ -201,34 +277,49 @@ const IN = ['sign', 'video', 'sound', 'text'], OUT = ['text', 'sound', 'video', 
 const PLACE = { ...WORD, who: 'Who or when' };
 const steps = io => io.split(' ').map(x => x.split('>'));
 
-/* ---- state: the chosen band, input and output, and the paper shown beside the threads ---- */
-const now = { k: BANDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : '', f: '', t: '' };
+/* ---- search: every word typed has to start a word of the title, short name, authors, venue, year or summary ---- */
+const words = s => s.normalize('NFD').replace(/[\u0300-\u036f’'*]/g, '').normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+PAPERS.forEach((p, i) => { p.i = i; const s = [p.title, p.aka, p.authors, p.venue, p.year, p.note, p.say, NAME[p.band]].join(' '); p.index = [...new Set([...words(s), ...words(s.replace(/-/g, ''))])]; });
+
+/* ---- state: the chosen band, input, output and search, kept in the address so that Back, reload and links to a view work ---- */
+const read = () => { const s = { k: '', f: '', t: '', q: '' }; location.hash.slice(1).split('&').forEach(x => { const [a, b = ''] = x.split('=');
+  if (BANDS.includes(a)) s.k = a; else if (a === 'from' && IN.includes(b)) s.f = b; else if (a === 'to' && OUT.includes(b)) s.t = b;
+  else if (a === 'find') try { s.q = decodeURIComponent(b); } catch (e) {} }); return s; };
+const now = history.state?.q === undefined ? read() : { ...history.state };
+const all = () => Object.assign(now, { k: '', f: '', t: '', q: '' });
+const address = () => { const s = [now.k, now.f && 'from=' + now.f, now.t && 'to=' + now.t, now.q && 'find=' + encodeURIComponent(now.q)].filter(Boolean).join('&'); return s ? '#' + s : location.pathname + location.search; };
+const keep = how => { if (JSON.stringify(history.state) === JSON.stringify(now)) return; try { history[how + 'State']({ ...now }, '', address()); } catch (e) {} };   // push or replace
+const hit = p => (!now.k || p.band === now.k) && (!(now.f || now.t) || steps(p.io).some(([a, b]) => (!now.f || node(a) === now.f) && (!now.t || node(b) === now.t))) && (!now.q || words(now.q).every(w => p.index.some(x => x.startsWith(w))));
+const none = () => !PAPERS.some(hit);
+
 const last = {};   // last visible paper on each band, or nothing if the band has none
-let shown = 0, over = null, timer = 0;
-const hit = (p, q = now) => (!q.k || p.band === q.k) && (!(q.f || q.t) || steps(p.io).some(([a, b]) => (!q.f || node(a) === q.f) && (!q.t || node(b) === q.t)));
+let shown = 0, near = null, pinned = false, over = null, wait = 0;   // the paper in the card, the one under the pointer, whether a click keeps it, the word under the pointer
 const live = k => last[k] !== undefined, colour = k => `var(--${k}${live(k) ? '' : '-2'})`;
 
 /* ---- pieces ---- */
 const ARROW = '<svg class="ar" viewBox="0 0 34 18" role="img" aria-label="to"><path d="M2 9h29M24 2l7 7-7 7"/></svg>';
 const flow = (io, words) => { const side = n => [...new Set(steps(io).map(x => x[n]))].map(k => `<span>${words ? `<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>` : ''}${esc(words?.[k] || WORD[k])}</span>`).join(' + '); return side(0) + ARROW + side(1); };
 const links = p => Object.entries(p.links).map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(' ');
-const names = p => esc(p.authors).split(', ').map(a => a.replace('*', '') === ME ? `<b>${a}</b>` : a).join(', ');
+const short = a => { const w = a.trim().split(/\s+/), last = w.pop(); return w.join('-').split('-').map(x => x[0].toUpperCase() + '.').join(' ') + ' ' + last; };   // Joon Son Chung, J. S. Chung
+const names = p => p.authors.split(', ').map(a => { const s = esc(short(a)); return s.replace('*', '') === ME ? `<b>${s}</b>` : s; }).join(', ');
 const bars = (i, stop) => BANDS.map((k, n) => live(k) && i > last[k] ? '' : `<i class="bar${stop && i === last[k] ? ' end' : ''}" style="--n:${n};background:${colour(k)}"></i>`).join('');
-const row = p => { const n = BANDS.indexOf(p.band); return `<li id="paper-${p.i}">${bars(p.i, true)}<i class="tick" style="--n:${n}"></i><i class="stop" style="--n:${n}"></i>
+const row = p => { const n = BANDS.indexOf(p.band); return `<span class="bars"></span><i class="tick" style="--n:${n}"></i><i class="stop" style="--n:${n}"></i>
   <div><p class="io">${flow(p.io, p.words || {})}</p><h3>${esc(p.title)}</h3><p>${esc(p.say)}</p><small>${names(p)}</small><p class="m"><b>${esc(p.venue)}</b> ${p.note ? `<em>${esc(p.note)}</em> ` : ''}${links(p)}</p></div>
-  <button type="button" class="pic" data-i="${p.i}" aria-label="Enlarge: ${esc(p.idea)}"><img loading="lazy" src="assets/teasers/${p.teaser}.webp" alt="${esc(p.idea)}"></button></li>`; };
+  <button type="button" class="pic" data-i="${p.i}" aria-label="Enlarge: ${esc(p.idea)}"><img loading="lazy" src="assets/teasers/${p.teaser}.webp" alt="${esc(p.idea)}"></button>`; };
+const rows = PAPERS.map(p => { const li = document.createElement('li'); li.id = 'paper-' + p.i; li.innerHTML = row(p); return li; });   // made once, so pictures never reload
 
 /* ---- the sweep: each band is painted down to the inner edge, so the next one covers it without a seam ---- */
 const px = n => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n));
 function sweep() {
   const box = $('#sweep'), W = box.clientWidth, w = px('--w'), h = px('--h'), r = px('--r'), dpr = window.devicePixelRatio || 1, x = Math.round($('#list').getBoundingClientRect().left * dpr) / dpr, cx = x + 4 * w + r, cy = 4 * h + r, svg = $('#sweep>svg');
-  box.style.height = cy + 'px'; svg.setAttribute('viewBox', `0 0 ${W} ${cy}`);
+  svg.setAttribute('viewBox', `0 0 ${W} ${cy}`);
   svg.innerHTML = BANDS.map((k, i) => { const a = x + i * w, t = i * h; return `<path style="fill:${colour(k)}" d="M${W} ${t}H${cx}A${cx - a} ${cy - t} 0 0 0 ${a} ${cy}H${x + 4 * w}A${r} ${r} 0 0 1 ${cx} ${4 * h}H${W}Z"/>`; }).join('');
 }
 
 /* ---- the threads ---- */
 const EDGES = PAPERS.flatMap(p => steps(p.io).map(([a, b]) => ({ p, f: node(a), t: node(b) })));
 function weave() {
+  if (!$('#weave').clientWidth) return;   // hidden while searching
   const box = $('#weave'), svg = $('#weave svg'), w = box.clientWidth, h = box.clientHeight, top = 32, at = {};
   const lay = (order, key, far, other, y) => { const gap = 14, g = (h - top - gap * (order.length - 1)) / EDGES.length; let c = top;
     order.forEach(k => { const a = EDGES.filter(e => e[key] === k).sort((a, b) => far.indexOf(a[other]) - far.indexOf(b[other]) || BANDS.indexOf(a.p.band) - BANDS.indexOf(b.p.band) || a.p.i - b.p.i);
@@ -244,40 +335,48 @@ function weave() {
     + IN.map(k => `<rect x="${x0}" y="${at['f' + k][0]}" width="5" height="${at['f' + k][1]}"/>`).join('') + OUT.map(k => `<rect x="${x1 - 5}" y="${at['t' + k][0]}" width="5" height="${at['t' + k][1]}"/>`).join('');
   colourThreads();
 }
+const SOFT = { sign: .7, face: 1, speech: 1, llm: .8 };   // dark lines rest lighter, so that no colour shouts
 function colourThreads() {
+  $('#card').classList.toggle('kept', pinned);
   if (!$('#threads')) return;   // not woven yet
-  const t = $('#threads').children;
-  EDGES.forEach((e, n) => { const on = hit(e.p), lit = over ? on && e[over[0]] === over[1] : false; t[n].style.stroke = on ? `var(--${e.p.band})` : '#e6e6e6'; t[n].style.opacity = over ? (lit ? 1 : .22) : .5; });
-  $('#picked').innerHTML = over ? '' : EDGES.filter(e => e.p.i === shown).map(e => `<path d="${e.d}" style="stroke:#fff;stroke-width:11"/><path d="${e.d}" style="stroke:var(--${e.p.band});stroke-width:6.5"/>`).join('');
+  const t = $('#threads').children, thick = [near ?? shown, pinned ? shown : near ?? shown];
+  EDGES.forEach((e, n) => { const on = hit(e.p), lit = over && on && e[over[0]] === over[1]; t[n].style.stroke = on ? `var(--${e.p.band}-l)` : '#e6e6e6'; t[n].style.opacity = over ? (lit ? 1 : .22) : on ? SOFT[e.p.band] : 1; });
+  $('#picked').innerHTML = over ? '' : EDGES.filter(e => thick.includes(e.p.i)).map(e => ['#fff;stroke-width:13', 'var(--ink);stroke-width:9', `var(--${e.p.band});stroke-width:5.5`].map(s => `<path d="${e.d}" style="stroke:${s}"/>`).join('')).join('');
 }
 function show(i) {
   if (i !== shown || !$('#card').innerHTML) { shown = i; const p = PAPERS[i];
-    $('#card').innerHTML = `<button type="button" class="see" data-go="${i}"><img src="assets/teasers/${p.teaser}.webp" alt=""><p class="io">${flow(p.io, p.words || {})}</p><h3>${esc(p.title)}</h3></button><p class="m"><b>${esc(p.venue)} ${p.year}</b> ${links(p)}</p>`; }
+    $('#card').innerHTML = `<button type="button" class="see" data-go="${i}"><img src="assets/teasers/${p.teaser}.webp" alt=""><p class="io">${flow(p.io, p.words || {})}</p><h3>${esc(p.title)}</h3></button><p class="m"><b>${esc(p.venue)} ${p.year}</b> ${links(p)}</p><button type="button" class="free" aria-label="Stop keeping this paper">×</button>`; }
   colourThreads();
 }
 const nearest = e => { const r = $('#weave svg').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, d = 26;
   EDGES.forEach(g => { if (!hit(g.p)) return; const n = g.at.findIndex(q => q[0] >= x); if (n < 1) return; const [a, b] = [g.at[n - 1], g.at[n]], v = Math.abs(a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) - y); if (v < d) { d = v; best = g.p.i; } }); return best; };
-const rest = () => { clearInterval(timer); timer = 0; };
+
 
 /* ---- draw everything that depends on the state ---- */
 function render() {
-  const P = PAPERS.filter(p => hit(p)), any = now.k || now.f || now.t, low = k => PLACE[k].toLowerCase(); let y = 0;
+  const P = PAPERS.filter(hit), any = now.k || now.f || now.t || now.q, low = k => PLACE[k].toLowerCase(), list = []; let y = 0;
   BANDS.forEach(k => delete last[k]); P.forEach(p => { last[p.band] = p.i; });
   const io = now.f && now.t ? `from ${low(now.f)} to ${low(now.t)}` : now.f ? `starting from ${low(now.f)}` : now.t === 'who' ? 'telling who or when' : now.t ? `ending in ${low(now.t)}` : '';
-  $('#sum').innerHTML = any ? `${P.length} ${P.length === 1 ? 'paper' : 'papers'} ${[ABOUT[now.k], io].filter(Boolean).join(', ')}<button type="button" class="all" data-k="">Show all ${PAPERS.length} papers</button>` : `All ${PAPERS.length} papers`;
-  $('#sum').insertAdjacentHTML('beforeend', '<span class="star">* equal contribution</span>');
+  $('#sum').innerHTML = any ? `${P.length || 'No'} ${P.length === 1 ? 'paper' : 'papers'} ${[ABOUT[now.k], io, now.q && `matching “${esc(now.q)}”`].filter(Boolean).join(', ')}<button type="button" class="all" data-k="">Show all ${PAPERS.length} papers</button>` : `All ${PAPERS.length} papers`;
+  if ((words($('#q').value).length ? $('#q').value.trim() : '') !== now.q) $('#q').value = now.q;
+  $('.map').hidden = !!now.q; $('.map').classList.toggle('aside', !!now.k);   // the papers come first when searching, and on phones when a band is chosen
   $('#find-bars').innerHTML = bars(-1);
-  $('#list').innerHTML = P.map(p => (p.year !== y ? (y = p.year, `<li class="y">${bars(p.i)}${y}</li>`) : '') + row(p)).join('');
+  P.forEach(p => {
+    if (p.year !== y) { const li = document.createElement('li'); li.className = 'y'; li.innerHTML = `${bars(p.i)}${p.year}${y ? '' : '<span class="star">* equal contribution</span>'}`; list.push(li); y = p.year; }
+    rows[p.i].firstChild.innerHTML = bars(p.i, true); list.push(rows[p.i]); });
+  $('#list').replaceChildren(...list);
   each('#sweep button', b => { const k = b.dataset.k; b.setAttribute('aria-pressed', now.k === k); b.style.color = live(k) ? ON[k] : 'var(--ink)'; });
   each('#tabs button', b => { const k = b.dataset.k; b.setAttribute('aria-pressed', k ? now.k === k : !any); if (k) { b.style.background = colour(k); b.style.color = live(k) ? ON[k] : 'var(--ink)'; } });
   each('#weave button', b => b.setAttribute('aria-pressed', now[b.dataset.s] === b.dataset.w));
-  sweep(); show(P.some(p => p.i === shown) ? shown : P[0].i);
+  sweep(); if (!P.length) return;
+  if (!hit(PAPERS[shown])) pinned = false;
+  show(hit(PAPERS[shown]) ? shown : P[0].i); if (!$('#threads')) weave();
 }
 
 /* ---- build once ---- */
 $('#sweep').insertAdjacentHTML('beforeend', BANDS.map((k, i) => `<button type="button" data-k="${k}" style="top:calc(var(--h)*${i})"><span class="n"><span class="t">${NAME[k]}</span><b>${PAPERS.filter(p => p.band === k).length}</b></span><span class="map-text">${flow(MAIN[k])}</span></button>`).join(''));
-$('#tabs').innerHTML = `<button type="button" data-k="">All ${PAPERS.length}</button>` + BANDS.map(k => `<button type="button" data-k="${k}">${NAME[k]}</button>`).join('') + '<a href="#cv">CV</a>';
-$('#weave').insertAdjacentHTML('beforeend', IN.map(k => `<button type="button" data-s="f" data-w="${k}">${PLACE[k]}</button>`).join('') + OUT.map(k => `<button type="button" class="r" data-s="t" data-w="${k}">${PLACE[k]}</button>`).join(''));
+$('#tabs').innerHTML = `<button type="button" data-k="" aria-label="All ${PAPERS.length} papers"><span class="wide">All ${PAPERS.length}</span><span class="slim">All</span></button>` + BANDS.map(k => `<button type="button" data-k="${k}" aria-label="${NAME[k]}"><span class="wide">${NAME[k]}</span><span class="slim">${SHORT[k]}</span></button>`).join('') + '<a href="#cv">CV</a>';
+$('#weave').insertAdjacentHTML('beforeend', IN.map(k => `<button type="button" data-s="f" data-w="${k}" aria-label="Goes in: ${PLACE[k]}">${PLACE[k]}</button>`).join('') + OUT.map(k => `<button type="button" class="r" data-s="t" data-w="${k}" aria-label="Comes out: ${PLACE[k]}">${PLACE[k]}</button>`).join(''));
 const KINDS = ['work', 'study'];
 $('#career').innerHTML = CAREER.map(([when, kind, what, sub, logo], i) => `<li>${KINDS.map((k, n) => { const end = CAREER.map(c => c[1]).lastIndexOf(k); return i > end ? '' : `<i class="bar${i === end ? ' end' : ''}" style="--n:${n + 2};background:var(--${k})"></i>`; }).join('')}
   <i class="tick" style="--n:${KINDS.indexOf(kind) + 2}"></i><i class="stop" style="--n:${KINDS.indexOf(kind) + 2}"></i><span class="logo">${logo ? `<img src="assets/logos/${logo}" alt="" loading="lazy">` : ''}</span><div><h3>${esc(what)}</h3><p>${esc(sub)}</p></div><p class="m"><b>${esc(when)}</b></p></li>`).join('');
@@ -286,33 +385,48 @@ $('#service').innerHTML = SERVICE.map(s => `<li>${esc(s)}</li>`).join('');
 $('#teaching').innerHTML = TEACHING.map(s => `<li>${esc(s)}</li>`).join('');
 
 /* ---- what people do ---- */
-const note = k => { try { history.pushState(null, '', '#' + (k || 'all')); } catch (e) {} };
 function find(i) {   // go from the threads to the paper in the list
-  if (!hit(PAPERS[i])) { now.k = now.f = now.t = ''; render(); }
-  const li = $('#paper-' + i); li.scrollIntoView({ block: 'center' }); each('.found', e => e.classList.remove('found')); li.classList.add('found'); setTimeout(() => li.classList.remove('found'), 2600);
+  if (!hit(PAPERS[i])) { all(); keep('push'); render(); }
+  const li = rows[i]; li.scrollIntoView({ block: 'center' }); each('.found', e => e.classList.remove('found')); li.classList.add('found'); setTimeout(() => li.classList.remove('found'), 2600);
+  li.tabIndex = -1; li.focus({ preventScroll: true });
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-k],[data-w],[data-go],.pic'); if (!b) return;
+  const b = e.target.closest('[data-k],[data-w],[data-go],.pic,.free'); if (!b) return;
   if (b.matches('.pic')) { const p = PAPERS[b.dataset.i];
-    $('#big').innerHTML = `<button type="button">Close</button><img src="assets/teasers/${p.teaser}.webp" alt="${esc(p.idea)}">${p.figure ? `<p>Figure from the paper</p><img src="assets/thumbs/${p.figure}" alt="">` : ''}`; return $('#big').showModal(); }
-  rest();
+    $('#big').innerHTML = `<button type="button">Close</button><img src="assets/teasers/${p.teaser}.webp" alt="${esc(p.idea)}">${p.figure ? `<p>Figure from the paper</p><img src="assets/thumbs/${p.figure}" alt="Figure from ${esc(p.title)}">` : ''}`; return $('#big').showModal(); }
+  if (b.matches('.free')) { pinned = false; colourThreads(); return $('#card .see').focus({ preventScroll: true }); }
   if ('go' in b.dataset) return find(+b.dataset.go);
-  if ('k' in b.dataset) { now.k = now.k === b.dataset.k ? '' : b.dataset.k; now.f = now.t = ''; note(now.k); }
-  else { const s = b.dataset.s; now[s] = now[s] === b.dataset.w ? '' : b.dataset.w; if (!PAPERS.some(p => hit(p))) { now[s === 'f' ? 't' : 'f'] = ''; if (!PAPERS.some(p => hit(p))) now.k = ''; } over = null; }
-  const jump = b.closest('#tabs') || b.matches('.all'); render(); if (jump) $('#top-of-list').scrollIntoView();
+  const y = b.getBoundingClientRect().top, { k, s, w } = b.dataset; over = null;
+  if (s) { const was = now[s]; now.q = ''; now[s] = was === w ? '' : w; if (none()) now[s === 'f' ? 't' : 'f'] = ''; if (none()) now.k = ''; }
+  else { const was = now.k; all(); now.k = was === k ? '' : k; }
+  keep('push'); render();
+  if (!s && (b.closest('#tabs') || !b.isConnected || matchMedia('(max-width:620px)').matches)) $('#top-of-list').scrollIntoView();
+  else scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });   // what was clicked stays where it is
+  if (!b.isConnected) $('#sum').focus({ preventScroll: true });   // "Show all" is gone now
 });
-addEventListener('popstate', () => { const h = location.hash.slice(1); if (h === 'cv') return; now.k = BANDS.includes(h) ? h : ''; now.f = now.t = ''; render(); });
-$('#weave svg').addEventListener('pointermove', e => { const i = nearest(e); if (i !== null) { rest(); show(i); } });
-$('#weave svg').addEventListener('click', e => { const i = nearest(e); if (i === null) return; rest(); if (matchMedia('(hover:hover)').matches) find(i); else show(i); });
-each('#weave button', b => { b.addEventListener('pointerenter', () => { rest(); over = [b.dataset.s, b.dataset.w]; colourThreads(); }); b.addEventListener('pointerleave', () => { over = null; colourThreads(); }); });
+$('#q').addEventListener('input', e => { const v = e.target.value, was = now.q; all(); now.q = words(v).length ? v.trim() : ''; keep(was ? 'replace' : 'push'); render(); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && matchMedia('(hover:none)').matches) e.target.blur(); });   // puts the phone's keyboard away
+addEventListener('popstate', e => {
+  const was = JSON.stringify(now);
+  if (e.state?.q !== undefined) Object.assign(now, e.state); else { if (location.hash !== '#cv') Object.assign(now, read()); try { history.replaceState({ ...now }, ''); } catch (x) {} }
+  if (JSON.stringify(now) !== was) render();
+});
+const threads = $('#weave svg');
+threads.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return;
+  const i = nearest(e); threads.style.cursor = i === null ? '' : 'pointer'; if (i !== near) { near = i; colourThreads(); }
+  clearTimeout(wait); if (i !== null && !pinned) wait = setTimeout(show, 90, i); });   // the line lights up at once, the card waits until the pointer rests, so it can be reached
+threads.addEventListener('pointerleave', () => { clearTimeout(wait); near = null; colourThreads(); });
+threads.addEventListener('click', e => { clearTimeout(wait); const i = near ?? nearest(e); pinned = i !== null && matchMedia('(hover:hover)').matches && !(pinned && i === shown); if (i === null) colourThreads(); else show(i); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && pinned && !$('#big').open) { pinned = false; colourThreads(); } });
+each('#weave button', b => { b.addEventListener('pointerenter', () => { over = [b.dataset.s, b.dataset.w]; colourThreads(); }); b.addEventListener('pointerleave', () => { over = null; colourThreads(); }); });
 $('#big').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('button')) e.currentTarget.close(); });
 
 /* ---- start ---- */
-render(); weave();
-const sized = new ResizeObserver(() => { sweep(); weave(); }); sized.observe(document.body); document.fonts.ready.then(weave);
-const passed = new IntersectionObserver(([e]) => $('#tabs').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)); passed.observe($('#sweep'));
-// until someone touches the threads, show one paper after another
-if (!matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setInterval(() => { if (document.hidden) return; let i = shown; do i = (i + 1) % PAPERS.length; while (!hit(PAPERS[i])); show(i); }, 3400);
+if (!now.q && none()) { all(); keep('replace'); }   // an address that leads nowhere
+try { history.replaceState({ ...now }, ''); } catch (e) {}
+render();
+const sized = new ResizeObserver(() => { sweep(); weave(); }); sized.observe(document.body); sized.observe($('#weave')); document.fonts.addEventListener('loadingdone', weave);
+const passed = new IntersectionObserver(([e]) => $('#tabs').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-80px 0px 0px' }); passed.observe($('#sweep'));
 }
 </script>
 </body>
