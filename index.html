@@ -98,7 +98,7 @@ header{position:relative}
 .how{grid-column:1/-1;font-size:16px;color:var(--mut)}@media(hover:none){.how .mouse{display:none}}@media(hover:hover){.how .touch{display:none}}
 #weave{position:relative;height:316px}
 #weave svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom}
-#weave path{fill:none;stroke-width:3.2;transition:opacity .2s,stroke .2s}#weave rect{fill:var(--ink)}
+#weave path{fill:none;stroke-width:3;transition:opacity .2s,stroke .2s}#weave rect{fill:var(--ink)}
 #weave i{position:absolute;top:0;font-style:normal;font-size:14px;line-height:1;color:var(--mut)}
 #weave button{position:absolute;translate:0 -50%;padding:7px 0;font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap}
 #weave button:hover,#weave button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.22em}
@@ -353,14 +353,16 @@ function weave() {
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   svg.innerHTML = `<g id="threads">${EDGES.map(e => `<path d="${e.d}"/>`).join('')}</g><g id="picked"></g>`
     + IN.map(k => `<rect x="${x0}" y="${at['f' + k][0]}" width="5" height="${at['f' + k][1]}"/>`).join('') + OUT.map(k => `<rect x="${x1 - 5}" y="${at['t' + k][0]}" width="5" height="${at['t' + k][1]}"/>`).join('');
-  colourThreads();
+  lines = [...$('#threads').children]; stack = ''; colourThreads();
 }
+let lines = [], stack = '';   // the drawn threads, in the order of EDGES, and which of them lie on top
 function colourThreads() {
   $('#card').classList.toggle('kept', pinned);
-  if (!$('#threads')) return;   // not woven yet
-  const t = $('#threads').children, thick = [near ?? shown, pinned ? shown : near ?? shown];
-  EDGES.forEach((e, n) => { const on = hit(e.p), lit = over && on && e[over[0]] === over[1]; t[n].style.stroke = on ? `var(--${e.p.band}-${lit || now.k ? 'd' : 'l'})` : 'var(--off)'; t[n].style.opacity = over && !lit ? .3 : 1; });
-  $('#picked').innerHTML = over ? '' : EDGES.filter(e => thick.includes(e.p.i)).map(e => ['var(--bg);stroke-width:12', `var(--${e.p.band}-d);stroke-width:7`].map(s => `<path d="${e.d}" style="stroke:${s}"/>`).join('')).join('');
+  if (!lines.length) return;   // not woven yet
+  const thick = [near ?? shown, pinned ? shown : near ?? shown], rank = EDGES.map(e => !hit(e.p) ? 0 : over && e[over[0]] === over[1] ? 2 : 1);   // resting, in view, meant
+  EDGES.forEach((e, n) => { const s = lines[n].style; s.stroke = rank[n] ? `var(--${e.p.band}-${rank[n] === 2 ? 'd' : 'l'})` : 'var(--off)'; s.opacity = over && rank[n] < 2 ? .3 : 1; });
+  if (stack !== rank.join('')) { stack = rank.join(''); $('#threads').append(...[0, 1, 2].flatMap(r => lines.filter((_, n) => rank[n] === r))); }   // resting threads never cross over the others
+  $('#picked').innerHTML = over ? '' : EDGES.filter(e => thick.includes(e.p.i)).map(e => ['var(--bg);stroke-width:7.4', `var(--${e.p.band}-d);stroke-width:5.6`].map(s => `<path d="${e.d}" style="stroke:${s}"/>`).join('')).join('');
 }
 function show(i) {
   if (i !== shown || !$('#card').innerHTML) { shown = i; const p = PAPERS[i];
